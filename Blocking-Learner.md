@@ -33,27 +33,27 @@ Here we can go into lots more depth about explaining how everything works. What 
 * init_predicates
 * _list2set
 
-Converts a list of lists to a set of tuples.
+  Converts a list of lists to a set of tuples.
 * _set2list
 
-Converts a set of tuples to a list of lists.
+  Converts a set of tuples to a list of lists.
 * get_blocks
 * is_blocked
 
-Given a pair of records, returns TRUE if two records are ever blocked together.
+  Given a pair of records, returns TRUE if two records are ever blocked together.
 * label
 
-Given a pair of records, if is_blocked(pair) returns TRUE, label the pair as DUPLICATE, otherwise label the pair as DISTINCT.
+  Given a pair of records, if is_blocked(pair) returns TRUE, label the pair as DUPLICATE, otherwise label the pair as DISTINCT.
 * fit
 
-Given expert-labelled data, find a small subset of all predicates that covers all labeled duplicated pairs.
+  Given expert-labelled data, find a small subset of all predicates that covers all labeled duplicated pairs.
 * gen_pair_predicate_matrix
 * save
 
-Save the state of Blocking Learner.
+  Save the state of Blocking Learner.
 * load
 
-Load the state of Blocking Learner
+  Load the state of Blocking Learner
 # Example Use Cases
 
 Some code blocks here showing the various ways to use the component may be nice
