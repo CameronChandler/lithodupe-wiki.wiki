@@ -25,6 +25,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 ## Predicate Base Class
 * __init__
 * max_block_size
+
   Returns the size of the largest block in a list of blocks.
 * _gen_blocks
   Returns a list of blocks for a given predicate.
