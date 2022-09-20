@@ -13,8 +13,8 @@ When is the component created? Used? Deleted?
 
 What are the inputs/outputs of this component?
 
-Inputs: Selected training data or deduplication dataset.
-Outputs: A list of blocks.
+* Inputs: Selected training data or deduplication dataset.
+* Outputs: A list of blocks.
 
 Which other components does this component talk to? What do the interactions look like?
 
