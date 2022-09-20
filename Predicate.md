@@ -14,6 +14,7 @@ What are the inputs/outputs of this component?
 * Outputs: A list of blocks by calling Predicate.blocks
 
 Which other components does this component talk to? What do the interactions look like?
+* Used by Blocking Learner, to generate a list of blocks with different predicates
 
 What are the main technical underpinnings in its design?
 
