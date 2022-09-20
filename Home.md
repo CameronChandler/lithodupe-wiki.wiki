@@ -1,0 +1,8 @@
+1. What is Lithodupe
+2. What is Lithodupe for?
+3. What problem does Lithodupe solve?
+4. How does Lithodupe work? ( DFD and BPMN)
+
+Example home page: [https://github.com/Netflix/Hystrix/wiki](https://github.com/Netflix/Hystrix/wiki)
+
+Example tutorial [https://docs.microsoft.com/en-us/azure/machine-learning/tutorial-1st-experiment-hello-world](https://docs.microsoft.com/en-us/azure/machine-learning/tutorial-1st-experiment-hello-world)
