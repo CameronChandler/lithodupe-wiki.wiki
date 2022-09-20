@@ -14,6 +14,8 @@ def f(a, b) -> None:
     return None
 ```
 
-$$test = \sum_0^N x_i$$
+$$test = \sum_{i=1}^N x_i$$
 
-This is a $test = \sum_0^N x_i$ yo
+Hi there
+This is a $test = \sum_{i=1}^N x_i$ yo
+Bye there
