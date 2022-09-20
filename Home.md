@@ -13,3 +13,7 @@ a = 'test'
 def f(a, b) -> None:
     return None
 ```
+
+$$test = \sum_0^N x_i$$
+
+This is a $test = \sum_0^N x_i$ yo
