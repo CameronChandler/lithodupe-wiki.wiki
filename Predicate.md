@@ -10,6 +10,8 @@ Bullet points that cover purpose of component and its role in the larger context
 When is the component created? Used? Deleted?
 
 What are the inputs/outputs of this component?
+* Inputs: A DataFrame
+* Outputs: A list of blocks by calling Predicate.blocks
 
 Which other components does this component talk to? What do the interactions look like?
 
