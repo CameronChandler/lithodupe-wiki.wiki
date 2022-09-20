@@ -22,6 +22,12 @@ What are the main technical underpinnings in its design?
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
+## Predicate Base Class
+### LongLatPredicate
+### RoundPredicate
+### EqualPredicate
+### PrefixPredicate
+
 # Example Use Cases
 
 Some code blocks here showing the various ways to use the component may be nice
