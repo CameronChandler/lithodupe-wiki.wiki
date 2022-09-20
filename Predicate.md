@@ -40,9 +40,13 @@ Here we can go into lots more depth about explaining how everything works. What 
 
   Rounds down a value to given decimal places and an offset.
 ### LongLatPredicate
+Records with the same rounded longitude AND latitude will be blocked together.
 ### RoundPredicate
+For a chosen column,  records rounded to the same value will be blocked together.
 ### EqualPredicate
+For a chosen column, records with the same value will be blocked together.
 ### PrefixPredicate
+For a chosen column, records begin with the same several characters will be blocked together. Length of prefix can be changed.
 
 # Example Use Cases
 
