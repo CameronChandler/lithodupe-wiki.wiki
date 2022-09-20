@@ -47,6 +47,8 @@ For a chosen column,  records rounded to the same value will be blocked together
 For a chosen column, records with the same value will be blocked together.
 ### PrefixPredicate
 For a chosen column, records begin with the same several characters will be blocked together. Length of prefix can be changed.
+### DisjunctivePredicate
+### PredicateFactory
 
 # Example Use Cases
 
