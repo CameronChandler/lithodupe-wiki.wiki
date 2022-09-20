@@ -18,6 +18,14 @@ What are the main technical underpinnings in its design?
 # Details
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
+## DissimilarityMeasures Base Class
+### AbsoluteDifference
+    Calculates the absolute value of difference between two values.
+### LogAbsoluteDifferene
+    Takes log base 10 on the absolute value of difference between two values.
+### StringLengthDifference
+    Calculates the absolute value difference between lengths of two strings.
+### LogLongLatDifference
 
 # Example Use Cases
 
