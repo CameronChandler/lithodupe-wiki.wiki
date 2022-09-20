@@ -24,10 +24,16 @@ Here we can go into lots more depth about explaining how everything works. What 
 
 ## Predicate Base Class
 * __init__
+* max_block_size
+  Returns the size of the largest block in a list of blocks.
 * _gen_blocks
+  Returns a list of blocks for a given predicate.
 * is_blocked
+  Given a pair of records, return True if a pair is ever blocked together.
 * round_down(value, dp=0)
+  Round down a value to given decimal places. Default decimal place is 0, a value is rounded down to the nearest integer.
 * _shift(offset=False, dp=0)
+  Rounds down a value to given decimal places and an offset.
 ### LongLatPredicate
 ### RoundPredicate
 ### EqualPredicate
