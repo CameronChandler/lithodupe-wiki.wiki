@@ -28,6 +28,6 @@ Some code blocks here showing the various ways to use the component may be nice
 
 Perhaps include some links to other wiki pages here that the reader may like to check out next
 
-## References
+### References
 
 (If there are any - otherwise just delete)
