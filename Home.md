@@ -6,3 +6,10 @@
 Example home page: [https://github.com/Netflix/Hystrix/wiki](https://github.com/Netflix/Hystrix/wiki)
 
 Example tutorial [https://docs.microsoft.com/en-us/azure/machine-learning/tutorial-1st-experiment-hello-world](https://docs.microsoft.com/en-us/azure/machine-learning/tutorial-1st-experiment-hello-world)
+
+```python
+a = 'test'
+
+def f(a, b) -> None:
+    return None
+```
