@@ -1,7 +1,13 @@
 
+Level 0 DFD: 
+![alt text][dfd]
+[dfd]: https://github.com/CameronChandler/lithodupe-wiki/blob/6c78778b9cd5cc6e0f574ad298d9c95e7eb2593e/images/Level%200%20DFD.jpg "dfd Title Text 1"
 
+Level 1 DFD: 
+![alt text][dfd]
+[dfd]: https://github.com/CameronChandler/lithodupe-wiki/blob/6c78778b9cd5cc6e0f574ad298d9c95e7eb2593e/images/Level%201%20DFD.jpg "dfd Title Text 2"
 
 Level 2 DFD: 
 ![alt text][dfd]
 
-[dfd]: https://github.com/CameronChandler/lithodupe-wiki/blob/a4490dd1b198bcaaeb9d262af97ca473600a2160/images/Level%202%20DFD.jpg "dfd Title Text 2"
+[dfd]: https://github.com/CameronChandler/lithodupe-wiki/blob/a4490dd1b198bcaaeb9d262af97ca473600a2160/images/Level%202%20DFD.jpg "dfd Title Text 3"
