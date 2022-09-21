@@ -1,5 +1,6 @@
 # Lithodupe
 * [Home][home]
+* [How it works][how it works]
 # Components
 * [Active Learner][activelearner]
 * [Data][data]
@@ -10,6 +11,7 @@
 * [Deduper][deduper]
 
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
+[how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
 [activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicate
