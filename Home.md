@@ -1,7 +1,7 @@
 1. What is Lithodupe
 2. What is Lithodupe for?
 3. What problem does Lithodupe solve?
-[4. How does Lithodupe work? ( DFD and BPMN)][how it works]
+4. [How does Lithodupe work? ( DFD and BPMN)][how it works]
 
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
 
