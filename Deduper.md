@@ -55,7 +55,7 @@ Some code blocks here showing the various ways to use the component may be nice
 
 Perhaps include some links to other wiki pages here that the reader may like to check out next
 
-[matcher](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher)
+[Matcher](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher)
 
 ### References
 
