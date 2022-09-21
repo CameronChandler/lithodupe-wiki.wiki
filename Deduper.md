@@ -17,7 +17,7 @@ Created when running lithodupe_dedupe.py
 
 What are the inputs/outputs of this component?
 * Input: 
-⋅⋅1. files: including csv file needs to be deduplicated and trained models stored previously.⋅⋅
+1. files: including csv file needs to be deduplicated and trained models stored previously.
 
 2. variables: marginal probability which indicates the percentage distinguish distinct and duplicated.
 
