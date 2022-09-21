@@ -44,7 +44,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 ### LongLatPredicate
 Records with the same rounded longitude AND latitude will be blocked together.
 * __init__
-* _gen_predicate_column//
+* _gen_predicate_column\\
   Returns the rounded values for columns of longitude and latitude in a dataframe.
 * get_predicate_value
   Returns the rounded values for longitude and latitude of a given row.
