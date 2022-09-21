@@ -36,9 +36,9 @@ Some code blocks here showing the various ways to use the component may be nice
 
 Perhaps include some links to other wiki pages here that the reader may like to check out next
 
-[blocking learner] (http:)
+[blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
 
-[classifying learner] (http)
+[classifyinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
 
 ### References
 
