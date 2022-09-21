@@ -1,6 +1,6 @@
 
 BPMN for training:
-![alt text](https://github.com/CameronChandler/lithodupe-wiki/blob/6c78778b9cd5cc6e0f574ad298d9c95e7eb2593e/images/BPMN.jpg)
+![alt text](https://github.com/CameronChandler/lithodupe-wiki/blob/7f81ec91fc9985d0a61eb9f8ece23fe0db9d86b5/images/BPMN.jpg)
 
 BPMN for deduplicating:
 ![alt text](https://github.com/CameronChandler/lithodupe-wiki/blob/6c78778b9cd5cc6e0f574ad298d9c95e7eb2593e/images/BPMN2.jpg)
