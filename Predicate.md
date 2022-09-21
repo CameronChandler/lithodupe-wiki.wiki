@@ -33,6 +33,8 @@ Here we can go into lots more depth about explaining how everything works. What 
 * is_blocked
 
   Given a pair of records, return True if a pair is ever blocked together.
+* _gen_predicate_column
+* get_predicate_value
 * round_down(value, dp=0)
 
   Round down a value to given decimal places. Default decimal place is 0, a value is rounded down to the nearest integer.
@@ -41,13 +43,54 @@ Here we can go into lots more depth about explaining how everything works. What 
   Rounds down a value to given decimal places and an offset.
 ### LongLatPredicate
 Records with the same rounded longitude AND latitude will be blocked together.
+* __init__
+* _gen_predicate_column
+  Returns the rounded values for columns of longitude and latitude in a dataframe.
+* get_predicate_value
+  Returns the rounded values for longitude and latitude of a given row.
+* _predicate_calc
+  Calculates the rounded value for a longitude value or a latitude value or a pd.Series of lon/lat values.
+* __repr__
+  Returns a string representation of an object as "LongLatPredicate(offset,dp)"
+
 ### RoundPredicate
 For a chosen column,  records rounded to the same value will be blocked together.
+* __init__
+* _gen_predicate_column
+  Returns the rounded values for a given column in a dataframe.
+* get_predicate_value
+  Returns the rounded values of predicate column for a given row.
+* _predicate_calc
+  Calculates the rounded value for a float.
+* __repr__
+  Returns a string representation of an object as "RoundPredicate(column,offset,dp)"
+
+
 ### EqualPredicate
 For a chosen column, records with the same value will be blocked together.
+* __init__
+  Specifies predicate column.
+* _gen_predicate_column
+  Returns the column used as a predicate column.
+* get_predicate_value
+  Returns the predicate value in a given row.
+* __repr__
+  Returns a string representation of an object as "EqualPredicate(column)"
+
+
 ### PrefixPredicate
 For a chosen column, records begin with the same several characters will be blocked together. Length of prefix can be changed.
+* __init__
+  Specifies predicate column and prefix length.
+* _gen_predicate_column
+  Returns the prefix of values in predicate column.
+* get_predicate_value
+  Returns the prefix of predicate value in a given row.
+* __repr__
+  Returns a string representation of an object as "PrefixPredicate(column)"
+
 ### DisjunctivePredicate
+
 ### PredicateFactory
 
 # Example Use Cases
