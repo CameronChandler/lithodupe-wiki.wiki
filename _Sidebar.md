@@ -6,7 +6,7 @@
 * [Predicate][predicate]
 * [Dissimilarity Measures][dissimilarity measures]
 * [Blocking Learner][blockinglearner]
-* [Matcher][Matcher]
+* [Matcher][matcher]
 
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
 [activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
