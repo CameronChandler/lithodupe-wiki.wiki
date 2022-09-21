@@ -1,4 +1,10 @@
 
+BPMN for training:
+![alt text](https://github.com/CameronChandler/lithodupe-wiki/blob/6c78778b9cd5cc6e0f574ad298d9c95e7eb2593e/images/BPMN.jpg)
+
+BPMN for deduplicating:
+![alt text](https://github.com/CameronChandler/lithodupe-wiki/blob/6c78778b9cd5cc6e0f574ad298d9c95e7eb2593e/images/BPMN2.jpg)
+
 Level 0 DFD: 
 ![alt text](https://github.com/CameronChandler/lithodupe-wiki/blob/6c78778b9cd5cc6e0f574ad298d9c95e7eb2593e/images/Level%200%20DFD.jpg)
 
