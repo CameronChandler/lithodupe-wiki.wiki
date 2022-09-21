@@ -36,10 +36,10 @@ Some code blocks here showing the various ways to use the component may be nice
 
 Perhaps include some links to other wiki pages here that the reader may like to check out next
 
-[blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
+[blockinglearner](https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner)
 
-[classifyinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
+[classifyinglearner](https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner)
 
 ### References
 
-[(sklearn.cluster.AgglomerativeClustering)](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.AgglomerativeClustering.html)
+[sklearn.cluster.AgglomerativeClustering](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.AgglomerativeClustering.html)
