@@ -14,4 +14,4 @@
 [predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicate
 [dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
-[mather]https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
+[matcher]https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
