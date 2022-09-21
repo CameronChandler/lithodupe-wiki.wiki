@@ -1,0 +1,62 @@
+# Matcher
+
+# Purpose
+
+Deduplicate the input data csv file according to the existing models
+
+# Overview
+
+Bullet points that cover purpose of component and its role in the larger context
+
+..* Final deduplication according to existing models
+..* Results presenting
+
+When is the component created? Used? Deleted?
+
+Created when running lithodupe_dedupe.py
+
+What are the inputs/outputs of this component?
+..* Input: 
+1. files: including csv file needs to be deduplicated and trained models stored previously
+
+2. variables: marginal probability which indicates the percentage distinguish distinct and duplicated.
+
+..* Output:
+1. CSV file for deduplicated records
+
+2. CSV file for dropped records
+
+3. Show the number of dropped records on screen
+
+Which other components does this component talk to? What do the interactions look like?
+
+..* Matcher.py : call it when initial deduper, providing final clusters
+
+..* Data.py: read data into deduper and get the whole role by entering the record ID
+
+What are the main technical underpinnings in its design?
+
+..* For each cluster, pick one record with the most informatin (the number of columns that are not empty)
+
+# Details
+
+Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
+
+1. _init_
+2. deduplicate()
+3. _pick_survivor()
+4. _score()
+
+# Example Use Cases
+
+Some code blocks here showing the various ways to use the component may be nice
+
+# See Also
+
+Perhaps include some links to other wiki pages here that the reader may like to check out next
+
+[matcher](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher)
+
+### References
+
+[sklearn.cluster.AgglomerativeClustering](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.AgglomerativeClustering.html)
