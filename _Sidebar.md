@@ -7,6 +7,7 @@
 * [Dissimilarity Measures][dissimilarity measures]
 * [Blocking Learner][blockinglearner]
 * [Matcher][matcher]
+* [Deduper][deduper]
 
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
 [activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
@@ -15,3 +16,4 @@
 [dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
 [matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
+[deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
