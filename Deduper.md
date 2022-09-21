@@ -8,7 +8,7 @@ Deduplicate the input data csv file according to the existing models
 
 Bullet points that cover purpose of component and its role in the larger context
 
-⋅⋅* Final deduplication according to existing models
+* Final deduplication according to existing models
 ⋅⋅* Results presenting
 
 When is the component created? Used? Deleted?
