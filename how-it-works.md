@@ -1,11 +1,11 @@
 
 Level 0 DFD: 
 ![alt text][dfd0]
-[dfd0]: https://github.com/CameronChandler/lithodupe-wiki/blob/6c78778b9cd5cc6e0f574ad298d9c95e7eb2593e/images/Level%200%20DFD.jpg "dfd0 Title Text 1"
+[dfd0]: https://github.com/CameronChandler/lithodupe-wiki/blob/6c78778b9cd5cc6e0f574ad298d9c95e7eb2593e/images/Level%200%20DFD.jpg "dfd0 Title Text 3"
 
 Level 1 DFD: 
 ![alt text][dfd1]
-[dfd1]: https://github.com/CameronChandler/lithodupe-wiki/blob/6c78778b9cd5cc6e0f574ad298d9c95e7eb2593e/images/Level%201%20DFD.jpg "dfd1 Title Text 2"
+[dfd1]: https://github.com/CameronChandler/lithodupe-wiki/blob/6c78778b9cd5cc6e0f574ad298d9c95e7eb2593e/images/Level%201%20DFD.jpg "dfd1 Title Text 3"
 
 Level 2 DFD: 
 ![alt text][dfd2]
