@@ -9,19 +9,19 @@ Deduplicate the input data csv file according to the existing models
 Bullet points that cover purpose of component and its role in the larger context
 
 * Final deduplication according to existing models
-⋅⋅* Results presenting
+* Results presenting
 
 When is the component created? Used? Deleted?
 
 Created when running lithodupe_dedupe.py
 
 What are the inputs/outputs of this component?
-⋅⋅* Input: 
+* Input: 
 1. files: including csv file needs to be deduplicated and trained models stored previously
 
 2. variables: marginal probability which indicates the percentage distinguish distinct and duplicated.
 
-⋅⋅* Output:
+* Output:
 1. CSV file for deduplicated records
 
 2. CSV file for dropped records
@@ -30,13 +30,13 @@ What are the inputs/outputs of this component?
 
 Which other components does this component talk to? What do the interactions look like?
 
-⋅⋅* Matcher.py : call it when initial deduper, providing final clusters
+* Matcher.py : call it when initial deduper, providing final clusters
 
-⋅⋅* Data.py: read data into deduper and get the whole role by entering the record ID
+* Data.py: read data into deduper and get the whole role by entering the record ID
 
 What are the main technical underpinnings in its design?
 
-⋅⋅* For each cluster, pick one record with the most informatin (the number of columns that are not empty)
+* For each cluster, pick one record with the most informatin (the number of columns that are not empty)
 
 # Details
 
