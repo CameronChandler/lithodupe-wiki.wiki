@@ -21,11 +21,31 @@ Here we can go into lots more depth about explaining how everything works. What 
 ## DissimilarityMeasures Base Class
 ### AbsoluteDifference
 Calculates the absolute value of difference between two values.
+* dissimilarity
+* __repr__
+
+Returns a string representation of an object as "AbsoluteDifference"
 ### LogAbsoluteDifferene
 Takes log base 10 on the absolute value of difference between two values.
+* dissimilarity
+
+* __repr__
+
+Returns a string representation of an object as "LogAbsoluteDifference"
+
 ### StringLengthDifference
 Calculates the absolute value difference between lengths of two strings.
+* dissimilarity
+* __repr__
+
+Returns a string representation of an object as "StringLengthDifference"
 ### LogLongLatDifference
+* dissimilarity
+* lonlat2xyz
+* rad
+* __repr__
+
+Returns a string representation of an object as "LogLongLatDifference"
 
 # Example Use Cases
 
