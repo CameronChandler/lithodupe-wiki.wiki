@@ -1,7 +1,7 @@
 # GUI
 The gui...
 # Table of Contents
-- [GUI](#GUI)
+- [Interface](#interface)
   * [GUI Components](#components)     
      - [Header](#header)
      - [Terminal](#terminal)
@@ -9,7 +9,7 @@ The gui...
   * [Future improvements](#future-improvements)
  
 
-### GUI  
+### Interface  
 ... 
 
 [Back to top](#table-of-contents)
