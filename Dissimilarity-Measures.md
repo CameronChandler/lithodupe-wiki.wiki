@@ -12,6 +12,7 @@ When is the component created? Used? Deleted?
 What are the inputs/outputs of this component?
 
 Which other components does this component talk to? What do the interactions look like?
+* Called by Classifying Learner to calculate dissimilarity scores and generate labels of a pair of records.
 
 What are the main technical underpinnings in its design?
 
