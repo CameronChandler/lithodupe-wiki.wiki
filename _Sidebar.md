@@ -7,6 +7,7 @@
 * [Predicate][predicate]
 * [Dissimilarity Measures][dissimilarity measures]
 * [Blocking Learner][blockinglearner]
+* [Classifying Learner][classifyinglearner]
 * [Matcher][matcher]
 * [Deduper][deduper]
 
