@@ -27,6 +27,8 @@ What are the main technical underpinnings in its design?
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 * __init__
+
+  Initialize data used for blocking.
 * learning_init
 * _trim
 * gen_all_factories
