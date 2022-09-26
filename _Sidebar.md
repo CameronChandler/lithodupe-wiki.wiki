@@ -20,3 +20,4 @@
 [blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
 [matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[classifyinglearner]:https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
