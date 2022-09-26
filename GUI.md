@@ -19,6 +19,15 @@ The gui...
 
 ### Components  
 #### *Header*  
+Some python code example
+```python
+    def update_target(self, state):
+        self.rootState = deepcopy(state)
+        self.update_target_nobles(state)
+        self.update_target_cards(state)
+        self.update_target_gems(state)
+```
+
 ...
 
 
