@@ -1,7 +1,3 @@
-# Purpose
-
-Classifying Learning is a trained LogisticRegression model used to decide weather two records in the dataset is distinct or duplicate.
-
 # Overview
 
 Bullet points that cover purpose of component and its role in the larger context
@@ -16,6 +12,8 @@ What are the main technical underpinnings in its design?
 
 Classifying Learning receives the output from Blocking Learning as input where rows are blocked together with similar longitude and latitude.
 Classifying Learning then compares each row with the other rows in the same block and comes out with the possibility these two rows are distinct and duplicate records and gives them a label base on the possibility.
+
+Main techinal methods involved in this class is LogisticRegression.
 
 This component is consisted of functions listed below.
 
@@ -62,6 +60,11 @@ Saves state of classifying learner
 ##**load**
 
 Loads state of classifying learner
+
+# Purpose
+
+Classifying Learner is a trained LogisticRegression model used to decide weather two records in the dataset is distinct or duplicate.
+The labels then are compared with the result of Blocking Learner, and the outputs of these two components will be sent to Active Learner to decide the final labels for those rows where Classifying Learner and Blocking Learning give different labels.
 
 # Details
 
