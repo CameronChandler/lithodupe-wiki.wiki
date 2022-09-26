@@ -2,7 +2,7 @@
 The gui...
 # Table of Contents
 - [GUI](#GUI)
-  * [GUI Components](#gui components)     
+  * [GUI Components](#components)     
      - [Header](#header)
      - [Terminal](#terminal)
   * [Future improvements](#future-improvements)
@@ -16,7 +16,7 @@ At this stage, the performance of agents is not our priority. We want to develop
 [Back to top](#table-of-contents)
 
 
-### GUI Components  
+### Components  
 #### *Header*  
 ...
 
