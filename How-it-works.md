@@ -22,7 +22,11 @@ The following diagram shows how data flows in lithodupe system as a whole and wh
 
 
 ## Level 1 DFD: 
+The following diagram shows how data flows bewteen two system parts, train and dedupe:
 ![alt text](https://github.com/CameronChandler/lithodupe-wiki/blob/6c78778b9cd5cc6e0f574ad298d9c95e7eb2593e/images/Level%201%20DFD.jpg)
+[(Click for larger view)](https://github.com/CameronChandler/lithodupe-wiki/blob/6c78778b9cd5cc6e0f574ad298d9c95e7eb2593e/images/Level%201%20DFD.jpg)
 
 ## Level 2 DFD: 
+The following diagram shows the detail data flows in each step:
 ![alt text](https://github.com/CameronChandler/lithodupe-wiki/blob/a4490dd1b198bcaaeb9d262af97ca473600a2160/images/Level%202%20DFD.jpg)
+[(Click for larger view)](https://github.com/CameronChandler/lithodupe-wiki/blob/a4490dd1b198bcaaeb9d262af97ca473600a2160/images/Level%202%20DFD.jpg)
