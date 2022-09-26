@@ -110,8 +110,23 @@ For a chosen column, records begin with the same several characters will be bloc
   Returns a string representation of an object as "PrefixPredicate(column)"
 
 ### DisjunctivePredicate
+* __init__
+* _gen_predicate_column
+* get_predicate_value
+* __repr__
 
 ### PredicateFactory
+* __init__
+
+  Stores information required for predicate initialisation.
+
+* init_predicate
+
+  Instantiates a predicate based on the stored information.
+* __repr__
+
+  Returns a string representation of an object as "PredicateFactory(Predicate, {arguments})"
+
 
 # Example Use Cases
 
