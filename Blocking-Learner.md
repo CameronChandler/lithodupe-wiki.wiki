@@ -31,8 +31,14 @@ Here we can go into lots more depth about explaining how everything works. What 
   Initialize data used for blocking.
 * learning_init
 * _trim
+
+  Removes predicates that are ineffective.
 * gen_all_factories
+
+  
 * init_predicates
+
+  Initialize all predicates in a list of PredicateFactory.
 * _list2set
 
   Converts a list of lists to a set of tuples.
