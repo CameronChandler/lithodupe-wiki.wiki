@@ -1,5 +1,8 @@
 
-BPMN for training:
+# BPMN
+
+## BPMN for training:
+The following diagram shows what happens when you start to train a model by running _lithodat_learn.py_:
 ![alt text](https://github.com/CameronChandler/lithodupe-wiki/blob/7f81ec91fc9985d0a61eb9f8ece23fe0db9d86b5/images/BPMN.jpg)
 
 BPMN for deduplicating:
