@@ -40,6 +40,8 @@ Here we can go into lots more depth about explaining how everything works. What 
 
   Converts a set of tuples to a list of lists.
 * get_blocks
+
+  Given a set of predicates, returns a list of blocks, plus samples that never blocks with others.
 * is_blocked
 
   Given a pair of records, returns TRUE if two records are ever blocked together.
