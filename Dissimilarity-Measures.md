@@ -21,29 +21,38 @@ What are the main technical underpinnings in its design?
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 ## DissimilarityMeasures Base Class
 ### AbsoluteDifference
-Calculates the absolute value of difference between two values.
+
 * dissimilarity
+Calculates the absolute value of the difference between two values.
 * __repr__
 
   Returns a string representation of an object as "AbsoluteDifference"
 ### LogAbsoluteDifferene
-Takes log base 10 on the absolute value of difference between two values.
-* dissimilarity
 
+* dissimilarity
+  Takes log base 10 on the absolute value of difference between two values.
 * __repr__
 
   Returns a string representation of an object as "LogAbsoluteDifference"
 
 ### StringLengthDifference
-Calculates the absolute value difference between lengths of two strings.
+
 * dissimilarity
+
+  Calculates the absolute value difference between lengths of two strings.
 * __repr__
 
   Returns a string representation of an object as "StringLengthDifference"
 ### LogLongLatDifference
 * dissimilarity
+
+  Returns dissimilarity score between two points with longitude and latitude.
 * lonlat2xyz
+
+  Converts longitude and latitude into xyz coordinates.
 * rad
+
+  Converts degrees into radians
 * __repr__
 
   Returns a string representation of an object as "LogLongLatDifference"
