@@ -24,14 +24,15 @@ Here we can go into lots more depth about explaining how everything works. What 
 
 * dissimilarity
 
-Calculates the absolute value of the difference between two values.
+  Calculates the absolute value of the difference between two values.
 * __repr__
 
   Returns a string representation of an object as "AbsoluteDifference"
 ### LogAbsoluteDifferene
 
 * dissimilarity
-  Takes log base 10 on the absolute value of difference between two values.
+
+  Takes log base 10 on the absolute value of the difference between two values.
 * __repr__
 
   Returns a string representation of an object as "LogAbsoluteDifference"
