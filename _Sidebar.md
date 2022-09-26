@@ -2,6 +2,7 @@
 * [Home][home]
 * [How it works][how it works]
 # Components
+* [GUI][gui]
 * [Active Learner][activelearner]
 * [Data][data]
 * [Predicate][predicate]
