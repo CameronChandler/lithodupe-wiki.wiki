@@ -23,6 +23,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 ### AbsoluteDifference
 
 * dissimilarity
+
 Calculates the absolute value of the difference between two values.
 * __repr__
 
