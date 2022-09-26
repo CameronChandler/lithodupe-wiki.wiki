@@ -10,6 +10,8 @@ Bullet points that cover purpose of component and its role in the larger context
 When is the component created? Used? Deleted?
 
 What are the inputs/outputs of this component?
+* Inputs: Two values(can be floats or strings).
+* Outputs: A dissimilarity score.
 
 Which other components does this component talk to? What do the interactions look like?
 * Called by Classifying Learner to calculate dissimilarity scores and generate labels of a pair of records.
