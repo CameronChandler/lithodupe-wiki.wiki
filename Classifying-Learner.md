@@ -8,6 +8,8 @@ Bullet points that cover purpose of component and its role in the larger context
 
 When is the component created? Used? Deleted?
 
+What are the inputs/outputs of this component?
+
 Which other components does this component talk to? What do the interactions look like?
 
 What are the main technical underpinnings in its design?
@@ -15,6 +17,7 @@ What are the main technical underpinnings in its design?
 Classifying Learning receives the output from Blocking Learning where rows are blocked together with similar longitude and latitude.
 Classifying Learning then compares each row with the other rows in the same block and comes out with the possibility these two rows are distinct and duplicate records and gives them a label base on the possibility.
 
+This component is consisted of functions listed below.
 ##**init**
 
 ##**_gen_all_features**
