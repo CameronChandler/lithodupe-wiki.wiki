@@ -14,33 +14,33 @@ Which other components does this component talk to? What do the interactions loo
 
 What are the main technical underpinnings in its design?
 
-Classifying Learning receives the output from Blocking Learning where rows are blocked together with similar longitude and latitude.
+Classifying Learning receives the output from Blocking Learning as input where rows are blocked together with similar longitude and latitude.
 Classifying Learning then compares each row with the other rows in the same block and comes out with the possibility these two rows are distinct and duplicate records and gives them a label base on the possibility.
 
 This component is consisted of functions listed below.
 
 ##**init**
-
+Initialize the class and create initial fit
 ##**_gen_all_features**
-
+Generate a list of all possible features (to be selected from)
 ##**fit**
-
+Fit ClassifyingLearner to expert-labelled data
 ##**_feature_selection**
-
+Select the features we will use to train the model according to their importance.
 ##**_gen_X**
-
+Generate feature matrix (Nxk) for N pairs and k features
 ##**_gen_fake_dupes**
-
+create some fake duplicate rows
 ##**_randomly_change**
-
+Make random changes to a row such that it is a non-identical duplicate of the original
 ##**predict_label**
-
+Predict label for each pair of two rows
 ##**predict_prob**
-
+Predict probability of duplication for each pair
 ##**save**
-
+Saves state of classifying learner
 ##**load**
-
+Loads state of classifying learner
 
 # Details
 
