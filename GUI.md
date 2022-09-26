@@ -5,6 +5,8 @@ The gui...
   * [GUI Components](#components)     
      - [Header](#header)
      - [Terminal](#terminal)
+     - [Form](#form)
+     - [Table](#table)
   * [Workflow](#workflow)
   * [Future improvements](#future-improvements)
  
@@ -21,6 +23,12 @@ The gui...
 
 
 #### *Terminal*
+...
+
+#### *Form*
+...
+
+#### *Table*
 ..
 
 [Back to top](#table-of-contents)
