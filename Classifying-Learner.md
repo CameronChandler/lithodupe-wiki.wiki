@@ -15,27 +15,27 @@ What are the main technical underpinnings in its design?
 Classifying Learning receives the output from Blocking Learning where rows are blocked together with similar longitude and latitude.
 Classifying Learning then compares each row with the other rows in the same block and comes out with the possibility these two rows are distinct and duplicate records and gives them a label base on the possibility.
 
-##_init_
+##**init**
 
-##_gen_all_features
+##**_gen_all_features**
 
-##fit
+##**fit**
 
-##_feature_selection
+##**_feature_selection**
 
-##_gen_X
+##**_gen_X**
 
-##_gen_fake_dupes
+##**_gen_fake_dupes**
 
-##_randomly_change
+##**_randomly_change**
 
-##predict_label
+##**predict_label**
 
-##predict_prob
+##**predict_prob**
 
-##save
+##**save**
 
-##load
+##**load**
 
 
 # Details
