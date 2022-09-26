@@ -18,6 +18,7 @@ Classifying Learning receives the output from Blocking Learning where rows are b
 Classifying Learning then compares each row with the other rows in the same block and comes out with the possibility these two rows are distinct and duplicate records and gives them a label base on the possibility.
 
 This component is consisted of functions listed below.
+
 ##**init**
 
 ##**_gen_all_features**
