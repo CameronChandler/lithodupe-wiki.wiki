@@ -2,7 +2,7 @@
 * [Home][home]
 * [How it works][how it works]
 # Components
-* [GUI][GUI]
+* [GUI][gui]
 * [Active Learner][activelearner]
 * [Data][data]
 * [Predicate][predicate]
@@ -12,6 +12,7 @@
 * [Matcher][matcher]
 * [Deduper][deduper]
 
+[gui]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
 [activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
