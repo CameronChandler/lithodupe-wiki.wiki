@@ -10,8 +10,19 @@ Which other components does this component talk to? What do the interactions loo
 
 What are the main technical underpinnings in its design?
 
-Classifying Learning receives the output from Blocking Learning as input where rows are blocked together with similar longitude and latitude.
-Classifying Learning then compares each row with the other rows in the same block and comes out with the possibility these two rows are distinct and duplicate records and gives them a label base on the possibility.
+**inputs**: Pairs of data, each pair consists of two rows.
+**outputs**: The label and possibility for each pair of data.
+
+Classifying Learner receives the output from Blocking Learning as input where rows are blocked together with similar longitude and latitude.
+Classifying Learner then compares each row with the other rows in the same block and comes out with the possibility these two rows are distinct and duplicate records and gives them a label base on the possibility.
+
+Classifying Learner mainly uses the functions we define in dissimilarity_measures to transform the infomations contain in dataset to numerical data which could be used to train our LogisticRegression model.
+
+The outputs of Classifying Learner are mainly used by Active Learner and Matcher.
+
+Active Learner uses Classifying Learner to generate disagreement set where the labels from Classifying Learner and Blocking Learner are different, disagreement set will be used to further improve the profermance of our model. For more details, please refer to [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
+
+Matcher uses Classifying Learner to calculate the possibilities of pairs and classifies there pairs into different clusters base on the possibilities, each cluster contains rows are identified duplicate. For more details, please refer to [Matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
 
 Main techinal methods involved in this class is LogisticRegression.
 
