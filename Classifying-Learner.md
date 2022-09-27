@@ -11,6 +11,7 @@ Which other components does this component talk to? What do the interactions loo
 What are the main technical underpinnings in its design?
 
 **inputs**: Pairs of data, each pair consists of two rows.
+
 **outputs**: The label and possibility for each pair of data.
 
 Classifying Learner receives the output from Blocking Learning as input where rows are blocked together with similar longitude and latitude.
@@ -26,7 +27,7 @@ Matcher uses Classifying Learner to calculate the possibilities of pairs and cla
 
 Main techinal methods involved in this class is LogisticRegression.
 
-This component is consisted of functions listed below.
+## This component is consisted of functions listed below.
 
 **init**
 
