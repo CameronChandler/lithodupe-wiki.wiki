@@ -70,47 +70,47 @@ The labels then are compared with the result of Blocking Learner, and the output
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
-##init
+## init
 
 Initialize the class and create initial fit
 
-##_gen_all_features
+## _gen_all_features
 
 Generate a list of all possible features (to be selected from)
 
-##fit
+## fit
 
 Fit ClassifyingLearner to expert-labelled data
 
-##_feature_selection
+## _feature_selection
 
 Select the features we will use to train the model according to their importance.
 
-##_gen_X
+## _gen_X
 
 Generate feature matrix (Nxk) for N pairs and k features
 
-##_gen_fake_dupes
+## _gen_fake_dupes
 
 create some fake duplicate rows
 
-##_randomly_change
+## _randomly_change
 
 Make random changes to a row such that it is a non-identical duplicate of the original
 
-##predict_label
+## predict_label
 
 Predict label for each pair of two rows
 
-##predict_prob
+## predict_prob
 
 Predict probability of duplication for each pair
 
-##save
+## save
 
 Saves state of classifying learner
 
-##load
+## load
 
 Loads state of classifying learner
 
