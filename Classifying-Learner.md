@@ -20,9 +20,9 @@ Classifying Learner mainly uses the functions we define in dissimilarity_measure
 
 The outputs of Classifying Learner are mainly used by Active Learner and Matcher.
 
-Active Learner uses Classifying Learner to generate disagreement set where the labels from Classifying Learner and Blocking Learner are different, disagreement set will be used to further improve the profermance of our model. For more details, please refer to [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
+Active Learner uses Classifying Learner to generate disagreement set where the labels from Classifying Learner and Blocking Learner are different, disagreement set will be used to further improve the profermance of our model. For more details, please refer to [Active Learner]: (https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner)
 
-Matcher uses Classifying Learner to calculate the possibilities of pairs and classifies there pairs into different clusters base on the possibilities, each cluster contains rows are identified duplicate. For more details, please refer to [Matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
+Matcher uses Classifying Learner to calculate the possibilities of pairs and classifies there pairs into different clusters base on the possibilities, each cluster contains rows are identified duplicate. For more details, please refer to [Matcher]: (https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher)
 
 Main techinal methods involved in this class is LogisticRegression.
 
