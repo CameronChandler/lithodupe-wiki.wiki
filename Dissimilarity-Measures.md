@@ -26,7 +26,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 
 * dissimilarity
 
-  Calculates the absolute value of the difference between two values.
+  Calculates the absolute value of the difference between two values. The dissimilarity measure between 2.1 and 2.2 is 0.1.
 * __repr__
 
   Returns a string representation of an object as "AbsoluteDifference"
