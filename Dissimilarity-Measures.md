@@ -43,7 +43,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 
 * dissimilarity
 
-  Calculates the absolute value difference between lengths of two strings.
+  Calculates the absolute value of difference between lengths of two strings.
 * __repr__
 
   Returns a string representation of an object as "StringLengthDifference"
