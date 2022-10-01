@@ -47,7 +47,7 @@ What are the main technical underpinnings in its design?
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
-## \_init_\
+## \_____init_____
 * This method sets the input and initialises `Matcher.py`
 
 * Load existing models and read raw data from _file_paths_ input:
@@ -68,7 +68,7 @@ marginal_probability: float=0.5
 ```
 * `Matcher.py` will be initialised with these input. (Details see [Matcher](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher))
 
-## `deduplicate()`
+## deduplicate()
 * This method is the main one of this class. It returns the dataframe of deduplicated records and dropped records. 
 * It calls method `_pick_survivor()` to pick up survior in each cluster that `Matcher.py` divides into. 
 * The survivors are listed in IDs out of order, so it sorts the IDs by raw data order and it also implements `Data.get_rows(ids)` method(Details see [Data](https://github.com/CameronChandler/lithodupe-wiki/wiki/Data))to generate the details of the survivor records into data frames.
@@ -77,8 +77,8 @@ marginal_probability: float=0.5
 dropped_data.insert(loc=1, column='SURVIVOR_' + column.upper(), value=deduplicated_data.loc[dropped_survivors, column].to_list())
 ``` 
 
-## `_pick_survivor()`
-## `_score()`
+## _pick_survivor()
+## _score()
 
 # Example Use Cases
 
