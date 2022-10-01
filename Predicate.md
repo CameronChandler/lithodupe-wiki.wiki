@@ -39,14 +39,14 @@ What are the main technical underpinnings in its design?
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
-# Predicate Base Class
-## \_____init_____
+## Predicate Base Class
+### \_____init_____
 * Initializes dataframe used for predicate.
 
-## max_block_size
+### max_block_size
 * Returns the size of the largest block in a list of blocks.
 
-## _gen_blocks
+### _gen_blocks
 * Returns a list of blocks for a given predicate.
 
 ##is_blocked
