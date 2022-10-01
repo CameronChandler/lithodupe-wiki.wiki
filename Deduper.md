@@ -78,7 +78,21 @@ dropped_data.insert(loc=1, column='SURVIVOR_' + column.upper(), value=deduplicat
 ``` 
 
 ## _pick_survivor()
+* This method selects the record with highest score calculated by **_score()** method in each cluster.
+* Return a list of best records' IDs.
+
 ## _score()
+* This method determines which records are more valuable compared among potential duplicates.
+* By default, it selects the records with most information (More rows are not empty):
+```
+row = self.data.get_rows(record_id)
+return len(row[row.notna()])
+```
+* You can add weights on specific rows to update the calculation of score, for example:
+```
+row = self.data.get_rows(record_id)
+return len(row[row.notna()]) + W_1 * row[R_1] + ... + W_n * row[R_n]
+```
 
 # Example Use Cases
 
