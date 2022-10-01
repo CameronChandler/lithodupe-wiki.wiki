@@ -1,8 +1,8 @@
 # Lithodupe
 * [Home][home]
 * [How it works][how it works]
-# Components
-## Model training
+## Components
+### Model training
 * [GUI][gui]
 * [Active Learner][activelearner]
 * [Data][data]
@@ -10,7 +10,7 @@
 * [Dissimilarity Measures][dissimilarity measures]
 * [Blocking Learner][blockinglearner]
 * [Classifying Learner][classifyinglearner]
-## Deduplication
+### Deduplication
 * [Matcher][matcher]
 * [Deduper][deduper]
 
