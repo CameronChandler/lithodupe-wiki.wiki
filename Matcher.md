@@ -31,7 +31,7 @@ The input of `Matcher.py`:
 The output of `Matcher.py`:
 | Name          | Description                                                      | Type   |
 | --------------|------------------------------------------------------------------| -------|
-| final clusters|<br >each cluster (ideally) contains duplicate data. <\br>  any two clusters also represent two different sets of duplicate data | list[listp[RecordID] |
+| final clusters| each cluster (ideally) contains duplicate data. <br>  any two clusters also represent two different sets of duplicate data | list[listp[RecordID] |
 
 
 What are the inputs/outputs of this component?
