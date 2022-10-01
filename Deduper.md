@@ -43,11 +43,26 @@ What are the main technical underpinnings in its design?
 
 * For each cluster, pick one record with the most informatin (the number of columns that are not empty)
 
-# Details
+# Methods Details
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
-## 1. `_init_`
+## `_init_`
+1. Load existing models and read raw data from _file_paths_ input:
+The default file paths dictionary is stored in `config.yml`. Here is an example:
+```
+file_paths:
+  classifying_learner: ../save/model/classifying_learner.pkl
+  blocking_learner: ../save/model/blocking_learner.pkl
+  data_output: ../save/data/data_output.csv
+  dropped_output: ../save/data/dropped_output.csv
+  labelled_data: ../save/labels/labelled_data.csv
+  data_input: ../../test10000.csv
+  app_icon_path: ../images/Lithodupe.png
+  log_file: ../save/model/lithodupe.log
+```
+
+
 ## 2. `deduplicate()`
 ## 3. `_pick_survivor()`
 ## 4. `_score()`
