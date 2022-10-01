@@ -56,8 +56,12 @@ Here we can go into lots more depth about explaining how everything works. What 
 
   Converts a list of lists to a set of tuples.
 ##  _set2list
+* Converts a set of tuples to a list of lists.
+```
+_set2list({(1, 2), (3, 4)}) -> [[1, 2], [3, 4]]
 
-  Converts a set of tuples to a list of lists.
+``` 
+
 ##  get_blocks
 
   Given a set of predicates, returns a list of blocks, plus samples that never blocks with others.
