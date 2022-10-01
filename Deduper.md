@@ -13,16 +13,20 @@ As `Matcher.py` executes, the input of records has been divided into clusters ba
 
 ## Process
 
-Created when running `lithodupe_dedupe.py`
+1. Created when running `lithodupe_dedupe.py` or command `Python lithodupe_dedupe`;
+2. Input variable _marginal_probability_ and dirctionary _file_paths_;
+3. Call `Matcher.py`;
+4. Execute main method `deduplicate`;
+5. Return result data
 
 ## Input and Output
 ### Input
 The input of 'Deduper.py':
 
-| Name                 | Description                                           | Type       | Default   |
-| :------------------: |-------------------------------------------------------| :---------:| :--------:|
-| marginal probability | percentage set to distinguish distinct and duplicated | variable   | 50% (0.5) |
-| file_paths           | directions to read existing models and write results  | dictionary | config.yml|
+| Name                 | Description                                                                  | Type       | Default   |
+| :------------------: |------------------------------------------------------------------------------| :---------:| :--------:|
+| marginal_probability | percentage set to distinguish distinct and duplicated                        | variable   | 50% (0.5) |
+| file_paths           | directions to read existing models and raw data as well as to write results  | dictionary | config.yml|
 
 ### Output
 The output of 'Deduper.py':
@@ -31,18 +35,6 @@ The output of 'Deduper.py':
 | date time data_output          | deduplicated records                                               | CSV file | ../save/data/ |
 | date time dropped_output       | records dropped with indexes showing corrsponding surviors results | CSV file | ../save/data/ |
 | number of dropped records      | how many records have been dropped by 'Deduper.py'                 | value    | show on screen|
-
-1. CSV file for deduplicated records
-
-2. CSV file for dropped records
-
-3. Show the number of dropped records on screen
-
-Which other components does this component talk to? What do the interactions look like?
-
-* Matcher.py : call it when initial deduper, providing final clusters
-
-* Data.py: read data into deduper and get the whole role by entering the record ID
 
 What are the main technical underpinnings in its design?
 
