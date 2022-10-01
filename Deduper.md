@@ -14,9 +14,9 @@ As `Matcher.py` executes, the input of records has been divided into clusters ba
 ## Process
 
 1. Created when running `lithodupe_dedupe.py` or command ```Python3 lithodupe/lithodupe_dedupe```;
-2. [Input variable _marginal_probability_ and dirctionary _file_paths_](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper#input);
+2. [Input variable **marginal_probability** and dirctionary **file_paths**](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper#input);
 3. [Call `Matcher.py` to get clusters](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher);
-4. Run main method *deduplicate*;
+4. Run main method **deduplicate**;
 5. [Return result data](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper#output)
 
 ## Input and Output
@@ -50,7 +50,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 ## \_____init_____
 * This method sets the input and initialises `Matcher.py`
 
-* Load existing models and read raw data from _file_paths_ input:
+* Load existing models and read raw data from **file_paths** input:
 The default file paths dictionary is stored in `config.yml`. Here is an example showing file directions related to `Deduper.py`:
 ```
 file_paths:
@@ -60,9 +60,9 @@ file_paths:
   dropped_output: ../save/data/dropped_output.csv
   data_input: ../../test10000.csv
 ```
-> *classifying_learner* and *blocking_learner* are the direactions of existing trained model. *data_output* and *dropped_output* are the paths to save the output csv files. *data_input* is the raw data csv file. You can modify the paths in `config.yml` with your loacl directions of files.
+> **classifying_learner** and **blocking_learner** are the direactions of existing trained model. **data_output** and **dropped_output** are the paths to save the output csv files. **data_input** is the raw data csv file. You can modify the paths in `config.yml` with your loacl directions of files.
 * Marginal probability is important to determine the duplication. It represents to what degree/percentage two records are considered as duplicated. By default, it is set as 0.5 (50%), which means two records are supposed to be distinct if their similarity rate is lower than 50% 
-and vice versa. You can edit it under *_init_* method:
+and vice versa. You can edit it under **_init_** method:
 ```
 marginal_probability: float=0.5
 ```
@@ -70,8 +70,8 @@ marginal_probability: float=0.5
 
 ## deduplicate()
 * This method is the main one of this class. It returns the dataframe of deduplicated records and dropped records. 
-* It calls method *_pick_survivor()* to pick up survior in each cluster that `Matcher.py` divides into. 
-* The survivors are listed in IDs out of order, so it sorts the IDs by raw data order and it also implements *Data.get_rows(ids)* method (Details see [Data](https://github.com/CameronChandler/lithodupe-wiki/wiki/Data)) to generate the details of the survivor records into data frames.
+* It calls method **_pick_survivor()** to pick up survior in each cluster that `Matcher.py` divides into. 
+* The survivors are listed in IDs out of order, so it sorts the IDs by raw data order and it also implements **Data.get_rows(ids)** method (Details see [Data](https://github.com/CameronChandler/lithodupe-wiki/wiki/Data)) to generate the details of the survivor records into data frames.
 * It also add one column in dropped records dataframe to show the corresponding survivor records:
 ```
 dropped_data.insert(loc=1, column='SURVIVOR_' + column.upper(), value=deduplicated_data.loc[dropped_survivors, column].to_list())
