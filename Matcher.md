@@ -14,8 +14,7 @@ The idea of `Matcher.py` is divided records into clusters so that the duplicated
 and [`Classifying_learner.py`](https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner);
 3. [Cluster in each block](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#cluster_each_block);
 4. [Merge clusters](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#_merge_clusters);
-5. Return final clusters
-
+5. [Return final clusters](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#output)
 ## Input and Output
 
 ### Input
@@ -32,7 +31,7 @@ The input of `Matcher.py`:
 The output of `Matcher.py`:
 | Name          | Description                                                      | Type   |
 | --------------|------------------------------------------------------------------| -------|
-| final clusters| each cluster (ideally) contains duplicate data; <br>any two clusters also represent two different sets of duplicate data | list[listp[RecordID] |
+| final clusters| each cluster (ideally) contains duplicate data; <br>any two clusters also represent two different sets of duplicate data | list[list[RecordID] |
 
 # Details
 
