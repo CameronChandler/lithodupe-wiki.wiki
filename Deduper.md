@@ -51,7 +51,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 This method sets the input and initialises `Matcher.py`
 ***
 
-Load existing models and read raw data from _file_paths_ input:
+* Load existing models and read raw data from _file_paths_ input:
 The default file paths dictionary is stored in `config.yml`. Here is an example showing file directions related to `Deduper.py`:
 ```
 file_paths:
@@ -62,7 +62,7 @@ file_paths:
   data_input: ../../test10000.csv
 ```
 > `classifying_learner` and `blocking_learner` are the direactions of existing trained model. `data_output` and `dropped_output` are the paths to save the output csv files. `data_input` is the raw data csv file. You can modify the paths in `config.yml` with your loacl directions of files.
-Marginal probability is important to determine the duplication. It represents to what degree/percentage two records are considered as duplicated. By default, it is set as 0.5 (50%), which means two records are supposed to be distinct if their similarity rate is lower than 50% 
+* Marginal probability is important to determine the duplication. It represents to what degree/percentage two records are considered as duplicated. By default, it is set as 0.5 (50%), which means two records are supposed to be distinct if their similarity rate is lower than 50% 
 and vice versa. You can edit it under `_init_` method:
 ```
 marginal_probability: float=0.5
