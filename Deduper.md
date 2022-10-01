@@ -19,7 +19,7 @@ Created when running `lithodupe_dedupe.py`
 ### Input
 The input of 'Deduper.py':
 
-| Name                 | Description                                           | Type       | Default   |
+| Name                      | Description                                                       | Type       | Default        |
 | ------------------------- |-------------------------------------------------------------------| :---------:| :-------------:|
 | marginal probability | percentage set to distinguish distinct and duplicated | variable   | 50% (0.5) |
 | file_paths           | directions to read existing models and write results  | dictionary | config.yml|
