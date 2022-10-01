@@ -62,7 +62,7 @@ file_paths:
 ```
 > **classifying_learner** and **blocking_learner** are the direactions of existing trained model. **data_output** and **dropped_output** are the paths to save the output csv files. **data_input** is the raw data csv file. You can modify the paths in `config.yml` with your loacl directions of files.
 * Marginal probability is important to determine the duplication. It represents to what degree/percentage two records are considered as duplicated. By default, it is set as 0.5 (50%), which means two records are supposed to be distinct if their similarity rate is lower than 50% 
-and vice versa. You can edit it under **_init_** method:
+and vice versa. You can edit it under **\_init_** method:
 ```
 marginal_probability: float=0.5
 ```
