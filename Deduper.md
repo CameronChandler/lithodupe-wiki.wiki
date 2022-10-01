@@ -20,14 +20,14 @@ Created when running `lithodupe_dedupe.py`
 The input of 'Deduper.py':
 
 | Name                 | Description                                           | Type       | Default   |
-| -------------------- |:-----------------------------------------------------:| :---------:| :--------:|
+| -------------------- |-----------------------------------------------------| :---------:| :--------:|
 | marginal probability | percentage set to distinguish distinct and duplicated | variable   | 50% (0.5) |
 | file_paths           | directions to read existing models and write results  | dictionary | config.yml|
 
 ### Output
 The output of 'Deduper.py':
-| Name                      | :Description:                                                      | Type     | Path          |
-| ------------------------- |:-------------------------------------------------------------------| :--------:| :-------------:|
+| Name                      | Description                                                        | Type     | Path          |
+| ------------------------- |-------------------------------------------------------------------| :--------:| :-------------:|
 | date data_output          | deduplicated records                                               | CSV file | ../save/data/ |
 | date dropped_output       | records dropped with indexes showing corrsponding surviors results | CSV file | ../save/data/ |
 | number of dropped records | how many records have been dropped by 'Deduper.py'                 | value    | show on screen|
