@@ -3,8 +3,6 @@
 # Purpose
 Block records with shared features together given a set of predicates.
 
-One to two sentences on what the component does or is for.
-
 # Overview
 
 Bullet points that cover purpose of component and its role in the larger context
