@@ -66,10 +66,15 @@ and vice versa. You can edit it under `_init_` method:
 ```
 marginal_probability: float=0.5
 ```
-### `deduplicate()`
+* `Matcher.py` will be initialised with these input. Details see [Matcher](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher)
 
-## 3. `_pick_survivor()`
-## 4. `_score()`
+## `deduplicate()`
+* This method is the main one of this class. It returns the dataframe of deduplicated records and dropped records. 
+* It calls method `_pick_survivor()` to pick up survior in each cluster that `Matcher.py` divides into. 
+* The survivors are listed in IDs out of order, so it sorts the IDs by raw data order and it also implements 'Data.get_rows(ids)' to generate the details of the survivor records into data frames. Details see [Data](https://github.com/CameronChandler/lithodupe-wiki/wiki/Data)
+
+## `_pick_survivor()`
+## `_score()`
 
 # Example Use Cases
 
