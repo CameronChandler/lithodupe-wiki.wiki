@@ -31,26 +31,19 @@ The input of `Matcher.py`:
 The output of `Matcher.py`:
 | Name          | Description                                                      | Type   |
 | --------------|------------------------------------------------------------------| -------|
-| final clusters| each cluster (ideally) contains duplicate data. <br>  any two clusters also represent two different sets of duplicate data | list[listp[RecordID] |
-
-
-What are the inputs/outputs of this component?
-
-Which other components does this component talk to? What do the interactions look like?
-
-What are the main technical underpinnings in its design?
+| final clusters| each cluster (ideally) contains duplicate data; <br>any two clusters also represent two different sets of duplicate data | list[listp[RecordID] |
 
 # Details
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
-1. _init_
-2. cluster()
-3. distance()
-4. cluster_each_block()
-5. _merge_clusters()
-6. _to_graph()
-7. _to_edges()
+## \_init_
+## cluster()
+## distance()
+## cluster_each_block()
+## _merge_clusters()
+## _to_graph()
+## _to_edges()
 
 # Example Use Cases
 
