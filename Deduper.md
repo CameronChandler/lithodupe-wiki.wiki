@@ -16,7 +16,7 @@ As `Matcher.py` executes, the input of records has been divided into clusters ba
 1. Created when running `lithodupe_dedupe.py` or command ```Python3 lithodupe/lithodupe_dedupe```;
 2. [Input variable **marginal_probability** and dirctionary **file_paths**](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper#input);
 3. [Call `Matcher.py` to get clusters](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher);
-4. Run main method **deduplicate**;
+4. [Run main method **deduplicate**](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper#deduplicate);
 5. [Return result data](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper#output)
 
 ## Input and Output
