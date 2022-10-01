@@ -14,11 +14,12 @@ As `Matcher.py` executes, the input of records has been divided into clusters ba
 ## Process
 
 1. Created when running `lithodupe_dedupe.py` or command `Python lithodupe_dedupe`;
-2.[Input variable _marginal_probability_ and dirctionary _file_paths_](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper#input);
+2.
+[Input variable _marginal_probability_ and dirctionary _file_paths_](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper#input);
 3. Call `Matcher.py`;
 4. Execute main method `deduplicate`;
-5. Return result data
-
+5. 
+[Return result data](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper#output)
 ## Input and Output
 ### Input
 The input of 'Deduper.py':
