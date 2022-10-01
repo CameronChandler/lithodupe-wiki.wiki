@@ -2,7 +2,7 @@
 
 # Motivation
 
-As `Matcher.py` executes, the input of records has been divided into clusters based on existing models. The records are potentially duplicated if they are in the same cluster while they are distinct if they are in different clustes. `Deduper.py` will pick up one survivor among each cluster as the deduplicated record. The rule of pick-up is based on '_score' method. All survuiors form the final deduplicated output.
+As `Matcher.py` executes, the input of records has been divided into clusters based on existing models. The records are potentially duplicated if they are in the same cluster while they are distinct if they are in different clustes. `Deduper.py` will pick up one survivor among each cluster as the deduplicated record. The rule of pick-up is based on `_score` method. All survuiors form the final deduplicated output.
 
 # Overview
 
