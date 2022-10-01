@@ -26,7 +26,7 @@ The input of 'Deduper.py':
 
 ### Output
 The output of 'Deduper.py':
-| Name                      | Description                                                        | Type     | Path          |
+| Name                      | :Description:                                                      | Type     | Path          |
 | ------------------------- |:-------------------------------------------------------------------| :--------:| :-------------:|
 | date data_output          | deduplicated records                                               | CSV file | ../save/data/ |
 | date dropped_output       | records dropped with indexes showing corrsponding surviors results | CSV file | ../save/data/ |
