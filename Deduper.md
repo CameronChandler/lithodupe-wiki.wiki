@@ -2,7 +2,7 @@
 
 # Purpose
 
-As `Matcher.py` execute, the input of records has been divided into clusters based on existing models. The records are potentially duplicated if they are in the same cluster while they are distinct if they are in different clustes. `deduper.py` will pick up one survivor among each cluster as the deduplicated record. All survuiors form the final deduplicated output.
+As `Matcher.py` execute, the input of records has been divided into clusters based on existing models. The records are potentially duplicated if they are in the same cluster while they are distinct if they are in different clustes. `Deduper.py` will pick up one survivor among each cluster as the deduplicated record. All survuiors form the final deduplicated output.
 
 # Overview
 
@@ -13,13 +13,16 @@ Bullet points that cover purpose of component and its role in the larger context
 
 When is the component created? Used? Deleted?
 
-Created when running lithodupe_dedupe.py
+Created when running `lithodupe_dedupe.py`
 
 What are the inputs/outputs of this component?
 * Input: 
-1. files: including csv file needs to be deduplicated and trained models stored previously.
+The input of 'Deduper.py'
 
-2. variables: marginal probability which indicates the percentage distinguish distinct and duplicated.
+| Name                 | Description                                           | Type       | Default   |
+| -------------------- |:-----------------------------------------------------:| ----------:| ---------:|
+| marginal probability | percentage set to distinguish distinct and duplicated | variable   | 50% (0.5) |
+| file_paths           | directions to read existing models and write results  | dictionary | config.yml|
 
 * Output:
 1. CSV file for deduplicated records
