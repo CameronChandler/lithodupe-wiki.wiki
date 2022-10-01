@@ -1,6 +1,6 @@
 # Motivation
 
-The idea of `Matcher.py` is divided records into clusters so that the duplicated records are in the same cluster. The clustering is based on the **sklearn.cluster.AgglomerativeClustering**. The trained model from `classifying_learner.py' is implemented to calculate the distance in the clustering process. However, it takes time and space to conduct clustering through the whole dataset. Therefore, the trained model from `blcoking_learner.py` is applied to group big dataset into small blocks. The clustering can be conduct in each block. There are two issues, one is that a cluster can be a subset of another cluster and another is grouping duplicates. **Connected components graph algorithm** is implemented to handle both of them.
+The idea of `Matcher.py` is divided records into clusters so that the duplicated records are in the same cluster. The clustering is based on the **sklearn.cluster.AgglomerativeClustering**. The trained model from `Classifying_learner.py` is implemented to calculate the distance in the clustering process. However, it takes time and space to conduct clustering through the whole dataset. Therefore, the trained model from `Blcoking_learner.py` is applied to group big dataset into small blocks. The clustering can be conduct in each block. There are two issues, one is that a cluster can be a subset of another cluster and another is grouping duplicates. **Connected components graph algorithm** is implemented to handle both of them.
 
 # Overview
 
@@ -10,8 +10,9 @@ The idea of `Matcher.py` is divided records into clusters so that the duplicated
 
 ## Process
 1. [Implemented when executing `deduper.py`](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper);
-2. Load trained models and call `blocking_learner.py` and `classifying_learner.py`;
-3. Cluster in each block;
+2. Load trained models and call [`Blocking_learner.py`](https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner) 
+and [`Classifying_learner.py`](https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner);
+3. [Cluster in each block](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#cluster_each_block);
 4. Merge clusters;
 5. Return final clusters
 
