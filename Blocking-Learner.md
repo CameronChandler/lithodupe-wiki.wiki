@@ -40,7 +40,7 @@ What are the main technical underpinnings in its design?
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 ## \_____init_____
-* Initialize data used for blocking.
+* Initializes data used for blocking.
   
 ##  learning_init
 ##  _trim
