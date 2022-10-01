@@ -2,7 +2,7 @@
 
 # Purpose
 
-Deduplicate the input data csv file according to the existing models
+As `Matcher.py` execute, the input of records has been divided into clusters based on existing models. The records are potentially duplicated if they are in the same cluster while they are distinct if they are in different clustes. `deduper.py` will pick up one survivor among each cluster as the deduplicated record. All survuiors form the final deduplicated output.
 
 # Overview
 
