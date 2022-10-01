@@ -49,21 +49,20 @@ Here we can go into lots more depth about explaining how everything works. What 
 
 ### 1. `_init_`
 Load existing models and read raw data from _file_paths_ input:
-The default file paths dictionary is stored in `config.yml`. Here is an example:
+The default file paths dictionary is stored in `config.yml`. Here is an example showing file directions related to `Deduper.py`:
 ```
 file_paths:
   classifying_learner: ../save/model/classifying_learner.pkl
   blocking_learner: ../save/model/blocking_learner.pkl
   data_output: ../save/data/data_output.csv
   dropped_output: ../save/data/dropped_output.csv
-  labelled_data: ../save/labels/labelled_data.csv
   data_input: ../../test10000.csv
-  app_icon_path: ../images/Lithodupe.png
-  log_file: ../save/model/lithodupe.log
 ```
+`classifying_learner` and `blocking_learner` are the direactions of existing trained model. `data_output` and `dropped_output` are the paths to save the output csv files. `data_input` is the raw data csv file. You can modify the paths in `config.yml` with your loacl directions of files.
 
 
-## 2. `deduplicate()`
+### 2. `deduplicate()`
+
 ## 3. `_pick_survivor()`
 ## 4. `_score()`
 
