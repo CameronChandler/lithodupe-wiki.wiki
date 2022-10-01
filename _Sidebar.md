@@ -2,10 +2,10 @@
 * [Home][home]
 * [How it works][how it works]
 ## Components
+* [Data][data]
 ### Model training
 * [GUI][gui]
 * [Active Learner][activelearner]
-* [Data][data]
 * [Predicate][predicate]
 * [Dissimilarity Measures][dissimilarity measures]
 * [Blocking Learner][blockinglearner]
