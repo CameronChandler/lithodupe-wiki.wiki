@@ -49,22 +49,22 @@ Here we can go into lots more depth about explaining how everything works. What 
 ### _gen_blocks
 * Returns a list of blocks for a given predicate.
 
-##is_blocked
+### is_blocked
 * Given a pair of records, return True if a pair is ever blocked together.
 
-## _gen_predicate_column
+### _gen_predicate_column
 
-## get_predicate_value
+### get_predicate_value
 
-## round_down(value, dp=0)
+### round_down(value, dp=0)
 * Round down a value to given decimal places. Default decimal place is 0, a value is rounded down to the nearest integer.
 
-## _shift(offset=False, dp=0)
+### _shift(offset=False, dp=0)
 * Rounds down a value to given decimal places and an offset.
-# LongLatPredicate
+## LongLatPredicate
 * Records with the same rounded longitude AND latitude will be blocked together.
 
-## \_____init_____
+### \_____init_____
 * Specifies offset and decimal places.
 * _gen_predicate_column
 
