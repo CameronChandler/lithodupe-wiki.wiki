@@ -47,8 +47,8 @@ What are the main technical underpinnings in its design?
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
-## `_init_`
-1. Load existing models and read raw data from _file_paths_ input:
+### 1. `_init_`
+Load existing models and read raw data from _file_paths_ input:
 The default file paths dictionary is stored in `config.yml`. Here is an example:
 ```
 file_paths:
