@@ -47,9 +47,8 @@ What are the main technical underpinnings in its design?
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
-### `_init_`
-This method sets the input and initialises `Matcher.py`
-***
+## `_init_`
+* This method sets the input and initialises `Matcher.py`
 
 * Load existing models and read raw data from _file_paths_ input:
 The default file paths dictionary is stored in `config.yml`. Here is an example showing file directions related to `Deduper.py`:
