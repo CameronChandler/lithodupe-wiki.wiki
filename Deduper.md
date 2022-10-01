@@ -32,7 +32,7 @@ The input of `Deduper.py`:
 
 The output of `Deduper.py`:
 | Name                      | Description                                                        | Type    | Path         |
-| --------------------------|--------------------------------------------------------------------| --------| -------------|
+| --------------------------|--------------------------------------------------------------------| --------| ---|
 | date time data_output     | deduplicated records                                               | CSV file| ../save/data/|
 | date time dropped_output  | records dropped with indexes showing corrsponding surviors results | CSV file| ../save/data/|
 | number of dropped records | how many records have been dropped by 'Deduper.py'                 | value   | show on screen|
