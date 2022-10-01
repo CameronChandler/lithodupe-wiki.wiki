@@ -39,31 +39,33 @@ What are the main technical underpinnings in its design?
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
-## Predicate Base Class
+# Predicate Base Class
 ## \_____init_____
 * Initializes dataframe used for predicate.
+
 ## max_block_size
+* Returns the size of the largest block in a list of blocks.
 
-  Returns the size of the largest block in a list of blocks.
-* _gen_blocks
+## _gen_blocks
+* Returns a list of blocks for a given predicate.
 
-  Returns a list of blocks for a given predicate.
-* is_blocked
+##is_blocked
+* Given a pair of records, return True if a pair is ever blocked together.
 
-  Given a pair of records, return True if a pair is ever blocked together.
-* _gen_predicate_column
-* get_predicate_value
-* round_down(value, dp=0)
+## _gen_predicate_column
 
-  Round down a value to given decimal places. Default decimal place is 0, a value is rounded down to the nearest integer.
-* _shift(offset=False, dp=0)
+## get_predicate_value
 
-  Rounds down a value to given decimal places and an offset.
-### LongLatPredicate
-Records with the same rounded longitude AND latitude will be blocked together.
-* __init__
+## round_down(value, dp=0)
+* Round down a value to given decimal places. Default decimal place is 0, a value is rounded down to the nearest integer.
 
-  Specifies offset and decimal places.
+## _shift(offset=False, dp=0)
+* Rounds down a value to given decimal places and an offset.
+# LongLatPredicate
+* Records with the same rounded longitude AND latitude will be blocked together.
+
+## \_____init_____
+* Specifies offset and decimal places.
 * _gen_predicate_column
 
   Returns the rounded values for columns of longitude and latitude in a dataframe.
