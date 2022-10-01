@@ -23,19 +23,19 @@ As `Matcher.py` executes, the input of records has been divided into clusters ba
 
 The input of `Deduper.py`:
 
-| Name                 | Description                                                                  | Type       | Default   |
-| :------------------: |------------------------------------------------------------------------------| :---------:| :--------:|
-| marginal_probability | percentage set to distinguish distinct and duplicated                        | variable   | 50% (0.5) |
-| file_paths           | directions to read existing models and raw data as well as to write results  | dictionary | config.yml|
+| Name                | Description                                                                | Type      | Default   |
+| ------------------- |----------------------------------------------------------------------------|-----------| --------|
+| marginal_probability| percentage set to distinguish distinct and duplicated                      | variable  | 50% (0.5) |
+| file_paths          | directions to read existing models and raw data as well as to write results| dictionary| config.yml|
 
 ### Output
 
 The output of `Deduper.py`:
-| Name                           | Description                                                        | Type     | Path          |
-| :-----------------------------:|--------------------------------------------------------------------| :-------:| :------------:|
-| date time data_output          | deduplicated records                                               | CSV file | ../save/data/ |
-| date time dropped_output       | records dropped with indexes showing corrsponding surviors results | CSV file | ../save/data/ |
-| number of dropped records      | how many records have been dropped by 'Deduper.py'                 | value    | show on screen|
+| Name                      | Description                                                        | Type    | Path         |
+| --------------------------|--------------------------------------------------------------------| --------| -------------|
+| date time data_output     | deduplicated records                                               | CSV file| ../save/data/|
+| date time dropped_output  | records dropped with indexes showing corrsponding surviors results | CSV file| ../save/data/|
+| number of dropped records | how many records have been dropped by 'Deduper.py'                 | value   | show on screen|
 
 What are the main technical underpinnings in its design?
 
