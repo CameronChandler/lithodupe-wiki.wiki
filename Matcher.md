@@ -13,7 +13,7 @@ The idea of `Matcher.py` is divided records into clusters so that the duplicated
 2. Load trained models and call [`Blocking_learner.py`](https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner) 
 and [`Classifying_learner.py`](https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner);
 3. [Cluster in each block](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#cluster_each_block);
-4. Merge clusters;
+4. [Merge clusters](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#_merge_clusters);
 5. Return final clusters
 
 ## Input and Output
