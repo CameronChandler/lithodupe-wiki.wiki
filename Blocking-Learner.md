@@ -11,8 +11,21 @@ When is the component created? Used? Deleted?
 
 What are the inputs/outputs of this component?
 
-* Inputs: Selected training data or deduplication dataset.
-* Outputs: A list of blocks.
+### Input
+
+The input of `blocking_learner.py`:
+
+| Name                 | Description                                                                  | Type       |
+|----------------------|------------------------------------------------------------------------------|------------|
+| data | samples selected by Active Learner/ expert labelled data/ final dataset for deduplication    | dataframe   | 
+
+
+### Output
+
+The output of `blocking_learner.py`:
+| Name          | Description                                                      | Type   |
+| --------------|------------------------------------------------------------------| -------|
+| |  |  |
 
 Which other components does this component talk to? What do the interactions look like?
 * Uses Predicate to create predicates on different columns and generate blocks of records.
