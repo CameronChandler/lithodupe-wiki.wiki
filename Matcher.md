@@ -1,14 +1,38 @@
-# Matcher
+# Motivation
 
-# Purpose
-
-Group duplicated record IDs into one cluster so that records in the same cluster mean they are duplicated while records in different clusters mean they are distinct
+The idea of `Matcher.py` is divided records into clusters so that the duplicated records are in the same cluster. The clustering is based on the **sklearn.cluster.AgglomerativeClustering**. The trained model from `classifying_learner.py' is implemented to calculate the distance in the clustering process. However, it takes time and space to conduct clustering through the whole dataset. Therefore, the trained model from `blcoking_learner.py` is applied to group big dataset into small blocks. The clustering can be conduct in each block. There are two issues, one is that a cluster can be a subset of another cluster and another is grouping duplicates. **Connected components graph algorithm** is implemented to handle both of them.
 
 # Overview
 
-Bullet points that cover purpose of component and its role in the larger context
+## Purpose
+* Applying trained models to conduct clustering
+* Providing clusters to `deduper.py`
 
-When is the component created? Used? Deleted?
+## Process
+1. [Implemented when executing `deduper.py`](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper);
+2. Load trained models and call `blocking_learner.py` and `classifying_learner.py`;
+3. Cluster in each block;
+4. Merge clusters;
+5. Return final clusters
+
+## Input and Output
+
+### Input
+
+The input of `Matcher.py`:
+
+| Name                 | Description                                                                  | Type       | Default   |
+| :------------------: |------------------------------------------------------------------------------| :---------:| :--------:|
+| marginal_probability | percentage set to distinguish distinct and duplicated                        | variable   | 50% (0.5) |
+| file_paths           | directions to read existing models and raw data as well as to write results  | dictionary | config.yml|
+
+### Output
+
+The output of `Matcher.py`:
+| Name          | Description                                                        | Type     |
+| :------------:|--------------------------------------------------------------------| :-------:|
+| final clusters|each cluster (ideally) contains duplicate data. /n  any two clusters also represent two different sets of duplicate data | list[listp[RecordID] |
+
 
 What are the inputs/outputs of this component?
 
