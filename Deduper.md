@@ -1,21 +1,21 @@
 # Deduper
 
-# Purpose
+# Motivation
 
-As `Matcher.py` execute, the input of records has been divided into clusters based on existing models. The records are potentially duplicated if they are in the same cluster while they are distinct if they are in different clustes. `Deduper.py` will pick up one survivor among each cluster as the deduplicated record. All survuiors form the final deduplicated output.
+As `Matcher.py` executes, the input of records has been divided into clusters based on existing models. The records are potentially duplicated if they are in the same cluster while they are distinct if they are in different clustes. `Deduper.py` will pick up one survivor among each cluster as the deduplicated record. All survuiors form the final deduplicated output.
 
 # Overview
 
-Bullet points that cover purpose of component and its role in the larger context
+## Purpose
 
 * Final deduplication according to existing models
 * Results presenting
 
-When is the component created? Used? Deleted?
+## Process
 
 Created when running `lithodupe_dedupe.py`
 
-What are the inputs/outputs of this component?
+## Input and Output
 * Input: 
 The input of 'Deduper.py'
 
@@ -25,6 +25,12 @@ The input of 'Deduper.py'
 | file_paths           | directions to read existing models and write results  | dictionary | config.yml|
 
 * Output:
+| Name                      | Description                                                         | Type     | Path          |
+| ------------------------- |:-------------------------------------------------------------------:| --------:| -------------:|
+| date data_output          | deduplicated records                                                | CSV file | ../save/data/ |
+| date dropped_output       | records dropped with indexes showing corrsponding surviors results  | CSV file | ../save/data/ |
+| number of dropped records | how many records have been dropped by 'Deduper.py'                  | value    | show on screen|
+
 1. CSV file for deduplicated records
 
 2. CSV file for dropped records
