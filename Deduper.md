@@ -15,12 +15,15 @@ As `Matcher.py` executes, the input of records has been divided into clusters ba
 
 1. Created when running `lithodupe_dedupe.py` or command `Python lithodupe_dedupe`;
 2. [Input variable _marginal_probability_ and dirctionary _file_paths_](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper#input);
-3. [Call `Matcher.py`](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher);
-4. Execute main method `deduplicate`;
+3. [Call `Matcher.py` to get clusters](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher);
+4. Pick up survivors in each cluster by method `_pick_survivor`;
 5. [Return result data](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper#output)
+
 ## Input and Output
+
 ### Input
-The input of 'Deduper.py':
+
+The input of `Deduper.py`:
 
 | Name                 | Description                                                                  | Type       | Default   |
 | :------------------: |------------------------------------------------------------------------------| :---------:| :--------:|
@@ -28,7 +31,8 @@ The input of 'Deduper.py':
 | file_paths           | directions to read existing models and raw data as well as to write results  | dictionary | config.yml|
 
 ### Output
-The output of 'Deduper.py':
+
+The output of `Deduper.py`:
 | Name                           | Description                                                        | Type     | Path          |
 | :-----------------------------:|--------------------------------------------------------------------| :-------:| :------------:|
 | date time data_output          | deduplicated records                                               | CSV file | ../save/data/ |
@@ -43,10 +47,10 @@ What are the main technical underpinnings in its design?
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
-1. _init_
-2. deduplicate()
-3. _pick_survivor()
-4. _score()
+1. `_init_`
+2. `deduplicate()`
+3. `_pick_survivor()`
+4. `_score()`
 
 # Example Use Cases
 
