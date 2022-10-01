@@ -53,13 +53,14 @@ Here we can go into lots more depth about explaining how everything works. What 
 
   Initialize all predicates in a list of PredicateFactory.
 ##  _list2set
-
-  Converts a list of lists to a set of tuples.
+* Converts a list of lists to a set of tuples.
+```
+_list2set([[1, 2], [3, 4]]) -> {(1, 2), (3, 4)}
+```
 ##  _set2list
 * Converts a set of tuples to a list of lists.
 ```
 _set2list({(1, 2), (3, 4)}) -> [[1, 2], [3, 4]]
-
 ``` 
 
 ##  get_blocks
