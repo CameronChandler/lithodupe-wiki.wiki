@@ -22,16 +22,16 @@ The idea of `Matcher.py` is divided records into clusters so that the duplicated
 The input of `Matcher.py`:
 
 | Name                 | Description                                                                  | Type       | Default   |
-|------------------|------------------------------------------------------------------------------|---------|--------|
+|----------------------|------------------------------------------------------------------------------|------------|--------|
 | marginal_probability | percentage set to distinguish distinct and duplicated                        | variable   | 50% (0.5) |
 | file_paths           | directions to read existing models and raw data as well as to write results  | dictionary | config.yml|
 
 ### Output
 
 The output of `Matcher.py`:
-| Name          | Description                                                        | Type     |
-| :------------:|--------------------------------------------------------------------| :-------:|
-| final clusters|each cluster (ideally) contains duplicate data. /n  any two clusters also represent two different sets of duplicate data | list[listp[RecordID] |
+| Name          | Description                                                      | Type   |
+| --------------|------------------------------------------------------------------| -------|
+| final clusters|<br >each cluster (ideally) contains duplicate data. <\br>  any two clusters also represent two different sets of duplicate data | list[listp[RecordID] |
 
 
 What are the inputs/outputs of this component?
