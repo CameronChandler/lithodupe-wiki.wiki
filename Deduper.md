@@ -91,8 +91,9 @@ return len(row[row.notna()])
 * You can add weights on specific rows to update the calculation of score, for example:
 ```
 row = self.data.get_rows(record_id)
-return len(row[row.notna()]) + W_1 * row[R_1] + ... + W_n * row[R_n]
+return len(row[row.notna()]) + W_1 * row[R_1] + W_2 * row[R_2]... + W_n * row[R_n]
 ```
+> **W_1, W_2, ... W_n** are the weights add to the rows. **R_1, R_2, ... R_n** are the corresponding rows.
 
 # Example Use Cases
 
