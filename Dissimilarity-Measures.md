@@ -10,8 +10,25 @@ Bullet points that cover purpose of component and its role in the larger context
 When is the component created? Used? Deleted?
 
 What are the inputs/outputs of this component?
-* Inputs: Two values(can be floats or strings).
-* Outputs: A dissimilarity score.
+
+## Input and Output
+
+### Input
+
+The input of `dissimilarity_measures.py`:
+
+| Name                 | Description                                                                  | Type       |
+|----------------------|------------------------------------------------------------------------------|------------|
+| value1, value2 | two pdSeries of data  | pdSeries   | 
+
+
+### Output
+
+The output of `dissimilarity_measures.py`:
+| Name          | Description                                                      | Type   |
+| --------------|------------------------------------------------------------------| -------|
+| A pdSeries of dissimilarity scores| each dissimilarity score corresponds to a pair of data from value1 and value2| pdSeries |
+
 
 Which other components does this component talk to? What do the interactions look like?
 * Called by Classifying Learner to calculate dissimilarity scores and generate labels of a pair of records.
@@ -21,6 +38,7 @@ What are the main technical underpinnings in its design?
 # Details
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
+
 ## DissimilarityMeasures Base Class
 ### AbsoluteDifference
 
