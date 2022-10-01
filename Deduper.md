@@ -94,17 +94,3 @@ row = self.data.get_rows(record_id)
 return len(row[row.notna()]) + W_1 * row[R_1] + W_2 * row[R_2]... + W_n * row[R_n]
 ```
 > **W_1, W_2, ... W_n** are the weights add to the rows. **R_1, R_2, ... R_n** are the corresponding rows.
-
-# Example Use Cases
-
-Some code blocks here showing the various ways to use the component may be nice
-
-# See Also
-
-Perhaps include some links to other wiki pages here that the reader may like to check out next
-
-[Matcher](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher)
-
-### References
-
-[sklearn.cluster.AgglomerativeClustering](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.AgglomerativeClustering.html)
