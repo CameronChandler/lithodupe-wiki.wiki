@@ -88,7 +88,11 @@ blocking_learner: ../save/model/blocking_learner.pkl
 ```
 
 ## load
-* Load the state of Blocking Learner
+* Load the state of Blocking Learner from the path of blocking_learner listed in `config.yml`.
+```
+blocking_learner: ../save/model/blocking_learner.pkl
+```
+
 # Example Use Cases
 
 Some code blocks here showing the various ways to use the component may be nice
