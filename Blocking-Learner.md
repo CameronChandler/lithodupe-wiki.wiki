@@ -82,7 +82,10 @@ _set2list({(1, 2), (3, 4)}) -> [[1, 2], [3, 4]]
 ##  gen_pair_predicate_matrix
 
 ##  save
-* Save the state of Blocking Learner.
+* Save the state of Blocking Learner to the path of blocking_learner listed in `config.yml`.
+```
+blocking_learner: ../save/model/blocking_learner.pkl
+```
 
 ## load
 * Load the state of Blocking Learner
