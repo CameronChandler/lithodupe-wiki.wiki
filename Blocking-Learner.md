@@ -46,7 +46,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 ##  _trim
 
   Removes predicates that are ineffective.
-##  gen_all_factories
+##  _gen_all_factories
 
   
 ##  \_init_predicates
