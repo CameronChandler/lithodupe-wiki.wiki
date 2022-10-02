@@ -125,7 +125,7 @@ For a chosen column, records with the same value will be blocked together.
 ### _gen_predicate_column()
 * Returns the predicate column used for generating a predicate.
   
-### get_predicate_value()
+### get_predicate_value(row)
 * Returns the predicate value of a given row.
 
 ### \_____repr_____()
@@ -142,7 +142,7 @@ For a chosen column, records begin with the same several characters will be bloc
 ### _gen_predicate_column()
 * Returns the prefix of values in the predicate column.
 
-### get_predicate_value()
+### get_predicate_value(row)
 * `row` is a pdSeries.
 * Returns the prefix of the predicate value in a given row.
 
