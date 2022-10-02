@@ -175,6 +175,7 @@ For a chosen column, records begin with the same several characters will be bloc
 
 ### \_____repr_____()
 * Returns a string representation of an object as "PredicateFactory(Predicate, {arguments})"
+* An example of representation is `"PredicateFactory(LongLatPredicate, {'offset': False, 'dp': 0})"`.
 
 # Example Use Cases
 
