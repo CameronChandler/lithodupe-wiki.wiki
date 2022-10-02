@@ -38,6 +38,8 @@ The output of `Matcher.py`:
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
 ## \_init_
+* This method loads pre-trained blocker and classifier based on **file_paths** input from `Deduper.py`
+* It sets two determining variavles, **$\epsilon**
 ## cluster()
 ## distance()
 ## cluster_each_block()
