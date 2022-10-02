@@ -66,7 +66,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 
 ### _shift(offset=False, dp=0)
 * `dp` specifies the number of decimal places to round to. Default `dp` is 0.
-* `offset` specifies if we are offsetting the value. Default is False.
+* `offset` specifies if we are offsetting the value. The default is False.
 * If `offset=True`, the amount to be shifted is 0.5/(10**dp). Otherwise the shift amount is 0.
 
 ## LongLatPredicate
@@ -127,18 +127,19 @@ For a chosen column, records with the same value will be blocked together.
 
 ## PrefixPredicate
 For a chosen column, records begin with the same several characters will be blocked together. Length of prefix can be changed.
-### \_____init_____(data_frame)
-* Specifies predicate column and prefix length.
+### \_____init_____(data_frame, column, prefix_len=5)
+* Initializes `column` with the column required to generate a predicate.
+* Initializes `prefix_len` for the number of characters we are going to compare. Default `prefix_len` is 5.
+* Initializes `data_frame` with data containing the column specified. 
 
-* _gen_predicate_column
+### _gen_predicate_column
 
   Returns the prefix of values in predicate column.
-* get_predicate_value
+### get_predicate_value
 
   Returns the prefix of predicate value in a given row.
-* __repr__
-
-  Returns a string representation of an object as "PrefixPredicate(column)"
+### __repr__
+* Returns a string representation of an object as "PrefixPredicate(`column`, `prefix_len`)"
 
 ### DisjunctivePredicate
 * __init__
