@@ -61,7 +61,8 @@ Here we can go into lots more depth about explaining how everything works. What 
 
 ### round_down(value, dp=0)
 * The argument `value` could be a float or a pdSeries of floats.
-Round down a value to given decimal places. Default decimal place is 0, a value is rounded down to the nearest integer.
+* `dp` specifies the number of decimal places of the rounding. Default `dp` is 0, and will round down the `value` to the nearest integer(s).
+* Returns the rounded-down `value` to the given decimal places.
 
 ### _shift(offset=False, dp=0)
 * Rounds down a value to given decimal places and an offset.
