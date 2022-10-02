@@ -39,19 +39,37 @@ What are the main technical underpinnings in its design?
 # Details
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
-## \_____init_____
-* Initializes data used for blocking.
+## \_____init_____(data)
+* Initializes `data` used for blocking.
   
-##  learning_init
-##  _trim
+##  learning_init()
+* Initialize `active_factories` 
+```
+ self.active_factories = [
+            PredicateFactory(LongLatPredicate, {'offset': False, 'dp': 0}),
+            PredicateFactory(LongLatPredicate, {'offset':  True, 'dp': 0}),
+            PredicateFactory(EqualPredicate, {'column': 'sample_name'}),
+        ]
+```
+
+
+##  _trim(factories, predicates)
 
   Removes predicates that are ineffective.
-##  _gen_all_factories
 
-  
-##  \_init_predicates
+##  _gen_all_factories()
+* Generates a list of PredicateFactory for all predicates on all possible columns with different arguments.
+* Based on `data_type`, generate a list of string columns and a list of float columns
+* Generate PredicateFactory for `LongLatPredicate`.
+* Generate a list of PredicateFactory for `EqualPredicate` on all string columns.
+* Generate a list of PredicateFactory for `RoundPredicate` on all float columns(except longitude and latitude) with `offset` True/False and `dp` from 0 to 4.
+* Generate a list of PredicateFactory for `PrefixPredicate` on all string columns with `prefix_len` from 3 to 5.
+* Returns the list of PredicateFactory.
 
-  Initialize all predicates in a list of PredicateFactory.
+##  \_init_predicates(factories)
+* `factories` is a list of `PredicateFactory`
+* Initialize all predicates in `factories` given a dataframe.
+
 ##  _list2set
 * Converts a list of lists to a set of tuples.
 ```
