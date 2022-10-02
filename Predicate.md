@@ -153,11 +153,13 @@ For a chosen column, records begin with the same several characters will be bloc
 ### \_____init_____(predicates)
 * Initialize `predicates` with a list of predicates.
 *
+
 ### _gen_predicate_column
 *
 
-### get_predicate_value
-*
+### get_predicate_value(row)
+* `row` is a pdSeries.
+* Returns the predicate value(s) of a given row.
 
 ### \_____repr_____()
 * Returns a string representation of an object such as "`Predicate`-`Predicate`". The representation of `Predicate` follows the  \_____repr_____() method of each specific predicate.
@@ -165,17 +167,14 @@ For a chosen column, records begin with the same several characters will be bloc
 
 ## PredicateFactory
 ### \_____init_____(predicate_class, kwargs)
-* 
+* Initialize `predicate_class` with a subclass of Predicate. For example, a possible `predicate_class` could be `LongLatPredicate` or 'EqualPredicate'.
+* Initialize `kwargs` with a dictionary of relevant keywords parameters needed to instantiate a predicate. For example, if the `prediate_class` is 'LongLatPredicate', `kwargs` could be `{'offset': True, 'dp': 2}`.
 
-  Stores information required for predicate initialisation.
+### init_predicate(data_frame)
+* Instantiates a predicate using `predicate_class` and `kwargs` on a given `data_frame`.
 
-### init_predicate
-
-  Instantiates a predicate based on the stored information.
-
-### \_____repr_____
+### \_____repr_____()
 * Returns a string representation of an object as "PredicateFactory(Predicate, {arguments})"
-
 
 # Example Use Cases
 
