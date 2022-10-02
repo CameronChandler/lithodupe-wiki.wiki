@@ -61,28 +61,33 @@ Here we can go into lots more depth about explaining how everything works. What 
 
 ### round_down(value, dp=0)
 * The argument `value` could be a float or a pdSeries of floats.
-* `dp` specifies the number of decimal places of the rounding. Default `dp` is 0, and will round down the `value` to the nearest integer(s).
+* `dp` specifies the number of decimal places to round to. Default `dp` is 0, and will round down the `value` to the nearest integer(s).
 * Returns the rounded-down `value` to the given decimal places.
 
 ### _shift(offset=False, dp=0)
-* Rounds down a value to given decimal places and an offset.
+* `dp` specifies the number of decimal places to round to. Default `dp` is 0.
+* `offset` specifies if we are offsetting the value. Default is False.
+* If `offset=True`, the amount to be shifted is 0.5/(10**dp). Otherwise the shift amount is 0.
+
 ## LongLatPredicate
 * Records with the same rounded longitude AND latitude will be blocked together.
 
-### \_____init_____
-* Specifies offset and decimal places.
-* _gen_predicate_column
+### \_____init_____(data_frame, offset, dp)
+* Initialize `offset` and `dp`. Default is False and 0 respectively.
+* Initialize `data_frame` of only longitude and latitude columns of the original dataframe.
 
-  Returns the rounded values for columns of longitude and latitude in a dataframe.
-* get_predicate_value
+### _gen_predicate_column
+* Returns the rounded values for columns of longitude and latitude in a dataframe.
+
+### get_predicate_value
 
   Returns the rounded values for longitude and latitude of a given row.
-* _predicate_calc
+### _predicate_calc
 
   Calculates the rounded value for a longitude value or a latitude value or a pd.Series of lon/lat values.
-* __repr__
 
-  Returns a string representation of an object as "LongLatPredicate(offset,dp)"
+### __repr__
+* Returns a string representation of an object as "LongLatPredicate(`offset`,`dp`)".
 
 ### RoundPredicate
 For a chosen column,  records rounded to the same value will be blocked together.
@@ -103,27 +108,28 @@ For a chosen column,  records rounded to the same value will be blocked together
   Returns a string representation of an object as "RoundPredicate(column,offset,dp)"
 
 
-### EqualPredicate
+## EqualPredicate
 For a chosen column, records with the same value will be blocked together.
-* __init__
 
-  Specifies predicate column.
-* _gen_predicate_column
+### \_____init_____(data_frame, column)
+* Initializes `column` with the column required to generate a predicate.
+* Initializes `data_frame` with data containing the column specified. 
 
-  Returns the column used as a predicate column.
-* get_predicate_value
+### _gen_predicate_column()
+* Returns the predicate column used for generating a predicate.
+  
+### get_predicate_value
+* Returns the predicate value of a given row.
 
-  Returns the predicate value in a given row.
-* __repr__
-
-  Returns a string representation of an object as "EqualPredicate(column)"
+### __repr__
+* Returns a string representation of an object as "EqualPredicate(`column`)"
 
 
-### PrefixPredicate
+## PrefixPredicate
 For a chosen column, records begin with the same several characters will be blocked together. Length of prefix can be changed.
-* __init__
+### \_____init_____(data_frame)
+* Specifies predicate column and prefix length.
 
-  Specifies predicate column and prefix length.
 * _gen_predicate_column
 
   Returns the prefix of values in predicate column.
@@ -141,14 +147,14 @@ For a chosen column, records begin with the same several characters will be bloc
 * __repr__
 
 ### PredicateFactory
-* __init__
+## \_____init_____
 
   Stores information required for predicate initialisation.
 
-* init_predicate
+## init_predicate
 
   Instantiates a predicate based on the stored information.
-* __repr__
+## __repr__
 
   Returns a string representation of an object as "PredicateFactory(Predicate, {arguments})"
 
