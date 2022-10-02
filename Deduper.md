@@ -48,7 +48,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 ## \_____init_____
 * This method sets the input and initialises `Matcher.py`
 
-* Load existing models and read raw data from **file_paths** input:
+* Load existing models and read raw data from **file_paths** input.
 The default file paths dictionary is stored in `config.yml`. Here is an example showing file directions related to `Deduper.py`:
 ```
 file_paths:
