@@ -39,7 +39,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 
 ## \_init_
 * This method loads pre-trained blocker and classifier based on **file_paths** input from `Deduper.py`
-* It sets two determining variavles, **$\epsilon**
+* It sets two determining variavles, **$\epsilon$**
 ## cluster()
 ## distance()
 ## cluster_each_block()
