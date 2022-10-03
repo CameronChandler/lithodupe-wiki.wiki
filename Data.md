@@ -27,12 +27,15 @@ What are the main technical underpinnings in its design?
 
 # Details
 
+|Parameter | Type | Purpose |
+| ---      | ---  | ---     |
+| `name`   | percentage set to distinguish distinct and duplicated | |
+| `name2`  | directions to read existing models and raw data  <br>directions to write results| |
+
 |Parameters|     |
 | ---      | --- |
 | marginal_probability| percentage set to distinguish distinct and duplicated |
 | file_paths          | directions to read existing models and raw data  <br>directions to write results|
-
-## Attributes
 
 
 ## Methods
