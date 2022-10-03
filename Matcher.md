@@ -39,7 +39,14 @@ Here we can go into lots more depth about explaining how everything works. What 
 
 ## \_init_
 * This method loads pre-trained blocker and classifier based on **file_paths** input from `Deduper.py`
-* It sets two determining variavles, **$\epsilon$**
+* It sets variavle **$\epsilon$**, which is 0.01 by default
+* it Calculates **margin** with **marginal_probability** input. By defualt, it is calculated by:
+```
+self.margin = 1/(marginal_probability + self.epsilon) - 1 + self.epsilon
+```
+* Both of **$\epsilon$** and **margin** determine the benchmark of duplication. (Detail see in **cluster_each_block**) Therefore, you can tuning them to increase the accuracy.
+
+
 ## cluster()
 ## distance()
 ## cluster_each_block()
