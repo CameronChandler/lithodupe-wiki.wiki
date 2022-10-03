@@ -150,6 +150,7 @@ For a chosen column, records begin with the same several characters will be bloc
 * Returns a string representation of an object as "PrefixPredicate(`column`, `prefix_len`)"
 
 ## DisjunctivePredicate
+* DisjunctivePredicate contains a list of predicates, records satisfy all predicates will be grouped together.
 ### \_____init_____(predicates)
 * Initialize `predicates` with a list of predicates.
 
