@@ -60,8 +60,8 @@ Here we can go into lots more depth about explaining how everything works. What 
 * `factories` is a list of `PredicateFactory`.
 * `predicates` is a list of `Predicate`.
 * Calculate a threshold as an upper bound of block size based on data size.
-
-  Removes predicates that are ineffective.
+* Iterate on `factories` and `predicates`, only retain the `PredicateFactory` and `Predicate` with maximum block size within 2 and `threshold`, by calling `max_block_size()`.
+* Here we removed  `factories` and `predicates` creating too small or too large blocks, which are ineffective to a given data.
 
 ##  _gen_all_factories()
 * Generates a list of PredicateFactory for all predicates on all possible columns with different arguments.
