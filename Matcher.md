@@ -39,7 +39,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 ## \_init_
 * This method loads pre-trained blocker and classifier based on **file_paths** input from `Deduper.py`.
 * Variable **$\epsilon$** is set as 0.01 by default.
-* **margin** is calculated with **marginal_probability** input. The calculation aligns [**distance()**] (https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#ditance())calculation from probabilties. By default, it is
+* **margin** is calculated with **marginal_probability** input. The calculation aligns [**distance()**](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#ditance()) calculation from probabilties. By default, it is
 ```
 self.margin = 1/(marginal_probability + self.epsilon) - 1 + self.epsilon
 ```
