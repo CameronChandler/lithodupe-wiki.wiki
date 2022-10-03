@@ -129,6 +129,8 @@ blocking_learner: ../save/model/blocking_learner.pkl
 
 Some code blocks here showing the various ways to use the component may be nice
 
+A blocker can be constructed based on given data by calling: `BlockingLearner(data)`
+
 # See Also
 
 Perhaps include some links to other wiki pages here that the reader may like to check out next
