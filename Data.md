@@ -29,7 +29,7 @@ What are the main technical underpinnings in its design?
 
 | Parameter    | Type | Purpose |
 | ---          | ---  | ---     |
-| `file_paths` | `dict[str, str]`, _`default=dict()`_ | |
+| `file_paths` | `dict[str, str], _default=dict()`_ | |
 | `data_types` | directions to read existing models and raw data  <br>directions to write results| |
 
 | Attribute |     |
