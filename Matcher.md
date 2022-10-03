@@ -12,9 +12,8 @@ The idea of `Matcher.py` is divided records into clusters so that the duplicated
 1. [Implemented when executing `deduper.py`](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper);
 2. Load trained models and call [`Blocking_learner.py`](https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner) 
 and [`Classifying_learner.py`](https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner);
-3. [Cluster in each block](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#cluster_each_block);
-4. [Merge clusters](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#_merge_clusters);
-5. [Return final clusters](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#output)
+3. [Run main method **cluster**](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#cluster());
+4. [Return final clusters](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#output)
 ## Input and Output
 
 ### Input
@@ -50,7 +49,8 @@ self.margin = 1/(marginal_probability + self.epsilon) - 1 + self.epsilon
 ## cluster()
 * This is the main method of `Matcher.py`. It aims to group data into clusters. Clusters form a disjoint partitioning of the data such that each cluster ideally contains duplicate data. Ideally, any two clusters also represent two different sets of duplicate data.
 * It gets the blocks from `Blocking_learner.py` and break larger blocks up by calling **break_blocks**.
-* It firstly [clusters in each block](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#cluster_each_block) and then [merges clusters](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#_merge_clusters).
+* Firstly, it [clusters in each block](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#cluster_each_block).
+* Clusters are merged by some rules in[**_merge_clusters**](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#_merge_clusters) to get the final clusters.
 ## distance()
 ## cluster_each_block()
 ## _merge_clusters()
