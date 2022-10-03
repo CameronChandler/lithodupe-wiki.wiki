@@ -53,7 +53,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 ```
 * Initialize `active_predicates` by `_init_predicates(self.active_factories)`, which instantiating active predicates.
 * Initialize `all_factories` by calling `_gen_all_factories()`.
-* Initialize `all_predicates' by `_init_predicates(self.all_factories)`, which instantiating all predicates.
+* Initialize `all_predicates` by `_init_predicates(self.all_factories)`, which instantiating all predicates.
 
 
 ##  _trim(factories, predicates)
