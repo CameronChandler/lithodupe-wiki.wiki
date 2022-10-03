@@ -27,10 +27,10 @@ What are the main technical underpinnings in its design?
 
 # Details
 
-## Parameters
-
-| marginal_probability| percentage set to distinguish distinct and duplicated                      | variable  | 50% (0.5) |
-| file_paths          | directions to read existing models and raw data  <br>directions to write results| dictionary| config.yml|
+|Parameters|     |
+| ---      | --- |
+| marginal_probability| percentage set to distinguish distinct and duplicated |
+| file_paths          | directions to read existing models and raw data  <br>directions to write results|
 
 ## Attributes
 
