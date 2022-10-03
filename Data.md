@@ -23,6 +23,7 @@ What are the main technical underpinnings in its design?
 # Details
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
+## __post_init__()
 
 # Example Use Cases
 
