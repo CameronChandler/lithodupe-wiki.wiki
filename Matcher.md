@@ -38,8 +38,8 @@ Here we can go into lots more depth about explaining how everything works. What 
 
 ## \_init_
 * This method loads pre-trained blocker and classifier based on **file_paths** input from `Deduper.py`.
-* It sets variable **$\epsilon$**, which is 0.01 by default.
-* Ut calculates **margin** with **marginal_probability** input. By defualt, it is calculated by:
+* Variable **$\epsilon$** is set as 0.01 by default.
+* **margin** is calculated with **marginal_probability** input. The calculation aligns [**distance**](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#ditance())calculation from probabilties. By default, it is
 ```
 self.margin = 1/(marginal_probability + self.epsilon) - 1 + self.epsilon
 ```
@@ -49,7 +49,7 @@ self.margin = 1/(marginal_probability + self.epsilon) - 1 + self.epsilon
 ## cluster()
 * This is the main method of `Matcher.py`. It aims to group data into clusters. Clusters form a disjoint partitioning of the data such that each cluster ideally contains duplicate data. Ideally, any two clusters also represent two different sets of duplicate data.
 * It gets the blocks from `Blocking_learner.py` and break larger blocks up by calling **break_blocks**.
-* Firstly, it [clusters in each block](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#cluster_each_block).
+* The orginal clusters are obtained by [**cluster_each_block**](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#cluster_each_block).
 * Clusters are merged by some rules in[**_merge_clusters**](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#_merge_clusters) to get the final clusters.
 ## distance()
 ## cluster_each_block()
