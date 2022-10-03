@@ -29,8 +29,8 @@ What are the main technical underpinnings in its design?
 
 | Parameter    | Type | Purpose |
 | ---          | ---  | ---     |
-| `file_paths` | `dict[str, str], _default=dict()`_ | |
-| `data_types` | directions to read existing models and raw data  <br>directions to write results| |
+| `file_paths` | `dict[str, str]`, _`default=dict()`_ | Dictionary containing the location of file_paths |
+| `data_types` | `dict[str, Union[Type[float], str]]]`, _`default=dict()`_ | Dictionary containing the data type for each column (`float` or `'string'`) |
 
 | Attribute |     |
 | ---       | --- |
