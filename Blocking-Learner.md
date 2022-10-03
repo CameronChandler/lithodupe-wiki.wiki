@@ -57,6 +57,9 @@ Here we can go into lots more depth about explaining how everything works. What 
 
 
 ##  _trim(factories, predicates)
+* `factories` is a list of `PredicateFactory`.
+* `predicates` is a list of `Predicate`.
+* Calculate a threshold as an upper bound of block size based on data size.
 
   Removes predicates that are ineffective.
 
