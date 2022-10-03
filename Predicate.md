@@ -166,6 +166,7 @@ For a chosen column, records begin with the same several characters will be bloc
 * An example of representation could be "EqualPredicate(`column`)-LongLatPredicate(`offset`,`dp`)".
 
 ## PredicateFactory
+* A  Predicate Factory contains information needed to construct a predicate, including predicate subclass and relevant arguments.
 ### \_____init_____(predicate_class, kwargs)
 * Initialize `predicate_class` with a subclass of Predicate. For example, a possible `predicate_class` could be `LongLatPredicate` or 'EqualPredicate'.
 * Initialize `kwargs` with a dictionary of relevant keywords parameters needed to instantiate a predicate. For example, if the `prediate_class` is 'LongLatPredicate', `kwargs` could be `{'offset': True, 'dp': 2}`.
