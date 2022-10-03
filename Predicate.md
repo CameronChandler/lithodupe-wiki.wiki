@@ -72,7 +72,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 * `offset` specifies if we are offsetting the value. The default is False.
 * If `offset=True`, the amount to be shifted is 0.5/(10**dp). Otherwise the shift amount is 0.
 
-## LongLatPredicate
+## LongLatPredicate(Predicate)
 * Records with the same rounded longitude AND latitude will be blocked together.
 
 ### \_____init_____(data_frame, offset, dp)
@@ -93,8 +93,8 @@ Here we can go into lots more depth about explaining how everything works. What 
 ### \_____repr_____()
 * Returns a string representation of an object as "LongLatPredicate(`offset`,`dp`)".
 
-## RoundPredicate
-For a chosen column,  records rounded to the same value will be blocked together.
+## RoundPredicate(Predicate)
+* For a chosen column,  records rounded to the same value will be blocked together.
 ### \_____init_____(data_frame, column, offset=False, dp=0)
 * Initializes `column` with the predicate column.
 * Initializes `offset` and `dp`. Default is False and 0 respectively.
@@ -115,7 +115,7 @@ For a chosen column,  records rounded to the same value will be blocked together
 * Returns a string representation of an object as "RoundPredicate(`column`, `offset`, `dp`)"
 
 
-## EqualPredicate
+## EqualPredicate(Predicate)
 For a chosen column, records with the same value will be blocked together.
 
 ### \_____init_____(data_frame, column)
@@ -132,8 +132,8 @@ For a chosen column, records with the same value will be blocked together.
 * Returns a string representation of an object as "EqualPredicate(`column`)"
 
 
-## PrefixPredicate
-For a chosen column, records begin with the same several characters will be blocked together. Length of prefix can be changed.
+## PrefixPredicate(Predicate)
+* For a chosen column, records begin with the same several characters will be blocked together. Length of prefix can be changed.
 ### \_____init_____(data_frame, column, prefix_len=5)
 * Initializes `column` with the column required to generate a predicate.
 * Initializes `prefix_len` for the number of characters we are going to compare. Default `prefix_len` is 5.
@@ -149,8 +149,9 @@ For a chosen column, records begin with the same several characters will be bloc
 ### \_____repr_____()
 * Returns a string representation of an object as "PrefixPredicate(`column`, `prefix_len`)"
 
-## DisjunctivePredicate
-* DisjunctivePredicate contains a list of predicates, records satisfy all predicates will be grouped together.
+## DisjunctivePredicate(Predicate)
+* DisjunctivePredicate contains a list of predicates, records satisfying all predicates will be grouped together.
+
 ### \_____init_____(predicates)
 * Initialize `predicates` with a list of predicates.
 
