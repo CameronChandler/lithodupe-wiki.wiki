@@ -54,13 +54,14 @@ Here we can go into lots more depth about explaining how everything works. What 
 * Initialize `active_predicates` by `_init_predicates(self.active_factories)`, which instantiating active predicates.
 * Initialize `all_factories` by calling `_gen_all_factories()`.
 * Initialize `all_predicates` by `_init_predicates(self.all_factories)`, which instantiating all predicates.
+* Run `_trim(all_factories, all_predicates)` to remove ineffective predicates.
 
 
 ##  _trim(factories, predicates)
 * `factories` is a list of `PredicateFactory`.
 * `predicates` is a list of `Predicate`.
 * Calculate a threshold as an upper bound of block size based on data size.
-* Iterate on `factories` and `predicates`, only retain the `PredicateFactory` and `Predicate` with maximum block size within 2 and `threshold`, by calling `max_block_size()`.
+* Iterate on `factories` and `predicates`, only retain the `PredicateFactory` and `Predicate` with maximum block size within 2 and `threshold`, by calling `max_block_size()` on each predicate.
 * Here we removed  `factories` and `predicates` creating too small or too large blocks, which are ineffective to a given data.
 
 ##  _gen_all_factories()
@@ -76,16 +77,13 @@ Here we can go into lots more depth about explaining how everything works. What 
 * `factories` is a list of `PredicateFactory`
 * Initialize all predicates in `factories` given a dataframe.
 
-##  _list2set
-* Converts a list of lists to a set of tuples.
-```
-_list2set([[1, 2], [3, 4]]) -> {(1, 2), (3, 4)}
-```
-##  _set2list
-* Converts a set of tuples to a list of lists.
-```
-_set2list({(1, 2), (3, 4)}) -> [[1, 2], [3, 4]]
-``` 
+##  _list2set(blocks)
+* `blocks` is list[list[RecordID]].
+* Converts a list of lists to a set of tuples, set[tuple[RecordID,...]].
+
+##  _set2list(blocks)
+* `blocks` is set[tuple[RecordID...]]. 
+* Converts a set of tuples to a list of lists, list[list[RecordID]].
 
 ## get_blocks()
 * Iterate on the list of active_predicates, and get blocks of each predicate.
@@ -100,10 +98,14 @@ _set2list({(1, 2), (3, 4)}) -> [[1, 2], [3, 4]]
 ## label(pair)
 * Given a pair of records, tuple[RecordID1, RecordID2], if is_blocked(pair) returns TRUE, label the pair as DUPLICATE, otherwise label the pair as DISTINCT.
 
-## fit
-* Given expert-labelled data, find a small subset of all predicates that covers all labeled duplicated pairs.
+## fit(pairs, labels)
+* `pairs` is list[Pair] that have been labelled, `labels` is list[Label] from human experts.
 
-## gen_pair_predicate_matrix
+
+## gen_pair_predicate_matrix(duplicate_pairs, predicates)
+* `duplicate_pairs` is list[Pair] which are labelled DUPLICATE by human experts.
+* `predicates` is list[tuple[Predicate, PredicateFactory].
+* Create a matrix, each row represents a duplicate pair to be covered and each column is a predicate. In a column, if the predicate covers a duplicate pair, label 1, otherwise label 0.
 
 ## save
 * Save the state of Blocking Learner to the path of blocking_learner listed in `config.yml`.
