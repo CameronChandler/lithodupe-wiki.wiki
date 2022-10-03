@@ -39,48 +39,51 @@ What are the main technical underpinnings in its design?
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
-## DissimilarityMeasures Base Class
+## DissimilarityMeasure Base Class
 ### dissimilarity(value1, value2)
 * abstract method
+* `value1` and `value2` are pdSeries of same length
+* Returns a pdSeries of dissimilarity scores between `value1` and `value2`.
 
-## AbsoluteDifference
-* works on float
+## AbsoluteDifference(DissimilarityMeasure)
+* type: float
+
 ### dissimilarity(value1, value2)
-* 
-  Calculates the absolute value of the difference between two values. The dissimilarity measure between 2.1 and 2.2 is 0.1.
+* Calculate the absolute value of the difference between two values. 
 
 ### \_____repr_____()
-* Returns a string representation of an object as "AbsoluteDifference"
-## LogAbsoluteDifferene
+* Returns a string representation of an object as "AbsoluteDifference".
 
-### dissimilarity
+## LogAbsoluteDifferene(AbsoluteDifference)
+* Inherit from `AbsoluteDifference`.
 
-  Takes log base 10 on the absolute value of the difference between two values.
+### dissimilarity(value1, value2)
+* Take log base 10 on the absolute difference between two values.
+
+### \_____repr_____()
+* Returns a string representation of an object as "LogAbsoluteDifference"
+
+## StringLengthDifference(DissimilarityMeasure)
+* type: string
+
+### dissimilarity(value1, value2)
+* Calculates the absolute value of length difference of two strings.
+
+### \_____repr_____()
+* Returns a string representation of an object as "StringLengthDifference"
+
+## LogLongLatDifference(DissimilarityMeasure)
+### dissimilarity(value1, value2)
+* Take log base 10 on difference between two points with xyz coordinates.
+
+### lonlat2xyz(lon, lat, radius)
+* Converts longitude and latitude into xyz coordinates.
+
+### rad(deg)
+* Converts degrees into radians.
 ### \_____repr_____()
 
-  Returns a string representation of an object as "LogAbsoluteDifference"
-
-## StringLengthDifference
-
-### dissimilarity
-
-  Calculates the absolute value of difference between lengths of two strings.
-### \_____repr_____()
-
-  Returns a string representation of an object as "StringLengthDifference"
-## LogLongLatDifference
-### dissimilarity
-
-  Returns dissimilarity score between two points with longitude and latitude.
-### lonlat2xyz
-
-  Converts longitude and latitude into xyz coordinates.
-### rad
-
-  Converts degrees into radians
-### \_____repr_____()
-
-  Returns a string representation of an object as "LogLongLatDifference"
+* Returns a string representation of an object as "LogLongLatDifference"
 
 # Example Use Cases
 
