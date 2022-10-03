@@ -100,24 +100,30 @@ Here we can go into lots more depth about explaining how everything works. What 
 
 ## fit(pairs, labels)
 * `pairs` is list[Pair] that have been labelled, `labels` is list[Label] from human experts.
+* Construct the pair_prediate_matrix, pick the predicate that covers the most duplicate pairs, add the predicate to `active_predicates` and add the corresponding PredicateFactory to `active_factories`. Continue until all pairs are covered or all predicates are used.
+* Add logging info of the number of predicates selected.
+* If there are uncovered duplicate pairs, add logging warning.
 
-
-## gen_pair_predicate_matrix(duplicate_pairs, predicates)
-* `duplicate_pairs` is list[Pair] which are labelled DUPLICATE by human experts.
+## _gen_pair_predicate_matrix(duplicate_pairs, predicates)
+* `duplicate_pairs` is list[Pair] which are labeled DUPLICATE by human experts.
 * `predicates` is list[tuple[Predicate, PredicateFactory].
 * Create a matrix, each row represents a duplicate pair to be covered and each column is a predicate. In a column, if the predicate covers a duplicate pair, label 1, otherwise label 0.
+* Drop pairs that are not covered by any predicates.
 
-## save
-* Save the state of Blocking Learner to the path of blocking_learner listed in `config.yml`.
+## save(file_paths)
+* `file_path` is listed in `config.yml` as below:
 ```
 blocking_learner: ../save/model/blocking_learner.pkl
 ```
+* Save the `active_factories`.
 
-## load
-* Load the state of Blocking Learner from the path of blocking_learner listed in `config.yml`.
+## load(file_paths)
+* `file_path` is listed in `config.yml` as below:
 ```
 blocking_learner: ../save/model/blocking_learner.pkl
 ```
+* Load `active_factories`.
+* Instantiate `active_predicates` from `active_factories`.
 
 # Example Use Cases
 
