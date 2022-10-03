@@ -12,7 +12,7 @@ The idea of `Matcher.py` is divided records into clusters so that the duplicated
 1. [Implemented when executing `deduper.py`](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper);
 2. Load trained models and call [`Blocking_learner.py`](https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner) 
 and [`Classifying_learner.py`](https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner);
-3. [Run main method **cluster()**](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#cluster());
+3. [Run main method **cluster()**](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#cluster);
 4. [Return final clusters](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher#output)
 ## Input and Output
 
