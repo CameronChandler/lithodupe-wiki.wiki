@@ -34,6 +34,7 @@ Which other components does this component talk to? What do the interactions loo
 * Called by Classifying Learner to calculate dissimilarity scores and generate labels of a pair of records.
 
 What are the main technical underpinnings in its design?
+* A default dissimilarity of 1 is set to handle nan values in float type.
 
 # Details
 
