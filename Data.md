@@ -40,8 +40,7 @@ What are the main technical underpinnings in its design?
 `test(X, y)`
 Description
 | Parameters | **X** example|
-| | **y** example|
-| file_paths          | directions to read existing models and raw data  <br>directions to write results| dictionary| config.yml|
+|            | **y** example|
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
