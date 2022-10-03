@@ -29,13 +29,12 @@ What are the main technical underpinnings in its design?
 
 | Parameter    | Type | Purpose |
 | ---          | ---  | ---     |
-| `file_paths` | `dict[str, str]`, _`default=dict()`_ | Dictionary containing the location of file_paths |
+| `file_paths` | `dict[str, str]`, _`default=dict()`_ | Dictionary containing the location of file paths |
 | `data_types` | `dict[str, Union[Type[float], str]]]`, _`default=dict()`_ | Dictionary containing the data type for each column (`float` or `'string'`) |
 
-| Attribute |     |
-| ---       | --- |
-| marginal_probability| percentage set to distinguish distinct and duplicated |
-| file_paths          | directions to read existing models and raw data  <br>directions to write results|
+| Attribute    | Type | Purpose |
+| ---          | ---  | ---     |
+| `data_frame` | percentage set to distinguish distinct and duplicated | |
 
 
 ## Methods
