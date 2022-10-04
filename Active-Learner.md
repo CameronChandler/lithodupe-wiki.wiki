@@ -4,6 +4,7 @@ One to two sentences on what the component does or is for.
 
 # Contents
 - [Overview](#overview)
+- [Code Documentation](#code-documentation)
 - [Details](#details)     
 - [Example Usage](#example-usage)
 - [Future Work](#future-work)
