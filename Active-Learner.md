@@ -38,13 +38,13 @@ What are the main technical underpinnings in its design?
 
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
-|  `supplement_unlabelled_pairs` | **file_paths**: `dict[str, str]`<br/>**num_pairs**: `int`, `default=500` |  |
-|                          `fit` | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]` |  |
-|         `gen_disagreement_set` | **ratio**: `float`, `default=1.5` |  |
-|           `disagreement_score` | **triplet**: `tuple[Pair, Label, float]` |  |
-|                          `pop` | **dupe_freq**: `int`, `default=5` |  |
-|                         `save` | **file_paths**: `dict[str, str]` |  |
-|                         `load` | **file_paths**: `dict[str, str]` |  |
+| **supplement_unlabelled_pairs**(file_paths, num_pairs) | **file_paths**: `dict[str, str]`<br/>**num_pairs**: `int`, `default=500` |  |
+|         **fit**(pairs, labels) | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]` |  |
+| **gen_disagreement_set**(ratio) | **ratio**: `float`, `default=1.5` |  |
+| **disagreement_score**(triplet) | **triplet**: `tuple[Pair, Label, float]` |  |
+|             **pop**(dupe_freq) | **dupe_freq**: `int`, `default=5` |  |
+|           **save**(file_paths) | **file_paths**: `dict[str, str]` |  |
+|           **load**(file_paths) | **file_paths**: `dict[str, str]` |  |
 
 # Details
 
