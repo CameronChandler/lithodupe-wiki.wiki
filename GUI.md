@@ -60,29 +60,29 @@ Some python code example
 
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
-|                `create_window` |  |  |
-|                 `file_clicked` |  |  |
-|                         `stop` |  |  |
-|                  `save_labels` |  |  |
-|                         `undo` |  |  |
-|          `run_active_learning` |  |  |
-|               `button_clicked` | **button**: `LabelButton` |  |
-|           `present_first_pair` |  |  |
-|            `present_next_pair` |  |  |
-|                          `fit` | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]` |  |
-|                   `print_pair` | **pair**: `Pair`<br/>**max_len**: `int`, `default=20` |  |
-|                     `get_pair` |  |  |
-|                         `wait` | **ms**: `int`, `default=100` |  |
-|               `enableResponse` |  |  |
-|              `disableResponse` |  |  |
-|                  `updateCount` |  |  |
-|                         `exit` | **seconds**: `int`, `default=5` |  |
-|                    `timestamp` | **file_path**: `str`<br/>**now**: `datetime` |  |
-|                  `valuechange` |  |  |
-|        `learnerThreadFunction` |  |  |
-|               `threadFunction` |  |  |
-|                  `progressbar` | **it**: `Iterable[Any]`<br/>**prefix**: `str`, `default=""`<br/>**size**: `int`, `default=60`<br/>**file**: `Any`, `default=sys.stdout` |  |
-|                         `show` | **j**: `int` |  |
+|            **create_window**() |  |  |
+|             **file_clicked**() |  |  |
+|                     **stop**() |  |  |
+|              **save_labels**() |  |  |
+|                     **undo**() |  |  |
+|      **run_active_learning**() |  |  |
+|     **button_clicked**(button) | **button**: `LabelButton` |  |
+|       **present_first_pair**() |  |  |
+|        **present_next_pair**() |  |  |
+|         **fit**(pairs, labels) | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]` |  |
+|  **print_pair**(pair, max_len) | **pair**: `Pair`<br/>**max_len**: `int`, `default=20` |  |
+|                 **get_pair**() |  |  |
+|                   **wait**(ms) | **ms**: `int`, `default=100` |  |
+|           **enableResponse**() |  |  |
+|          **disableResponse**() |  |  |
+|              **updateCount**() |  |  |
+|              **exit**(seconds) | **seconds**: `int`, `default=5` |  |
+|  **timestamp**(file_path, now) | **file_path**: `str`<br/>**now**: `datetime` |  |
+|              **valuechange**() |  |  |
+|    **learnerThreadFunction**() |  |  |
+|           **threadFunction**() |  |  |
+| **progressbar**(it, prefix, size, file) | **it**: `Iterable[Any]`<br/>**prefix**: `str`, `default=""`<br/>**size**: `int`, `default=60`<br/>**file**: `Any`, `default=sys.stdout` |  |
+|                    **show**(j) | **j**: `int` |  |
 
 # Details
 
