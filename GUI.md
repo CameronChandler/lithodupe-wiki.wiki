@@ -1,63 +1,6 @@
-# GUI
-The gui...
-# Table of Contents
-- [Interface](#interface)
-  * [GUI Components](#components)     
-     - [Header](#header)
-     - [Terminal](#terminal)
-     - [Form](#form)
-     - [Table](#table)
-  * [Workflow](#workflow)
-  * [Future improvements](#future-improvements)
- 
-
-### Interface  
-... 
-
-[Back to top](#table-of-contents)
-
-
-### Components  
-#### *Header*  
-Some python code example
-```python
-    def update_target(self, state):
-        self.rootState = deepcopy(state)
-        self.update_target_nobles(state)
-        self.update_target_cards(state)
-        self.update_target_gems(state)
-```
-
-...
-
-
-#### *Terminal*
-...
-
-#### *Form*
-...
-
-#### *Table*
-..
-
-[Back to top](#table-of-contents)
-
-### Workflow  
-
-...
-
-
-[Back to top](#workflow)
-
-### Future improvements  
-
-...
-
-
-
 # Purpose
 
-One to two sentences on what the component does or is for.
+The gui...
 
 # Contents
 - [Overview](#overview)
@@ -81,27 +24,65 @@ What are the main technical underpinnings in its design?
 ## Performance Tips
 
 # Code Documentation
-[See code](https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/active_learner.py)
+[See code](https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/gui.py)
+ 
+### Header
+Some python code example
+```python
+    def update_target(self, state):
+        self.rootState = deepcopy(state)
+        self.update_target_nobles(state)
+        self.update_target_cards(state)
+        self.update_target_gems(state)
+```
 
+...
+
+
+### Terminal
+...
+
+### Form
+...
+
+### Table
+..
+
+### GUI
 | Parameter            | Type | Purpose |
 | ---                  | ---        | ---     |
-|               `data` | `Data` |  |
-|       `random_state` | `Optional[int]`, `default=None` |  |
-|    `unlabelled_size` | `int`, `default=1_000` |  |
+|         `file_paths` | `dict[str, str]` |  |
 
-| Attribute       | Type | Purpose |
-| ---             | ---  | ---     |
-| `` |  |  |
+### Window
+| Parameter            | Type | Purpose |
+| ---                  | ---        | ---     |
+|         `file_paths` | `dict[str, str]` |  |
 
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
-|  `supplement_unlabelled_pairs` | **file_paths**: `dict[str, str]`<br/>**num_pairs**: `int`, `default=500` |  |
+|                `create_window` |  |  |
+|                 `file_clicked` |  |  |
+|                         `stop` |  |  |
+|                  `save_labels` |  |  |
+|                         `undo` |  |  |
+|          `run_active_learning` |  |  |
+|               `button_clicked` | **button**: `LabelButton` |  |
+|           `present_first_pair` |  |  |
+|            `present_next_pair` |  |  |
 |                          `fit` | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]` |  |
-|         `gen_disagreement_set` | **ratio**: `float`, `default=1.5` |  |
-|           `disagreement_score` | **triplet**: `tuple[Pair, Label, float]` |  |
-|                          `pop` | **dupe_freq**: `int`, `default=5` |  |
-|                         `save` | **file_paths**: `dict[str, str]` |  |
-|                         `load` | **file_paths**: `dict[str, str]` |  |
+|                   `print_pair` | **pair**: `Pair`<br/>**max_len**: `int`, `default=20` |  |
+|                     `get_pair` |  |  |
+|                         `wait` | **ms**: `int`, `default=100` |  |
+|               `enableResponse` |  |  |
+|              `disableResponse` |  |  |
+|                  `updateCount` |  |  |
+|                         `exit` | **seconds**: `int`, `default=5` |  |
+|                    `timestamp` | **file_path**: `str`<br/>**now**: `datetime` |  |
+|                  `valuechange` |  |  |
+|        `learnerThreadFunction` |  |  |
+|               `threadFunction` |  |  |
+|                  `progressbar` | **it**: `Iterable[Any]`<br/>**prefix**: `str`, `default=""`<br/>**size**: `int`, `default=60`<br/>**file**: `Any`, `default=sys.stdout` |  |
+|                         `show` | **j**: `int` |  |
 
 # Details
 
@@ -121,6 +102,3 @@ What improvements are left to make?
 # See Also
 
 Perhaps include some links to other wiki pages here that the reader may like to check out next
-
-
-[Back to top](#table-of-contents)
