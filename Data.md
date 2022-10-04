@@ -38,6 +38,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 **Wherever possible, use data types when loading data.** Pandas is utilised to load the data from a csv file into a pandas dataframe. If pandas is not given data types in advance, it must inefficiently load all of the data and then infer the data type. If pandas is given the data types, then it knows in advance exactly what to expect so can load data much more quickly (on the order of 10x).
 
 # Code Documentation
+[See code](https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/data.py)
 
 | Parameter    | Type | Purpose |
 | ---          | ---  | ---     |
