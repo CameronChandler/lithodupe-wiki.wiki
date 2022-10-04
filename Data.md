@@ -49,9 +49,13 @@ Here we can go into lots more depth about explaining how everything works. What 
 | ---          | ---  | ---     |
 | `data_frame` | percentage set to distinguish distinct and duplicated | |
 
-| Method       | Parameters| Purpose |
-| ---          | ---       | ---     |
-| `test`       | **X** `data_frame` <br/> **y** example |  yes |
+| Method                         | Parameters | Purpose |
+| ---                            | ---        | ---     |
+|              **get_rows**(idx) | **idx**: `Union[int, list[RecordID]]` |  |
+| **sample_rows**(n_samples, random_state) | **n_samples**: `int`, `default=1`<br/>**random_state**: `Optional[int]`, `default=None` |  |
+| **sample_ids**(n_samples, random_state) | **n_samples**: `int`, `default=1`<br/>**random_state**: `Optional[int]`, `default=None` |  |
+|                   **n_cols**() |  |  |
+|          **to_csv**(file_path) | **file_path**: `str` |  |
 
 # Details
 
