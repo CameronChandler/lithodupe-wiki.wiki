@@ -14,6 +14,8 @@ Which other components does this component talk to? What do the interactions loo
 
 What are the main technical underpinnings in its design?
 
+## Performance Tips
+
 # Details
 
 | Parameter            | Type | Purpose |
