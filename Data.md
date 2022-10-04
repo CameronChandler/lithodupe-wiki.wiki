@@ -45,11 +45,6 @@ Here we can go into lots more depth about explaining how everything works. What 
 | ---          | ---       | ---     |
 | `test`       | **X** `data_frame` <br/> **y** example |  yes |
 
-`test(X, y)`
-Description
-| Parameters | **X** example|
-|            | **y** example|
-
 # Example Use Cases
 
 Creating a data object using a file path
