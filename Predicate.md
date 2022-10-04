@@ -35,11 +35,11 @@ What are the main technical underpinnings in its design?
 
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
-|         `**max_block_size**()` |  |  |
-|         `**is_blocked**(pair)` | **pair**: `Pair` |  |
-| `**get_predicate_value**(row)` | **row**: `pdSeries` |  |
-|    `**round_down**(value, dp)` | **value**: `Union[float, pdSeries]`<br/>**dp**: `int`, `default=0` |  |
-| `**init_predicate**(data_frame)` | **data_frame**: `pd.DataFrame` |  |
+|       **`max_block_size`**`()` |  |  |
+|       **`is_blocked`**`(pair)` | **pair**: `Pair` |  |
+| **`get_predicate_value`**`(row)` | **row**: `pdSeries` |  |
+|  **`round_down`**`(value, dp)` | **value**: `Union[float, pdSeries]`<br/>**dp**: `int`, `default=0` |  |
+| **`init_predicate`**`(data_frame)` | **data_frame**: `pd.DataFrame` |  |
 
 ### LongLatPredicate
 | Parameter            | Type | Purpose |
