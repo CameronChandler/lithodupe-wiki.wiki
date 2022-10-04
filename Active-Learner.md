@@ -2,7 +2,7 @@
 
 One to two sentences on what the component does or is for.
 
-# Table of Contents
+# Contents
 - [Overview](#overview)
 - [Details](#details)     
 - [Example Usage](#example-usage)
