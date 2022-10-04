@@ -41,11 +41,12 @@ Here we can go into lots more depth about explaining how everything works. What 
 # Example Use Cases
 
 Some code blocks here showing the various ways to use the component may be nice
+```py
+
+```
+
+# Future Work
 
 # See Also
 
 Perhaps include some links to other wiki pages here that the reader may like to check out next
-
-### References
-
-(If there are any - otherwise just delete)
