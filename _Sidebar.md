@@ -1,5 +1,6 @@
 # Lithodupe
 * [Home][home]
+* [User Guide][user guide]
 * [How it works][how it works]
 ## Components
 * [Data][data]
@@ -16,6 +17,7 @@
 
 [gui]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
+[user guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
 [activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
