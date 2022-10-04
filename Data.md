@@ -70,7 +70,3 @@ data.data_types = your_data_types
 # See Also
 
 Perhaps include some links to other wiki pages here that the reader may like to check out next
-
-# References
-
-(If there are any - otherwise just delete)
