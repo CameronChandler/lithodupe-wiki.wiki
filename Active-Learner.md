@@ -18,16 +18,16 @@ What are the main technical underpinnings in its design?
 
 | Method       | Parameters| Purpose |
 | ---          | ---       | ---     |
-|                     `__init__` | **data**: `Data`**random_state**: `Optional[int]`, `default=None`**unlabelled_size**: `int`, `default=1_000` |  |
+|                     `__init__` | **data**: `Data`<br/>**random_state**: `Optional[int]`, `default=None`<br/>**unlabelled_size**: `int`, `default=1_000` |  |
 |                  `_get_sample` | **pairs**: `list[Pair]` |  |
-|        `_gen_unlabelled_pairs` | **num_pairs**: `int`**chunk_size**: `int`, `default=5`**num_seeds**: `int`, `default=30` |  |
-|  `supplement_unlabelled_pairs` | **file_paths**: `dict[str, str]`**num_pairs**: `int`, `default=500` |  |
+|        `_gen_unlabelled_pairs` | **num_pairs**: `int`<br/>**chunk_size**: `int`, `default=5`<br/>**num_seeds**: `int`, `default=30` |  |
+|  `supplement_unlabelled_pairs` | **file_paths**: `dict[str, str]`<br/>**num_pairs**: `int`, `default=500` |  |
 |               `_init_learners` |  |  |
-|                          `fit` | **pairs**: `list[Pair]`**labels**: `list[Label]` |  |
+|                          `fit` | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]` |  |
 |         `gen_disagreement_set` | **ratio**: `float`, `default=1.5` |  |
-|           `_sort_disagreement` | **disagreement_set**: `list[tuple[Pair, Label, float]]`**ratio**: `float` |  |
+|           `_sort_disagreement` | **disagreement_set**: `list[tuple[Pair, Label, float]]`<br/>**ratio**: `float` |  |
 |           `disagreement_score` | **triplet**: `tuple[Pair, Label, float]` |  |
-|             `_is_disagreement` | **blocker_label**: `Label`**classifier_prob**: `float`**threshold**: `float`, `default=0.5` |  |
+|             `_is_disagreement` | **blocker_label**: `Label`<br/>**classifier_prob**: `float`<br/>**threshold**: `float`, `default=0.5` |  |
 |                          `pop` | **dupe_freq**: `int`, `default=5` |  |
 |                         `save` | **file_paths**: `dict[str, str]` |  |
 |                         `load` | **file_paths**: `dict[str, str]` |  |
