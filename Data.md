@@ -51,7 +51,7 @@ Here we can go into lots more depth about explaining how everything works. What 
 | ---          | ---       | ---     |
 | `test`       | **X** `data_frame` <br/> **y** example |  yes |
 
-# Example Use Cases
+# Example Usage
 
 Creating a data object using a file path
 ```py
