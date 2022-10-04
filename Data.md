@@ -36,8 +36,9 @@ What are the main technical underpinnings in its design?
 | ---          | ---  | ---     |
 | `data_frame` | percentage set to distinguish distinct and duplicated | |
 
-
-## Methods
+| Method       | Parameters| Purpose |
+| ---          | ---       | ---     |
+| `test`       | **X** `data_frame` <\br> **y** example |  yes |
 
 `test(X, y)`
 Description
