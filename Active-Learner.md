@@ -22,7 +22,8 @@ What are the main technical underpinnings in its design?
 
 ## Performance Tips
 
-# Details
+# Code Documentation
+[See code](https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/active_learner.py)
 
 | Parameter            | Type | Purpose |
 | ---                  | ---        | ---     |
@@ -44,7 +45,9 @@ What are the main technical underpinnings in its design?
 |                         `save` | **file_paths**: `dict[str, str]` |  |
 |                         `load` | **file_paths**: `dict[str, str]` |  |
 
-Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
+# Details
+
+Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? 
 
 # Example Usage
 
@@ -54,6 +57,8 @@ Some code blocks here showing the various ways to use the component may be nice
 ```
 
 # Future Work
+
+What improvements are left to make?
 
 # See Also
 
