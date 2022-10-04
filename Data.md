@@ -2,6 +2,12 @@
 
 The Data class is responsible for loading csvs and allowing access to the data.
 
+# Contents
+- [Overview](#overview)
+- [Details](#details)     
+- [Example Usage](#example-usage)
+- [Future Work](#future-work)
+
 # Overview
 
 ## Loading Data
