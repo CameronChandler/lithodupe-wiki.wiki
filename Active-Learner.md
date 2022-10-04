@@ -2,6 +2,12 @@
 
 One to two sentences on what the component does or is for.
 
+# Table of Contents
+- [Overview](#overview)
+- [Details](#details)     
+- [Example Usage](#example-usage)
+- [Future Work](#future-work)
+
 # Overview
 
 Bullet points that cover purpose of component and its role in the larger context
@@ -40,7 +46,7 @@ What are the main technical underpinnings in its design?
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
-# Example Use Cases
+# Example Usage
 
 Some code blocks here showing the various ways to use the component may be nice
 ```py
