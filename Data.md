@@ -25,7 +25,12 @@ Which other components does this component talk to? What do the interactions loo
 
 What are the main technical underpinnings in its design?
 
-# API Reference
+Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
+
+## Performance Tips
+**Wherever possible, use data types when loading data.** Pandas is utilised to load the data from a csv file into a pandas dataframe. If pandas is not given data types in advance, it must inefficiently load all of the data and then infer the data type. If pandas is given the data types, then it knows in advance exactly what to expect so can load data much more quickly (on the order of 10x).
+
+# Code Reference
 
 | Parameter    | Type | Purpose |
 | ---          | ---  | ---     |
@@ -44,15 +49,6 @@ What are the main technical underpinnings in its design?
 Description
 | Parameters | **X** example|
 |            | **y** example|
-
-Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
-
-## `Data.__post_init__`
-
-## `Data._assert_data_types`
-
-## Performance Tips
-**Wherever possible, use data types when loading data.** Pandas is utilised to load the data from a csv file into a pandas dataframe. If pandas is not given data types in advance, it must inefficiently load all of the data and then infer the data type. If pandas is given the data types, then it knows in advance exactly what to expect so can load data much more quickly (on the order of 10x).
 
 # Example Use Cases
 
@@ -73,7 +69,8 @@ data.data_frame = your_data_frame
 data.data_types = your_data_types
 ```
 
-Some code blocks here showing the various ways to use the component may be nice
+# Future Work
+
 
 # See Also
 
