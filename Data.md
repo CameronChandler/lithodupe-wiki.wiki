@@ -38,7 +38,7 @@ What are the main technical underpinnings in its design?
 
 | Method       | Parameters| Purpose |
 | ---          | ---       | ---     |
-| `test`       | **X** `data_frame` <\br> **y** example |  yes |
+| `test`       | **X** `data_frame` <br/> **y** example |  yes |
 
 `test(X, y)`
 Description
