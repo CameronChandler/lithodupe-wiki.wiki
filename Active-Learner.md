@@ -18,7 +18,6 @@ What are the main technical underpinnings in its design?
 
 | Parameter            | Type | Purpose |
 | ---                  | ---        | ---     |
-|               `self` |  |  |
 |               `data` | `Data` |  |
 |       `random_state` | `Optional[int]`, `default=None` |  |
 |    `unlabelled_size` | `int`, `default=1_000` |  |
