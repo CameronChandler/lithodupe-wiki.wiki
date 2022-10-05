@@ -32,6 +32,8 @@ Fake duplicate tweaking here?
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/classifying_learner.py]]
 
+`ClassifyingLearner(data, C, random_state)`
+
 | Parameter            | Type | Purpose |
 | ---                  | ---        | ---     |
 |               `data` | `Data` | Data object |
