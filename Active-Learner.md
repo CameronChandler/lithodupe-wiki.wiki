@@ -1,6 +1,6 @@
 # Purpose
 
-One to two sentences on what the component does or is for.
+The Active Learner is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [blocker][blocker] and [classifier][classifier].
 
 # Contents
 - [Overview](#overview)
@@ -64,3 +64,18 @@ What improvements are left to make?
 # See Also
 
 Perhaps include some links to other wiki pages here that the reader may like to check out next
+
+
+[gui]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
+[home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
+[user guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
+[performance]: https://github.com/CameronChandler/lithodupe-wiki/wiki/performance
+[how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
+[activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
+[data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
+[predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
+[blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
+[matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
+[deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[classifyinglearner]:https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
