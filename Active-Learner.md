@@ -31,7 +31,7 @@ What are the main technical underpinnings in its design?
 | Parameter            | Type | Purpose |
 | ---                  | ---        | ---     |
 |               `data` | `Data` |  |
-|       `random_state` | `Optional[int]`, `default=None` |  |
+|       `random_state` | `Optional[int]`, _`default=None`_ |  |
 |    `unlabelled_size` | `int`, `default=1_000` |  |
 
 | Attribute       | Type | Purpose |
