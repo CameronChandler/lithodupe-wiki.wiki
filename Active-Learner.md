@@ -11,6 +11,8 @@ The Active Learner is responsible for controlling the active learning process wi
 
 # Overview
 
+When training begins the [[GUI|https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI]] is created which instantiates an Active Learner. The Active Learner is passed all of the training [[data|https://github.com/CameronChandler/lithodupe-wiki/wiki/Data]] and immediately starts preparing for learning. Learning preparation involves sampling pairs of records for human labelling, initialising the [[blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]], and generating the initial disagreement set.
+
 Bullet points that cover purpose of component and its role in the larger context
 
 When is the component created? Used? Deleted?
@@ -24,7 +26,7 @@ What are the main technical underpinnings in its design?
 ## Performance Tips
 
 # Code Documentation
-[See code](https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/active_learner.py)
+[[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/active_learner.py]]
 
 | Parameter            | Type | Purpose |
 | ---                  | ---        | ---     |
@@ -48,6 +50,8 @@ What are the main technical underpinnings in its design?
 
 # Details
 
+### How to sample unlabelled pairs?
+
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? 
 
 # Example Usage
@@ -66,16 +70,16 @@ What improvements are left to make?
 Perhaps include some links to other wiki pages here that the reader may like to check out next
 
 
+[activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
+[blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
+[classifyinglearner]:https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
+[data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
+[deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [gui]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
-[user guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
-[performance]: https://github.com/CameronChandler/lithodupe-wiki/wiki/performance
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
-[activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
-[data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
-[predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
-[dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
-[blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
 [matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
-[deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
-[classifyinglearner]:https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
+[performance]: https://github.com/CameronChandler/lithodupe-wiki/wiki/performance
+[predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[user guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
