@@ -22,13 +22,19 @@ During the training process, the Active Learner iteratively fits better models a
 
 | Parameter            | Type | Purpose |
 | ---                  | ---        | ---     |
-|               `data` | `Data` |  |
-|       `random_state` | `Optional[int]`, _`default=None`_ |  |
-|    `unlabelled_size` | `int`, _`default=1_000`_ |  |
+|               `data` | `Data` | Training data |
+|       `random_state` | `Optional[int]`, _`default=None`_ | Can be set to fix randomness such that learning is repeatable |
+|    `unlabelled_size` | `int`, _`default=1_000`_ | Initial number of unlabelled pairs to sample from the data. The disagreement set is formed from these pairs |
 
 | Attribute       | Type | Purpose |
 | ---             | ---  | ---     |
-| `` |  |  |
+| `all_data`   | `Data` | This is all of the training data |
+| `all_pairs`  | `list[Pair]` | All pairs (unlabelled or not) to be used in the training process - this is appended to throughout training |
+| `data`       | `Data` | This is a subset of the data that is passed on to the classifier and blocker. It corresponds to the records in `all_pairs` |
+| `unlabelled_pairs` | `list[Pair]` | Just the pairs from `all_pairs` that are currently unlabelled (and therefore candidates for the `disagreement_set`) |
+| `classifier` | `ClassifyingLearner` | The [[classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] assigns a probability of duplication to a given pair |
+| `blocker`    | `BlockingLearner` | The [[blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] segments the `data` into small blocks |
+| `disagreement_set` | `list[Pair]` | A sorted list of pairs that the `blocker` and `classifier` "disagree" on. This is a subset of `unlabelled_pairs` |
 
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
