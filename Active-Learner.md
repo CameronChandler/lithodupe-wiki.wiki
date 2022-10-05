@@ -40,10 +40,10 @@ During the training process, the Active Learner iteratively fits better models a
 | ---                            | ---        | ---     |
 |         **fit**(pairs, labels) | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]` | Fits the `blocker` and `classifier` to the expert-provided `pairs` and `labels`. Recalculates `unlabelled_pairs` and `disagreement_set` |
 | **gen_disagreement_set**(ratio) | **ratio**: `float`, _`default=1.5`_ | Generates the disagreement set consisting of pairs that the `blocker` and `classifier` disagree on. Sorts the pairs such that pairs with the most disagreement are first (weighted by the `ratio` of distinct:duplicate labelled pairs) |
-|             **pop**(dupe_freq) | **dupe_freq**: `int`, _`default=5`_ |  |
-| **supplement_unlabelled_pairs**(file_paths, num_pairs) | **file_paths**: `dict[str, str]`<br/>**num_pairs**: `int`, _`default=500`_ |  |
-|           **save**(file_paths) | **file_paths**: `dict[str, str]` |  |
-|           **load**(file_paths) | **file_paths**: `dict[str, str]` |  |
+|             **pop**(dupe_freq) | **dupe_freq**: `int`, _`default=5`_ | Return the next pair to be presented to the human expert. Normally this is the pair with the most disagreement, but every `dupe_freq` method calls it will instead return the pair with the highest probability of duplication (according to the `classifier`) |
+| **supplement_unlabelled_pairs**(file_paths, num_pairs) | **file_paths**: `dict[str, str]`<br/>**num_pairs**: `int`, _`default=500`_ | Saves current model and instantiates a `Matcher` to find potential duplicates. These pairs are then added to `unlabelled_pairs` |
+|           **save**(file_paths) | **file_paths**: `dict[str, str]` | Saves current model |
+|           **load**(file_paths) | **file_paths**: `dict[str, str]` | Loads a model |
 
 
 # Details
