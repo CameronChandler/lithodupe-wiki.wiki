@@ -8,7 +8,7 @@
 ### Model training
 * [GUI][gui]
 * [Active Learner][activelearner]
-* [Predicate][predicate]
+* [Predicates][predicates]
 * [Dissimilarity Measures][dissimilarity measures]
 * [Blocking Learner][blockinglearner]
 * [Classifying Learner][classifyinglearner]
@@ -23,7 +23,7 @@
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
 [activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
-[predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicate
+[predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
 [dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
 [matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
