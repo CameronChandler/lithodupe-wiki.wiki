@@ -32,17 +32,16 @@ During the training process, the Active Learner iteratively fits better models a
 | `all_pairs`  | `list[Pair]` | All pairs (unlabelled or not) to be used in the training process - this is appended to throughout training |
 | `data`       | `Data` | This is a subset of the data that is passed on to the classifier and blocker. It corresponds to the records in `all_pairs` |
 | `unlabelled_pairs` | `list[Pair]` | Just the pairs from `all_pairs` that are currently unlabelled (and therefore candidates for the `disagreement_set`) |
-| `classifier` | `ClassifyingLearner` | The [[classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] assigns a probability of duplication to a given pair |
-| `blocker`    | `BlockingLearner` | The [[blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] segments the `data` into small blocks |
+| `classifier` | `ClassifyingLearner` | Assigns a probability of duplication to a given pair |
+| `blocker`    | `BlockingLearner` | Segments the `data` into small blocks |
 | `disagreement_set` | `list[Pair]` | A sorted list of pairs that the `blocker` and `classifier` "disagree" on. This is a subset of `unlabelled_pairs` |
 
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
-| **supplement_unlabelled_pairs**(file_paths, num_pairs) | **file_paths**: `dict[str, str]`<br/>**num_pairs**: `int`, _`default=500`_ |  |
-|         **fit**(pairs, labels) | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]` |  |
-| **gen_disagreement_set**(ratio) | **ratio**: `float`, _`default=1.5`_ |  |
-| **disagreement_score**(triplet) | **triplet**: `tuple[Pair, Label, float]` |  |
+|         **fit**(pairs, labels) | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]` | Fits the `blocker` and `classifier` to the expert-provided `pairs` and `labels`. Recalculates `unlabelled_pairs` and `disagreement_set` |
+| **gen_disagreement_set**(ratio) | **ratio**: `float`, _`default=1.5`_ | Generates the disagreement set consisting of pairs that the `blocker` and `classifier` disagree on. Sorts the pairs such that pairs with the most disagreement are first (weighted by the `ratio` of distinct:duplicate labelled pairs) |
 |             **pop**(dupe_freq) | **dupe_freq**: `int`, _`default=5`_ |  |
+| **supplement_unlabelled_pairs**(file_paths, num_pairs) | **file_paths**: `dict[str, str]`<br/>**num_pairs**: `int`, _`default=500`_ |  |
 |           **save**(file_paths) | **file_paths**: `dict[str, str]` |  |
 |           **load**(file_paths) | **file_paths**: `dict[str, str]` |  |
 
