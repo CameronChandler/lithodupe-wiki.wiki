@@ -1,6 +1,6 @@
 # Purpose
 
-The Active Learner is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [[blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]].
+The Active Learner class should be viewed as a manager of sorts; it is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [[blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]].
 
 # Contents
 - [Overview](#overview)
@@ -13,15 +13,7 @@ The Active Learner is responsible for controlling the active learning process wi
 
 When training begins the [[GUI|https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI]] is created which instantiates an Active Learner. The Active Learner is passed all of the training [[data|https://github.com/CameronChandler/lithodupe-wiki/wiki/Data]] and immediately starts preparing for learning. Learning preparation involves sampling pairs of records for human labelling, initialising the [[blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]], and generating the initial disagreement set.
 
-Bullet points that cover purpose of component and its role in the larger context
-
-When is the component created? Used? Deleted?
-
-What are the inputs/outputs of this component?
-
-Which other components does this component talk to? What do the interactions look like?
-
-What are the main technical underpinnings in its design?
+During the training process, the Active Learner iteratively fits better models as more labels come in, and uses those better models to find better labels to present to the human. This is what makes the learning "active". At each step of the learning process the [[GUI|https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI]] will pass labels to the Active Learner which then passes the next pair back to the [[GUI|https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI]].
 
 ## Performance Tips
 
@@ -32,7 +24,7 @@ What are the main technical underpinnings in its design?
 | ---                  | ---        | ---     |
 |               `data` | `Data` |  |
 |       `random_state` | `Optional[int]`, _`default=None`_ |  |
-|    `unlabelled_size` | `int`, `default=1_000` |  |
+|    `unlabelled_size` | `int`, _`default=1_000`_ |  |
 
 | Attribute       | Type | Purpose |
 | ---             | ---  | ---     |
@@ -40,13 +32,14 @@ What are the main technical underpinnings in its design?
 
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
-| **supplement_unlabelled_pairs**(file_paths, num_pairs) | **file_paths**: `dict[str, str]`<br/>**num_pairs**: `int`, `default=500` |  |
+| **supplement_unlabelled_pairs**(file_paths, num_pairs) | **file_paths**: `dict[str, str]`<br/>**num_pairs**: `int`, _`default=500`_ |  |
 |         **fit**(pairs, labels) | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]` |  |
-| **gen_disagreement_set**(ratio) | **ratio**: `float`, `default=1.5` |  |
+| **gen_disagreement_set**(ratio) | **ratio**: `float`, _`default=1.5`_ |  |
 | **disagreement_score**(triplet) | **triplet**: `tuple[Pair, Label, float]` |  |
-|             **pop**(dupe_freq) | **dupe_freq**: `int`, `default=5` |  |
+|             **pop**(dupe_freq) | **dupe_freq**: `int`, _`default=5`_ |  |
 |           **save**(file_paths) | **file_paths**: `dict[str, str]` |  |
 |           **load**(file_paths) | **file_paths**: `dict[str, str]` |  |
+
 
 # Details
 
@@ -64,11 +57,6 @@ Some code blocks here showing the various ways to use the component may be nice
 # Future Work
 
 What improvements are left to make?
-
-# See Also
-
-Perhaps include some links to other wiki pages here that the reader may like to check out next
-
 
 [activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
