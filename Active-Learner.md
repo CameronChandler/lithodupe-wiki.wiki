@@ -1,6 +1,6 @@
 # Purpose
 
-The Active Learner is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [[Link Text|blockinglearner]] and [[Link Text|classifyinglearner]].
+The Active Learner is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [[blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]].
 
 # Contents
 - [Overview](#overview)
