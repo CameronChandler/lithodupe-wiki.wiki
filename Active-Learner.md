@@ -1,6 +1,6 @@
 # Purpose
 
-The Active Learner is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [blocker](blocker) and [classifier](classifier).
+The Active Learner is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [[Link Text|blockinglearner]] and [[Link Text|classifyinglearner]].
 
 # Contents
 - [Overview](#overview)
