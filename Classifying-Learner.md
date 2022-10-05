@@ -20,38 +20,36 @@ Both of these facets are required by the [[Active Learner|https://github.com/Cam
 In order to perform deduplication, the [[Matcher|https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher]] first gets blocks from the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]], and then asks the Classifier to make predictions for all pair-wise comparisons within each block. 
 When making predictions, the Classifier assigns a probability between 0 and 1 that represents how likely the given pair is to be duplicate.
 
-Bullet points that cover purpose of component and its role in the larger context
-
-When is the component created? Used? Deleted?
-
-What are the inputs/outputs of this component?
-
-Which other components does this component talk to? What do the interactions look like?
-
-What are the main technical underpinnings in its design?
-
 ## Performance Tips
+
+Matrix size considerations
+Model changing out
+Overfitting? Regularisation?
+Model speed (runtime)?
+Accuracy - Other models?
+Fake duplicate tweaking here?
 
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/classifying_learner.py]]
 
 | Parameter            | Type | Purpose |
 | ---                  | ---        | ---     |
-|               `data` | `Data` |  |
-|                  `C` | `float`, _`default=1.0`_ |  |
-|       `random_state` | `Optional[int]`, _`default=None`_ |  |
+|               `data` | `Data` | Data object |
+|                  `C` | `float`, _`default=1.0`_ | Regularisation hyperparameter for the Logistic Regression |
+|       `random_state` | `Optional[int]`, _`default=None`_ | Can be set to fix randomness such that learning is repeatable |
 
 | Attribute       | Type | Purpose |
 | ---             | ---  | ---     |
-| `` |  |  |
+| `classifier` | `LogisticRegression` | This is the machine learning "classifier" part of the class |
+| `all_features` | `list[Feature]` | This is a list of all possible features, (a `Feature` is the combination of a `DissimilarityMeasure` and a `str` column name) |
+| `selected_features` | `list[Feature]` | List of currently used features |
+| `scaler` | `StandardScaler` | Scales data before it is fed into the `classifier` |
 
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
-| **fit**(pairs, labels, num_fake_dupes) | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]`<br/>**num_fake_dupes**: `int`, _`default=10`_ |  |
-| **random_str_change**(val, prob) | **val**: `str`<br/>**prob**: `float`, _`default=0.05`_ |  |
-|     **random_flt_change**(val) | **val**: `float` |  |
-| **predict_label**(pairs, threshold) | **pairs**: `list[Pair]`<br/>**threshold**: `float`, _`default=0.5`_ |  |
-|  **predict_prob**(pairs, size) | **pairs**: `list[Pair]`<br/>**size**: `int`, _`default=10_000`_ |  |
+| **fit**(pairs, labels, num_fake_dupes) | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]`<br/>**num_fake_dupes**: `int`, _`default=10`_ | Fits the `classifier` to the expert-provided `pairs` and `labels`. Also creates `num_fake_dupes` artificial duplicates to supplement the training |
+| **predict_label**(pairs, threshold) | **pairs**: `list[Pair]`<br/>**threshold**: `float`, _`default=0.5`_ | Predict duplication label for each pair according to a given probability `threshold` |
+|  **predict_prob**(pairs, size) | **pairs**: `list[Pair]`<br/>**size**: `int`, _`default=10_000`_ | Predict probability of duplication, will make predictions in chunks of a given `size` to avoid Memory Errors |
 |           **save**(file_paths) | **file_paths**: `dict[str, str]` | Saves current model |
 |           **load**(file_paths) | **file_paths**: `dict[str, str]` | Loads a model |
 
@@ -63,6 +61,11 @@ Here we can go into lots more depth about explaining how everything works. What 
 - We chose a simple model such that it was interpretable if the client wanted to go looking around for how predictions were made.
 - The regularisation should also help remove the impact of irrelevant features (since we have so many features) and reduce overfitting
 - This model should also be blazingly fast compared to neural networks or complex tree methods such as XGBoost. Not super vital for final fits but during training it's nice for the human to not have to wait more than a second or two between labellings. (Remember that we're trying to make best use of the human's time as it is the bottleneck/most valuable resource here.)
+- Mention `StandardScaler`
+
+### Feature Selection
+
+### Fake Duplicates
 
 # Example Usage
 
@@ -75,6 +78,7 @@ Some code blocks here showing the various ways to use the component may be nice
 
 What improvements are left to make?
 
+- Dimensionality Reduction?
 - Model is not calibrated but probably doesn't need to be unless someone wants to interpret probability as a probability
 - Little experimentation was tried with different models. We chose 
 Perhaps 
