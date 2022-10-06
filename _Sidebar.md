@@ -3,6 +3,7 @@
 * [User Guide][user guide]
 * [Performance][performance]
 * [How it works][how it works]
+* [Message to Future Developers][message to future developers]
 ## Components
 * [Data][data]
 ### Model training
@@ -21,6 +22,7 @@
 [user guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
 [performance]: https://github.com/CameronChandler/lithodupe-wiki/wiki/performance
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
+[message to future developers]: https://github.com/CameronChandler/lithodupe-wiki/wiki/message-to-future-developers
 [activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
