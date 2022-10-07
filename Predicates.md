@@ -1,5 +1,3 @@
-# Purpose
-
 The Predicates
 This component contains multiple predicates, which specify different rules to block records with common features together.
 
