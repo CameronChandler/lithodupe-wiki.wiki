@@ -1,12 +1,10 @@
-# Lithodupe
-
 ### What is Lithodupe?
 Lithodupe is a software tool that aims to efficiently leverage human expertise to create a robust deduplication process.
 
 1. What is Lithodupe
 2. What is Lithodupe for?
 3. What problem does Lithodupe solve?
-4. [How does Lithodupe work? ( DFD and BPMN)][how it works]
+4. How does Lithodupe work?
 
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
 
@@ -22,11 +20,6 @@ def f(a, b) -> None:
 ```
 
 $$test = \sum_{i=1}^N x_i$$
-
-Hi there asf
-This is a \\(test = \sum_{i=1}^N x_i\\)yo
-Bye there
-
 
 
 [activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
