@@ -1,6 +1,6 @@
 # Purpose
 
-The Active Learner class should be viewed as a manager of sorts; it is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [[blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]].
+The Active Learner should be viewed as a manager of sorts; it is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [[blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]].
 
 # Contents
 - [Overview](#overview)
@@ -19,6 +19,8 @@ During the training process, the Active Learner iteratively fits better models a
 
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/active_learner.py]]
+
+`ActiveLearner(data, random_state, unlabelled_size)`
 
 | Parameter            | Type | Purpose |
 | ---                  | ---        | ---     |
@@ -45,7 +47,6 @@ During the training process, the Active Learner iteratively fits better models a
 |           **save**(file_paths) | **file_paths**: `dict[str, str]` | Saves current model |
 |           **load**(file_paths) | **file_paths**: `dict[str, str]` | Loads a model |
 
-
 # Details
 
 ### How to sample unlabelled pairs?
@@ -63,9 +64,11 @@ Some code blocks here showing the various ways to use the component may be nice
 
 What improvements are left to make?
 
+Refactoring `supplement_unlabelled_pairs`
+
 [activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
-[classifyinglearner]:https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
+[classifyinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
 [dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
