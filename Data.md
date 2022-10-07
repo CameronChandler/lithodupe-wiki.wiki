@@ -28,7 +28,7 @@ For the most part Data is just a glorified pandas DataFrame; it has some extra b
 
 | Attribute    | Type | Purpose |
 | ---          | ---  | ---     |
-| `data_frame` | `pd.DataFrame` |percentage set to distinguish distinct and duplicated |
+| `data_frame` | `pd.DataFrame` | Data frame containing data |
 
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
@@ -76,7 +76,7 @@ It is suspected that the Data class could be completely refactored out of the sy
 
 [activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
-[classifyinglearner]:https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
+[classifyinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
 [dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
