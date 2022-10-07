@@ -1,5 +1,3 @@
-# Purpose
-
 The Classifying Learner (or classifier) assigns a probability of duplication to a given pair of records.
 
 # Contents
