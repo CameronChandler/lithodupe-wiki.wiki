@@ -1,5 +1,3 @@
-# Purpose
-
 The Dissimilarity Measures perform feature engineering to provide the [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] with quality information to make predictions.
 
 # Contents
