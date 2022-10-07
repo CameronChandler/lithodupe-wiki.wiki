@@ -1,5 +1,3 @@
-# Purpose
-
 The Data class is responsible for loading csvs and allowing the rest of Lithodupe access to the data.
 
 # Contents
