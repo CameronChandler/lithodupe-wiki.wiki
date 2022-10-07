@@ -24,7 +24,7 @@ def f(a, b) -> None:
 $$test = \sum_{i=1}^N x_i$$
 
 Hi there asf
-This is a \\\(test = \sum_{i=1}^N x_i\\\)yo
+This is a \\(test = \sum_{i=1}^N x_i\\)yo
 Bye there
 
 
