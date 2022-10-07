@@ -1,5 +1,3 @@
-# Purpose
-
 The Graphical User Interface (GUI) enables the human expert to interact with the [[Active Learner|https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner]] during the training process. This means that an expert geologist with no machine learning or programming knowledge is able impart their knowledge into Lithodupe.
 
 # Contents
