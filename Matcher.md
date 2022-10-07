@@ -1,5 +1,3 @@
-# Purpose
-
 The Matcher applies trained machine learning models to cluster records into groups of duplicates.
 
 # Contents
