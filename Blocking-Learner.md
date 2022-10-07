@@ -1,5 +1,3 @@
-# Purpose
-
 The Blocking Learner (or blocker) enables Lithodupe to scale to datasets of any size. It blocks records with shared features that the [[classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] can then perform a more fine-grained analysis on.
 
 # Contents
