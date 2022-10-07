@@ -1,8 +1,7 @@
 # Purpose
 
-* Final deduplication according to existing models
-* Results presenting
-As `Matcher.py` executes, the input of records has been divided into clusters based on existing models. The records are potentially duplicated if they are in the same cluster while they are distinct if they are in different clustes. `Deduper.py` will pick up one survivor among each cluster as the deduplicated record. The rule of pick-up is based on *_score* method. All survuiors form the final deduplicated output.
+The Deduper deduplicates the data, partitioning it into deduplicated records and dropped (duplicate) records.
+
 # Contents
 - [Overview](#overview)
 - [Code Documentation](#code-documentation)
@@ -11,61 +10,47 @@ As `Matcher.py` executes, the input of records has been divided into clusters ba
 - [Future Work](#future-work)
 
 # Overview
-* For each cluster, pick one record with the most informatin (the number of columns that are not empty)
-Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
+The deduplication script instantiates the Deduper with file paths to the trained [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]]. The Deduper will immediately instantiate a [[Matcher|https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher]] to cluster the data into disjoint groups of duplicates. The role of the Deduper is then to decide which record should "survive" in each cluster; all other records in each cluster are denoted as duplicates to drop. 
 
-1. Created when running `lithodupe_dedupe.py` or command ```Python3 lithodupe/lithodupe_dedupe```;
-2. [Input variable **marginal_probability** and dirctionary **file_paths**](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper#input);
-3. [Call `Matcher.py` to get clusters](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher);
-4. [Run main method **deduplicate**](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper#deduplicate);
-5. [Return result data](https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper#output)
-Bullet points that cover purpose of component and its role in the larger context
-
-> **classifying_learner** and **blocking_learner** are the direactions of existing trained model. **data_output** and **dropped_output** are the paths to save the output csv files. **data_input** is the raw data csv file. You can modify the paths in `config.yml` with your loacl directions of files.
-* Marginal probability is important to determine the duplication. It represents to what degree/percentage two records are considered as duplicated. By default, it is set as 0.5 (50%), which means two records are supposed to be distinct if their similarity rate is lower than 50% 
-and vice versa. You can edit it under **\_init_** method:
-```
-marginal_probability: float=0.5
-```
-* `Matcher.py` will be initialised with these input. (Details see [Matcher](https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher))
-
-## deduplicate()
-* This method is the main one of this class. It returns the dataframe of deduplicated records and dropped records. 
-* It calls method **_pick_survivor()** to pick up survior in each cluster that `Matcher.py` divides into. 
-* The survivors are listed in IDs out of order, so it sorts the IDs by raw data order and it also implements **Data.get_rows(ids)** method (Details see [Data](https://github.com/CameronChandler/lithodupe-wiki/wiki/Data)) to generate the details of the survivor records into data frames.
-* It also add one column in dropped records dataframe to show the corresponding survivor records:
-```
-dropped_data.insert(loc=1, column='SURVIVOR_' + column.upper(), value=deduplicated_data.loc[dropped_survivors, column].to_list())
-``` 
-
-When is the component created? Used? Deleted?
-
-What are the inputs/outputs of this component?
-
-Which other components does this component talk to? What do the interactions look like?
-
-What are the main technical underpinnings in its design?
+Finally, two new pandas data frames are returned as output: One clean deduplicated dataset, and one containing all of the rows that were dropped. Every row in the original dataset will appear in one of these tables, meaning that no data is literally dropped during the process.
 
 ## Performance Tips
 
 # Code Documentation
-[See code](https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/active_learner.py)
+[[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/deduper.py]]
+
+`Deduper(file_paths, data, verbose)`
 
 | Parameter            | Type | Purpose |
 | ---                  | ---        | ---     |
-|                   `` |  |  |
+| `file_paths` | `dict[str, str]` | Dictionary containing the location of file paths |
+| `data` | `Data` | Data to be deduplicated |
+| `verbose` | `bool`, _`default=False`_ | Whether or not to print to terminal |
 
-| Attribute       | Type | Purpose |
-| ---             | ---  | ---     |
-| `` |  |  |
+| Attribute | Type      | Purpose |
+| ---       | ---       | ---     |
+| `matcher` | `Matcher` | Clusters the `data` into groups of duplicates |
 
-| Method                         | Parameters | Purpose |
-| ---                            | ---     
+| Method            | Parameters | Purpose |
+| ---               | ---        | ---     |
+| **deduplicate**() |            | Returns the deduplicated data frame and dropped data frame |
 
 # Details
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? 
+
+* For each cluster, pick one record with the most information (the number of columns that are not empty)
+Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
+
+### How to Choose the Surviving Record?
+The 
+* This method is the main one of this class. It returns the data frame of deduplicated records and dropped records. 
+* It calls method **_pick_survivor()** to pick up survior in each cluster that `Matcher.py` divides into. 
+* It also add one column in dropped records data frame to show the corresponding survivor records:
+
+### Why not Merge Records?
+This is a separate problem
 
 # Example Usage
 
@@ -78,6 +63,16 @@ Some code blocks here showing the various ways to use the component may be nice
 
 What improvements are left to make?
 
-# See Also
-
-Perhaps include some links to other wiki pages here that the reader may like to check out next
+[activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
+[blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
+[classifyinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
+[data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
+[deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
+[gui]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
+[home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
+[how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
+[matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
+[performance]: https://github.com/CameronChandler/lithodupe-wiki/wiki/performance
+[predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[user guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
