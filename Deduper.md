@@ -1,5 +1,3 @@
-# Purpose
-
 The Deduper deduplicates the data, partitioning it into deduplicated records and dropped (duplicate) records.
 
 # Contents
