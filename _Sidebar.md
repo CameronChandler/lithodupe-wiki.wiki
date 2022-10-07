@@ -5,17 +5,15 @@
 * [How it works][how it works]
 * [Notes for Future Developers][notes for future developers]
 ## Components
-* [Data][data]
-### Model training
-* [GUI][gui]
 * [Active Learner][activelearner]
-* [Predicates][predicates]
-* [Dissimilarity Measures][dissimilarity measures]
 * [Blocking Learner][blockinglearner]
 * [Classifying Learner][classifyinglearner]
-### Deduplication
-* [Matcher][matcher]
+* [Data][data]
 * [Deduper][deduper]
+* [Dissimilarity Measures][dissimilarity measures]
+* [GUI][gui]
+* [Matcher][matcher]
+* [Predicates][predicates]
 
 [gui]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
