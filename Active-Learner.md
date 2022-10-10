@@ -1,4 +1,4 @@
-The Active Learner should be viewed as a manager of sorts; it is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [[blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]].
+The Active Learner should be viewed as a manager of sorts; it is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]].
 
 # Contents
 - [Overview](#overview)
@@ -11,7 +11,7 @@ The Active Learner should be viewed as a manager of sorts; it is responsible for
 
 When training begins the [[GUI|https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI]] is created which instantiates an Active Learner. The Active Learner is passed all of the training [[data|https://github.com/CameronChandler/lithodupe-wiki/wiki/Data]] and immediately starts preparing for learning. Learning preparation involves sampling pairs of records for human labelling, initialising the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]], and generating the initial disagreement set.
 
-During the training process, the Active Learner iteratively fits better models as more labels come in, and uses those better models to find better labels to present to the human. This is what makes the learning "active". At each step of the learning process the [[GUI|https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI]] will pass labels to the Active Learner which then passes the next pair back to the [[GUI|https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI]].
+During the training process, the Active Learner iteratively fits better models as more labels come in, and uses those better models to find better labels to present to the human. This is what makes the learning "active". At each step of the learning process the GUI will pass labels to the Active Learner which then passes the next pair back to the GUI.
 
 CONTENT
 Explain purpose of disagreement set here - Likely best labels to present to human to improve system as disagreement represents uncertainty about how to treat a given pair. We say if the system is confident and in agreement with itself then it is probably right (assumption)
@@ -63,13 +63,13 @@ The solution? Every 10 pairs presented to the human, the system takes some time 
 DIAGRAM of iterative process
 
 ### How to Create a Disagreement Set?
-The disagreement set is a sorted list of pairs that the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] disagree on. To construct it, the Active Learner asks for each `unlabelled_pair` if the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] blocks them together and the [[Classifier's|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] probability of duplication. 
+The disagreement set is a sorted list of pairs that the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] disagree on. To construct it, the Active Learner asks for each `unlabelled_pair` if the Blocker blocks them together and the Classifier's probability of duplication. 
 
 Disagreement can occur in two ways:
 
-1. The [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] blocks the pair, but the [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] assigns a duplicate probability <50%
+1. The Blocker assigns a duplicate probability <50%
 
-2. The [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] never blocks the pair, but the [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] assigns a duplicate probability >50%
+2. The Blocker never blocks the pair, but the Classifier assigns a duplicate probability >50%
 
 It is slightly disingenuous to pretend that the blocker can give a duplication label for a given pair by checking its blocks, however it appears to be the closest way to measure disagreement. 
 
