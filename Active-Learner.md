@@ -90,7 +90,7 @@ However, this method empirically gave poor results: almost always presenting the
 
 # Example Usage
 
-Initialise Active Learner with a [[`Data`|https://github.com/CameronChandler/lithodupe-wiki/wiki/Data]] object
+Initialise Active Learner with a [[Data|https://github.com/CameronChandler/lithodupe-wiki/wiki/Data]] object
 ```py
 from lithodupe.active_learner import ActiveLearner
 from lithodupe.data import Data
