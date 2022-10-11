@@ -37,7 +37,7 @@ For the most part Data is just a glorified pandas DataFrame; it has some extra b
 # Details
 
 ### Loading Data
-
+When we load the datawe make an effortto assert the type of each column as it comes inthe first thing we do it's a very simple processwe simplysay if the column is completely empty it's safer to assume that it's a stringif we assume it's a float but then a new data set comes in and it turns out it's a stringthis will cause many critical errorsif the column is non empty we simply attempt to convert it into a floatif this works we say it's a flute if this failswe say it's a stringthis could cause errors if perhaps we have a column that is truly a string columnbut the only values that are seen in the training dataare able to be converted into floatsin practisewe may then find more datawhere the values actually were stringsbut we've said the columnist float and this will cause critical errors that crash the programmefor this reasonit is important to train with this larger data set as possiblesuch that as many different values in each column can be observed by lither dupe such that it can make an accurate assessment of the data type of each column
 Asserting Data Types process
 
 ### Why not just use a pandas DataFrame?
@@ -46,31 +46,48 @@ A pandas data_frame can indeed infer data types to some extent, however, not qui
 
 The `data_types` are wrapped up in the object right with the associated `data_frame`.
 
+So why don't we just use a pandas dataframewella pandas dataframe can assert datatypes to some extentbut will very often leave columnsin the form ofwith data type object a generic data typewhich is not specific enough for our needswe are only interested in two data typestext on numbersThis is why we use floats and strings when we assert the data type of an incoming data source.
+This data types dictionary is then carried aroundwith thedata object throughout the rest of the programme it is convenient to have it accessible in the objecthowever pandas can do a very similar thing with dataframe dot D typesit's possible that the code could be refactoredsuch thisdata classbecomes unnecessaryand a simple naked pandas dataframecan instead be used
 
 can be thought of as a wrapper around a pandas data frame object to allow extra functionality. allows access to the rows of data and associated data types.
 
 # Example Usage
 
-Creating a data object using a file path
+Initialise a data object with file paths
 ```py
-data = Data(file_paths={'data_input': 'your/file/path/here.csv'})
+from lithodupe.classifying_learner import ClassifyingLearner
+from lithodupe.data import Data
+file_paths = {'data_input': 'your/file/path/here.csv'}
+data = Data(file_paths)
 ```
 
 If we have data types already defined, we can pass those in as well
 ```py
+data_types = {
+    'sample_name': 'string',
+    'longitude': float,
+    'latitude': float,
+    'your_col1': float,
+    'your_col2': 'string',
+    'your_col3': float
+}
 data = Data(file_paths, data_types)
 ```
 
 If required, we can even initialise an empty Data object and load in whatever data frame and data types we like
 ```py
+import pandas as pd
+data_frame = pd.DataFrame() # Should have data in it
 data = Data()
-data.data_frame = your_data_frame
-data.data_types = your_data_types
+data.data_frame = data_frame
+data.data_types = data_types
 ```
 
 # Future Work
 
 It is suspected that the Data class could be completely refactored out of the system architecture. Perhaps a simpler design would instead assert data types at reading time, and then pass a `data_frame` with set `data_types` around the system. This method may require more care to ensure that the `data_types` stay consistent, and would possibly be messier than the current design if `data_types` had to be passed as a separate object to the `data_frame`.
+
+Incorrect data type assertion issue - Perhaps user can specify data types through Lithodupe in advance -> This is already possible through coding, just pass `data_types` in to `Data`
 
 [activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
