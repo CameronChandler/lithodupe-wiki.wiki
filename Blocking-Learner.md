@@ -1,4 +1,4 @@
-The Blocking Learner (or blocker) enables Lithodupe to scale to datasets of any size. It blocks records with shared features that the [[classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] can then perform a more fine-grained analysis on.
+The Blocking Learner (or blocker) enables Lithodupe to scale to datasets of any size. It blocks records with shared features that the [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] can then perform a more fine-grained analysis on.
 
 # Contents
 - [Overview](#overview)
@@ -46,22 +46,44 @@ During deduplication the [[Matcher|https://github.com/CameronChandler/lithodupe-
 # Details
 
 ### Why Block the Data?
-The [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] is able to predict the probability of duplication for any given pair, although this comes at the cost of time and computation. Without blocking, the [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] must make predictions for every single possible pair. In a dataset of $n$ records $\sum_i$
+The [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] is able to predict the probability of duplication for any given pair, although this comes at the cost of time and computation. Without blocking, the Classifier must make predictions for every single possible pair. In a dataset of $n$ records there are $n(n-1)/2$ comparisons to make. This is feasible for $n$ as small as 500: $500\times 499 / 2 \approx 125,000$. But for large $n$ such as $1,000,000$ this becomes completely intractable: $1,000,000\times 999,999 / 2 \approx 500,000,000,000$. With a super computer able to make predictions for $10,000$ pairs a second, this would still take over a year to finish. A visual analogy of this explosive growth is found below.
 
 DIAGRAM of complete graphs
-So why do we even want to block the data in the first placewell the alternative is that the classifier compares every pair to every other pair
-This is feasible for small numbers of records let's say500the number of pairwise comparisons to makein a data set of N recordsisn * n - 1all divided by twothis grows very quicklyso if we have a data set with 1,000,000 records that we would like to deduplicatethis means that the classifier would need to make 500 billion comparisonsthis is completely computationally intractableand insert calculation hereabout how long that would take even if we had a blazingly fast computerso what's the alternativewell in these 500 billion comparisonsthere are probably many that were makingthat really there was no way that the records were going to be duplicatemaybe they've got longitude and latitudes on completely opposite sides of the planet for exampletaking the reverse of thiswhat if we only had to compare records that have some features in common so have a possibility of being duplicatedthis would dramatically reduce the number of pairwise comparisons we had to make4 al million road data setif we could split it up into blocksof 100 points that are all close to each otherthen we only need to makean insert calculation hereit will be 1,000,000divided by 100 recordsherblocktimes 100 * 99 / 2for that complexitycalculationthis is vastly more efficientand will scale linearlywith the size of the data set as long as we can make surethat our blocks stay nice and smallso in conclusionblocking out dataallows us to scalethe deduplication processlinearly much more efficientlythen if we didn't if we couldn't block our data
 
-### What makes a good block?
-In a perfect worldthe blocks that come out of the blocking learner would beable to exactly block together all the duplicatesand would never block together pairs of data that were not duplicateunfortunatelythe blocker uses very simple rules in the predicatesand it does this so it could be very fast agreeing together at blocking together many recordsso in practise what makes a good blockwellideally all of our blocks togetherwill ensure that all duplicates are at some point in the same blockthe blocker is really enabling the classifier to do its workand identify duplicatesumbut at the same time we want to reduce the number of pairs that the classifier seesso there's conflict hereand two goals that we want to balancewe want to reduce the work of the classifierwhich means we want really small blocksbut if our blocks are too small then we we may miss blocking a lot of duplicates togetheron the other handthis means that we want to have big blockshas bigger blocksmake it really likelythat we will block together all these duplicates so that the classifier can then identify thema good blocksatisfies both of these criteria to some extentandis small enough such that the classifier can still work efficientlybut big enough such that we cover as many duplicatessuch that we block as many duplicates together as possible
-- We don't care so much about blocking too much, we care about coverage. Coverage is definitely the key term.
+Each node here represents a record in the dataset, each edge represents a pairwise comparison. For 6 records this is not too bad, for 200 there are a lot of comparison. For 1000 records there almost half a million.
 
-### How to choose the best blocks
-Greedily, not necessarily optimal
-How to choose the best blocksso the blocking learner actually generates every possibleblock every possible predicatesuch that it can accuratelymeasure the performance of each predicatethe performance being how many duplicates it blocks togetherthe blocking learner will actuallyignore predicatesthat give blocks that are too bigthis happens when it generatesthe predicatesit has a method called trimand it will removeblocks that are over a certain thresholdit will remove predicatesthat create blocks over a certain size thresholdso out of the remaining predicates that give good sized blocksit then runs a greedy algorithm to decide which predicates to keepso it's going to create a matrixinsert diagram herethe rows of the matrix at each labelledduplicatethe columns of the matrix are each unusedpredicatethe rows are each uncovered duplicateeach round while they're still uncovered duplicatesand UN used predicateswe will We will calculate which predicatecovers the most of these duplicatesthis predicate is then selectedas one that we want to keepandwe then say that these duplicates that it covershave been coveredand we repeat this processuntil all the duplicates have been covered or until we run out of predicates
+So what's the alternative? In the aforementioned 500 billion comparisons there are probably many that never needed to be made. For example, consider a pair of records from opposite sides of the planet: these are almost always not going to be duplicates. Reversing this example, consider a pair of records that were supposedly taken metres away from each other: these should definitely be investigated more closely. Essentially, if we can block records that share similar values along some specific features, then the Classifier need only perform pairwise comparisons within each block.
+
+Now let's consider the hypothetical performance of this method. Consider a dataset made up of $10,000$ clusters of duplicates (each cluster being $100$ records). This dataset has $1,000,000$ ($10,000 \times 100$) records as before, but we can now try blocking it before the Classifier makes predictions. Supposing that blocking was perfectly discriminatory, we now have $10,000$ blocks for the Classifier to check out. Therefore the Classifier makes $10,000 \times 100 \times 99 / 2 \approx 50,000,000$ comparisons all up: 0.01% of the 500 billion from before. In practice blocks tend to be much smaller which further improves performance.
+
+In summary, blocking permits Lithodupe to scale roughly linearly with the size of the data rather than quickly exploding into the realm of computational intractability. 
+
+LINK to performance experimental results
+
+### What Makes a Good Block?
+In a perfect world the Blocking Learner's blocks would exactly block together each set of duplicates and never block data that was not duplicate. Unfortunately the Blocker uses very simple [[predicate|https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates]] rules in order to block records in order to fast. 
+
+In practice the most important measure of a block's quality is duplicate coverage. Ideally, all duplicates of the same record will at some point be blocked together. This then allows the [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] to perform its job and detect the duplication. Having many non-duplicate records also blocked in is less of a concern.
+
+At the same time, we want small blocks to reduce the number of pairs the the classifier must compare. This introduces two conflicting goals. Large blocks are necessary to capture all duplicates into the same blocks, but too large blocks will make  Lithodupe unbearably slow. Balance is required here. Small blocks make a fast system, but too small blocks will miss many duplicates.
+
+DIAGRAM table of successful blocking. Maybe a couple non-distinct. One pair and one triple dupe
+
+### How to Choose the Best Blocking Rules?
+The Blocking Learner will generate every possible blocking so that it can accurately evaluate which [[predicates|https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates]] to choose. During this process the Blocker immediately disqualifies predicates that create too large blocks as these will make Lithodupe too slow.
+
+During the `fit` method, the Blocker runs a greedy (fast but not necessarily optimal) algorithm to determine which predicates to retain:
+
+1. Store all labelled duplicates in the list `uncovered_dupes`. This list will contain duplicates not yet blocked together, hence not "covered" by any predicates
+2. Store all predicates in the list `unused_predicates`
+3. While there are still `uncovered_dupes` and `unused_predicates` remaining, perform the following:
+    - Determine which unused predicate covers the most `uncovered_dupes`
+    - Add this predicate to the list of `active_predicates` and remove relevant duplicates from `uncovered_dupes`
+
+This process aims to cover all the duplicates with as few predicates as possible. The idea is that fewer predicates are faster, and predicates covering more duplicates are likely to be more robust and performant with new unseen data.
 
 ### Saving and Loading with Factories
-It is a little difficultto save and load the blocking learnerthis is becausetheblocking leniz predicatesum only function with daughter in themso when we savethe blocking letter I will load it we instead of saving the predicates we save predicate factoriesthese predicate factoriesonce loadedcan then be used to instantiate predicates with gnu and different data
+As predicates are defined in relation to a specific `Data` object, the Blocker does not save the predicates directly during the `save` method. Instead, it saves the relevant information required to recreate each predicate on a new dataset. These predicates can then be initialised with different data using this information inside of a `PredicateFactory`, (see [[PredicateFactory|LINK]])
 
 # Example Usage
 
@@ -115,6 +137,8 @@ blocker.load(file_paths)
 What improvements are left to make?
 
 Currently `fit` does not account for the default predicates covering some of the duplicates -> This means fit tries to find predicates to cover duplicates that are already covered. This is not desired behaviour but has not been fixed.
+
+Default predicates are not the best. Consider massive dataset of 100,000,000 records. We are forcing certain blocks which may be intractable. Disjunctive blocking is likely required for such circumstances.
 
 [activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
