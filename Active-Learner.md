@@ -1,5 +1,10 @@
 The Active Learner should be viewed as a manager of sorts; it is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]].
 
+<p float="left">
+  <img src="https://github.com/CameronChandler/lithodupe-wiki/blob/a7116545c16b7aa3520aca4af2183af26fb7cc27/images/BPMN.png" width="100"/>
+  <img src="https://github.com/CameronChandler/lithodupe-wiki/blob/a7116545c16b7aa3520aca4af2183af26fb7cc27/images/BPMN.png" width="100"/> 
+</p>
+
 # Contents
 - [Overview](#overview)
 - [Code Documentation](#code-documentation)
@@ -108,8 +113,8 @@ active_learner.fit(pairs, labels)
 
 Retrieve the next pair for labelling
 ```py
-active_learner.pop()
->>> (2, 1)
+>>> active_learner.pop()
+(2, 1)
 ```
 
 Add higher pairs to `unlabelled_pairs`
