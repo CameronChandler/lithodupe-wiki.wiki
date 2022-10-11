@@ -1,5 +1,4 @@
-The Predicates
-This component contains multiple predicates, which specify different rules to block records with common features together.
+The Predicates block the data into disjoint sets such that records with similar attribute values are blocked together.
 
 # Contents
 - [Overview](#overview)
@@ -10,19 +9,9 @@ This component contains multiple predicates, which specify different rules to bl
 
 # Overview
 
-Used by Blocking Learner, to generate a list of blocks with different predicates
+The [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] works by choosing a set of predicates to segment the data according to certain rules. There are several types of predicate (as outlined in the [Code Documentation](#code-documentation)) that each group the data according to different rules. Each predicate will also act on specific data types and columns.
 
-Bullet points that cover purpose of component and its role in the larger context
-
-When is the component created? Used? Deleted?
-
-What are the inputs/outputs of this component?
-
-Which other components does this component talk to? What do the interactions look like?
-
-What are the main technical underpinnings in its design?
-
-## Performance Tips
+### Performance Tips
 
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/predicates.py]]
@@ -99,24 +88,60 @@ What are the main technical underpinnings in its design?
 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? 
 
-LongLatPredicate
+### How do we Block?
+Pandas groupby
+Each predicate has a simple jobtake a rule apply it to certain columns to create what we call a predicate columna predicate column is what we used to then group the data into blocksso everyall the data thatsharesassertion predicate value will be blocked togethersee examplefor the equal predicateand a slightly more complicated example for the prefix predicate
 
-RoundPredicate
+### EqualPredicate
+The equal predicate is the easiest to explainsimply block together values that are exactly equal
 
-EqualPredicate
+### PrefixPredicate
+The prefix predicate is similarly simpleit will take in string valuesand we'll take the first N characters in each stringthis this is how the predicate column is createdand it will thenblock values together that have exactly equal prefixes of length N
 
-PrefixPredicate
+### RoundPredicate
+The rounding predicateessentially blocks together values that are numerically similarsee example of how offset is used
+
+### LongLatPredicate
+The longitute and latitude predicate is essentially a special case of the rounding predicate
+The longitude and latitude predicateaims to block togetherrecords which are near each otherinspace. Like the long shooting latitude dissimilarity measureideally this would be calculated on XYZ coordinatesbut for simplicityis instead calculated directly on the raw longitude and latitude values. Ascentia Leethe predicate takes in a number of decimal placesto consider how much rounding to dobasically we place a square grid over the long shooting latitude planeand we snap all the pointsthat appear in the gridto the bottom left corner of any squares that they're insee examplehoweversee example for where this does not workfor this reason we require an offsetsuch that we offset this grid halfway between its originalpositionthis allows us to capture these extra points and also block them together such that the classifier has a chance of detecting them as duplicatesof analysing their duplication status
+
 
 # Example Usage
 
-Some code blocks here showing the various ways to use the component may be nice
-```py
+Initialise predicates with a pandas `DataFrame`
 
+`LongLatPredicate`
+```py
+from lithodupe.predicates import LongLatPredicate
+from lithodupe.data import Data
+data_frame = pd.DataFrame() # Should have data in it
+predicate1 = LongLatPredicate(data_frame)
+```
+
+Get number of records in largest block
+```py
+predicate1.max_block_size()
+>>> 43
+```
+
+Determine if a pair is ever blocked together
+```py
+predicate1.is_blocked((4, 2))
+>>> False
+```
+
+Get blocked records from predicate. Note that this will exclude records with nan values in relevant columns
+```py
+predicate1.blocks
+>>> [[3, 1], [0, 4, 5], [2]]
 ```
 
 # Future Work
 
 Use disjunctive predicates
+
+### Disjunctive Predicates
+Another piece of the code that was implementedscratchthat was created but never used slash implementedwell the disjunctive predicatesa disjunctive predicateallows us to take two existing two or more existing predicatesand combine them together to make a narrower and more specific blocking rulethis is particularly useful2if if blocks are too big for either of the predicatesfor exampleconsider the casewhere longitude and latitudeI'm not producing small enough blocksperhaps because they have too many decimal placesnot enough decimal placesso I'm making two larger gridalso consider the case that the prefix predicate of links 3is notproducing small enough blockssince their blocks are too big either predicate is useless on its ownhowever if we combine the twothis will cut blocks into much smaller segmentswhich are thenwhich may then containstill which may then still cover all of the same duplicatesbut allow the classifier to look at smaller sections at a timeallowed the classifier to look at smaller blocks at a time which is faster or more efficientsee example below
 
 What improvements are left to make?
 
