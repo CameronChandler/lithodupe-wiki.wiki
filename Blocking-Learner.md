@@ -1,4 +1,4 @@
-The Classifying Learner (or classifier) assigns a probability of duplication to a given pair of records.
+The Blocking Learner (or blocker) enables Lithodupe to scale to datasets of any size. It blocks records with shared features that the [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] can then perform a more fine-grained analysis on.
 
 # Contents
 - [Overview](#overview)
@@ -9,127 +9,136 @@ The Classifying Learner (or classifier) assigns a probability of duplication to 
 
 # Overview
 
-In isolation the classifier solves the classical machine learning problem of binary classification: "Does this instance belong to class 1 or class 2?". 
-In Lithodupe's classifier, each instance corresponds to a pair of records. 
-The dissimilarity across many features are calculated with [[Dissimilarity Measures|https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures]] which are then fed into a [machine learning model](#regularised-logistic-regression). 
-If passed in with labels, the model can be `fit`, otherwise the model can make probabilistic predications for those pairs of records. 
-Both of these facets are required by the [[Active Learner|https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner]] during training, and only the predictive capabilities are required during deduplication.
+During training the Blocking Learner aims to find a minimal set of rules by which it groups (blocks) the training data. Each rule is enacted by a [[Predicate|https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates]] and corresponds to one disjoint partitioning of the data (into blocks). This means that with many different rules, there will be many disjoint partitionings which when pooled together create many overlapping blocks.
 
-In order to perform deduplication, the [[Matcher|https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher]] first gets blocks from the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]], and then asks the Classifier to make predictions for all pairwise comparisons within each block. 
-When making predictions, the Classifier assigns a probability between 0 and 1 that represents how likely the given pair is to be duplicate.
+It is computationally intractable for the [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] to make predictions for all possible pairs of data in a given dataset. However, it can make predication for all possible pairs in smaller blocks of data. This is the primary motivation for blocking. (For more details see [Why Block the Data?](#why-block-the-data))
+
+During deduplication the [[Matcher|https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher]] gets all of the unique blocks from the Blocker and forms clusters of duplicates from these blocks. Therefore each block ideally contains potential duplicates.
 
 ### Performance Tips
 
-Matrix size considerations
-Model changing out
-Overfitting? Regularisation?
-Model speed (runtime)?
-Accuracy - Other models?
-Fake duplicate tweaking here?
-
 # Code Documentation
-[[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/classifying_learner.py]]
+[[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/blocking_learner.py]]
 
-`ClassifyingLearner(data, C, random_state)`
+`BlockingLearner(data)`
 
-| Parameter            | Type | Purpose |
-| ---                  | ---        | ---     |
+| Parameter            | Type   | Purpose |
+| ---                  | ---    | ---     |
 |               `data` | `Data` | Data object |
-|                  `C` | `float`, _`default=1.0`_ | Regularisation hyperparameter for the Logistic Regression |
-|       `random_state` | `Optional[int]`, _`default=None`_ | Can be set to fix randomness such that learning is repeatable |
 
-| Attribute       | Type | Purpose |
-| ---             | ---  | ---     |
-| `classifier` | `LogisticRegression` | This is the machine learning "classifier" part of the class |
-| `all_features` | `list[Feature]` | This is a list of all possible features, (a `Feature` is the combination of a `DissimilarityMeasure` and a `str` column name) |
-| `selected_features` | `list[Feature]` | List of currently used features |
-| `scaler` | `StandardScaler` | Scales data before it is fed into the `classifier` |
+| Attribute           | Type | Purpose |
+| ---                 | ---  | ---     |
+| `default_factories` | `list[PredicateFactory]` | Factories that are always included in `active_factories` |
+| `all_factories`     | `list[PredicateFactory]` | All possible predicate factories |
+| `all_predicates`    | `list[Predicate]`        | Instantiated predicates from `all_factories` |
+| `active_factories`  | `list[PredicateFactory]` | Factories for predicates used for deduplication |
+| `active_predicates` | `list[Predicate]`        | Instantiated predicates from `active_factories` |
 
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
-| **fit**(pairs, labels, num_fake_dupes) | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]`<br/>**num_fake_dupes**: `int`, _`default=10`_ | Fits the `classifier` to the expert-provided `pairs` and `labels`. Also creates `num_fake_dupes` artificial duplicates to supplement the training |
-| **predict_label**(pairs, threshold) | **pairs**: `list[Pair]`<br/>**threshold**: `float`, _`default=0.5`_ | Predict duplication label for each pair according to a given probability `threshold` |
-|  **predict_prob**(pairs, size) | **pairs**: `list[Pair]`<br/>**size**: `int`, _`default=10_000`_ | Predict probability of duplication, will make predictions in chunks of a given `size` to avoid Memory Errors |
+|            **learning_init**() |  | Initialise all aforementioned predicate and factory attributes to enable learning |
+|               **get_blocks**() |  | Get all blocks from all predicates |
+|                **label**(pair) | **pair**: `Pair` | Labels `pair` as duplicate or not |
+|         **fit**(pairs, labels) | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]` | Fits the `blocker` to the expert-provided `pairs` and `labels` |
 |           **save**(file_paths) | **file_paths**: `dict[str, str]` | Saves current model |
 |           **load**(file_paths) | **file_paths**: `dict[str, str]` | Loads a model |
 
 # Details
 
-### What is Regularised Logistic Regression?
-Logistic Regression is a Machine Learning model that can predict the probability of an outcome once given relevant information. The Classifier's Logistic Regression model takes in information about the dissimilarity between two records and outputs a probability (between 0 and 1) of the pair actually representing the same record (being duplicate).
+### Why Block the Data?
+The [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] is able to predict the probability of duplication for any given pair, although this comes at the cost of time and computation. Without blocking, the Classifier must make predictions for every single possible pair. In a dataset of $n$ records there are $n(n-1)/2$ comparisons to make. This is feasible for $n$ as small as 500: $500\times 499 / 2 \approx 125,000$. But for large $n$ such as $1,000,000$ this becomes completely intractable: $1,000,000\times 999,999 / 2 \approx 500,000,000,000$. With a super computer able to make predictions for $10,000$ pairs a second, this would still take over a year to finish. A visual analogy of this explosive growth is found below.
 
+DIAGRAM of complete graphs
 
-- We chose a simple model such that it was interpretable if the client wanted to go looking around for how predictions were made.
-- The regularisation should also help remove the impact of irrelevant features (since we have so many features) and reduce overfitting
-- This model should also be blazingly fast compared to neural networks or complex tree methods such as XGBoost. Not super vital for final fits but during training it's nice for the human to not have to wait more than a second or two between labellings. (Remember that we're trying to make best use of the human's time as it is the bottleneck/most valuable resource here.)
-- Mention `StandardScaler`
-We chose a regularised logistic regressionfor several reasons1it naturally gives a probability output or an output that can be interpreted as a probability2the regularisation ensuresthat it does not overfit and we often have hundreds of features many of which will be useless3it's simple and interpretable in place in case the clientonce to look at themand understand the coefficientsinsert example of understanding coefficients herefullit is very fastand this is important to maintain engagementduring the active learning process
-The logistic regression modelcan be swapped out for any other kind of machine learning model that can output of probability between zero and one of duplication. The logistic regressiontakes ina pair of recordscalculates dissimilarity measuresjust similarity featuresto determine how different these records areor in what ways are these records different
+Each node here represents a record in the dataset, each edge represents a pairwise comparison. For 6 records this is not too bad, for 200 there are a lot of comparison. For 1000 records there almost half a million.
 
-### Feature Selection
-The current method of feature selection could certainly use some workessentially we calculateimportant scoreswhich are measured as absolute value of the classifier's coefficientsof the logistic regression's coefficientswe simply then maintainfeatures that were assigned coefficients greater than 0.01this is unfortunatelyrelatively arbitraryand could certainly be improved uponhoweverit appears to be a sufficient heuristic to cut down on the number of features that we havesome experimentation has gone into investigatinglasso logistic regression which would instead force coefficients to be zero and maywork betterwith this particular method of feature selection
-Why do we want to do feature selectionwellfeature selection will yield a simpler modeland hopefully remove many irrelevant features that can confuse the modelif the model has too many featuresit can often overfit to the datathis means that it will find spurious trends and correlationswhichcoincidental occurrences in the data simply because there are so many different ways for this to occurwhen really we only want the strongest signalsofcorrelations to persistthis will ensure that our model is more robustjunyuan differentdomains of data
+So what's the alternative? In the aforementioned 500 billion comparisons there are probably many that never needed to be made. For example, consider a pair of records from opposite sides of the planet: these are almost always not going to be duplicates. Reversing this example, consider a pair of records that were supposedly taken metres away from each other: these should definitely be investigated more closely. Essentially, if we can block records that share similar values along some specific features, then the Classifier need only perform pairwise comparisons within each block.
 
-### Fake Duplicates
-One potential weakness of life to dupe is that if the model does not see any duplicates during trainingthen it will have zero understandingof what a duplicate is and what did you pick it looks liketherefore during the duplication timeit won't be able to identify clear duplicates that the classifier comes acrossFor these reasons it's important that we ensure the model has seen duplicates at some point during trainingit is for this reason that we actuallyinvent artificial duplicates for the model to fit on during training time.
-These are created by randomly sampling from the training dataand then performing random changes to these sampled recordsthe original sampled record and its changed copy can now be considered duplicates of each otherso how do we make these random changeswell it depends on the data type of each columnso if it's a stringthen we can randomly insert or remove values from that stringif it's a floatwe can randomly add or remove from that plateeach column is modified with a certain probabilityand the extent of the change switch columnis also dependenton randomnessthis ensures thatchangesdistributed randomlyand changes are made to differing extentssuch that the classifier is exposed to as many different kinds of duplication as possiblewe of course wish to emulate what real duplication looks likewhich is a difficult problem on its ownbut through empirical experiencefrom anecdotal experiencethis appears to be what triplicatestypically look likesome random changesthis is supported by our domain knowledge of how duplication occurs which is typically from humans making typos when copying data overor potentially from data being rounded in particular wayswhere it shouldn't have beenor can even be certain values with droppedwere all copied over to different columns when they shouldn't have been
+Now let's consider the hypothetical performance of this method. Consider a dataset made up of $10,000$ clusters of duplicates (each cluster being $100$ records). This dataset has $1,000,000$ ($10,000 \times 100$) records as before, but we can now try blocking it before the Classifier makes predictions. Supposing that blocking was perfectly discriminatory, we now have $10,000$ blocks for the Classifier to check out. Therefore the Classifier makes $10,000 \times 100 \times 99 / 2 \approx 50,000,000$ comparisons all up: 0.01% of the 500 billion from before. In practice blocks tend to be much smaller which further improves performance.
 
-### Standard Scaler
-We are using regularise logistic regressionthis machine learning model penalises coefficientsthat are too bigso our features have values of different sizesthen this penalty will apply differently across features which we don't wantwe want this penalty to be consistently appliedfor exampleif we have values in the millions we will likely need coefficients that are very tinymeanwhile if we have values that are very tiny we may need coefficients in the millionsthese coefficients will be heavily penalised and biassed by the model if they are too bigor maybe even be pushed too close to zero if they're too smalleither way is vital that we normalise our data beforethe regularisation penalties are appliedfor this reason we fita scalara scikit learn scalarto the data during the fitthis is savedand during the deduplication on new and different data sets the same scalarthat was fit during training is applied to the new data such that the modelistakingdata that it's familiar withhow my heart
+In summary, blocking permits Lithodupe to scale roughly linearly with the size of the data rather than quickly exploding into the realm of computational intractability. 
+
+LINK to performance experimental results
+
+### What Makes a Good Block?
+In a perfect world the Blocking Learner's blocks would exactly block together each set of duplicates and never block data that was not duplicate. Unfortunately the Blocker uses very simple [[predicate|https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates]] rules in order to block records in order to fast. 
+
+In practice the most important measure of a block's quality is duplicate coverage. Ideally, all duplicates of the same record will at some point be blocked together. This then allows the [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] to perform its job and detect the duplication. Having many non-duplicate records also blocked in is less of a concern.
+
+At the same time, we want small blocks to reduce the number of pairs the the classifier must compare. This introduces two conflicting goals. Large blocks are necessary to capture all duplicates into the same blocks, but too large blocks will make  Lithodupe unbearably slow. Balance is required here. Small blocks make a fast system, but too small blocks will miss many duplicates.
+
+DIAGRAM table of successful blocking. Maybe a couple non-distinct. One pair and one triple dupe
+
+### How to Choose the Best Blocking Rules?
+The Blocking Learner will generate every possible blocking so that it can accurately evaluate which [[predicates|https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates]] to choose. During this process the Blocker immediately disqualifies predicates that create too large blocks as these will make Lithodupe too slow.
+
+During the `fit` method, the Blocker runs a greedy (fast but not necessarily optimal) algorithm to determine which predicates to retain:
+
+1. Store all labelled duplicates in the list `uncovered_dupes`. This list will contain duplicates not yet blocked together, hence not "covered" by any predicates
+2. Store all predicates in the list `unused_predicates`
+3. While there are still `uncovered_dupes` and `unused_predicates` remaining, perform the following:
+    - Determine which unused predicate covers the most `uncovered_dupes`
+    - Add this predicate to the list of `active_predicates` and remove relevant duplicates from `uncovered_dupes`
+
+This process aims to cover all the duplicates with as few predicates as possible. The idea is that fewer predicates are faster, and predicates covering more duplicates are likely to be more robust and performant with new unseen data.
+
+### Saving and Loading with Factories
+As predicates are defined in relation to a specific `Data` object, the Blocker does not save the predicates directly during the `save` method. Instead, it saves the relevant information required to recreate each predicate on a new dataset. These predicates can then be initialised with different data using this information inside of a `PredicateFactory`, (see [[PredicateFactory|LINK]])
 
 # Example Usage
 
-Initialise Classifier with a [[Data|https://github.com/CameronChandler/lithodupe-wiki/wiki/Data]] object
+Initialise Blocking Learner with a [[Data|https://github.com/CameronChandler/lithodupe-wiki/wiki/Data]] object
 ```py
-from lithodupe.classifying_learner import ClassifyingLearner
+from lithodupe.blocking_learner import BlockingLearner
 from lithodupe.data import Data
 data = Data(file_paths={'data_input': 'your/file/path/here.csv'})
-classifier = ClassifyingLearner(data)
+blocker = BlockingLearner(data)
 ```
 
-Fit Classifier with training pairs and labels
+Initialise the learning capabilities of the Blocker if training
+```py
+blocker.learning_init()
+```
+
+Fit Blocker with training pairs and labels
 ```py
 from lithodupe._typing import Label
 pairs = [(0, 1), (0, 2), (4, 3)]
 labels = [Label.DISTINCT, Label.DUPLICATE, Label.DISTINCT]
-classifier.fit(pairs, labels)
+blocker.fit(pairs, labels)
 ```
 
-Predict the duplication probability of pairs
+Get blocked records from Blocker
 ```py
-pairs = [(0, 1), (0, 2), (4, 3)]
-classifier.predict_prob(pairs)
->>> array([0.1, 0.8, 0.4])
+blocker.get_blocks()
+>>> [[0, 1], [1, 2, 3], [4, 5], [2]]
 ```
 
-Predict the labels of pairs
+Determine if a pair was ever blocked together (duplicate) or not (distinct)
 ```py
-pairs = [(0, 1), (0, 2), (4, 3)]
-classifier.predict_label(pairs)
->>> [Label.DISTINCT, Label.DUPLICATE, Label.DISTINCT]
+blocker.label(pair)
+>>> Label.DUPLICATE
 ```
 
-Save the Classifier
+Save the Blocker
 ```py
-file_paths = {'classifying_learner': 'your_classifying_learner.pkl'}
-classifier.save(file_paths)
+file_paths = {'blocking_learner': 'your_blocking_learner.pkl'}
+blocker.save(file_paths)
 ```
 
-Load the Classifier
+Load the Blocker
 ```py
-file_paths = {'classifying_learner': 'your_classifying_learner.pkl'}
-classifier.load(file_paths)
+file_paths = {'blocking_learner': 'your_blocking_learner.pkl'}
+blocker.load(file_paths)
 ```
 
 # Future Work
 
 What improvements are left to make?
 
-- Dimensionality Reduction?
-- Model is not calibrated but probably doesn't need to be unless someone wants to interpret probability as a probability
-- Little experimentation was tried with different models. We chose 
-Perhaps 
-- Consider renaming Classifier to model or something
+Currently `fit` does not account for the default predicates covering some of the duplicates -> This means fit tries to find predicates to cover duplicates that are already covered. This is not desired behaviour but has not been fixed.
+
+Default predicates are not the best. Consider massive dataset of 100,000,000 records. We are forcing certain blocks which may be intractable. Disjunctive blocking is likely required for such circumstances.
 
 [activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
