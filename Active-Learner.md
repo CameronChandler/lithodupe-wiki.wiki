@@ -76,8 +76,8 @@ It is slightly disingenuous to pretend that the blocker can give a duplication l
 ### How to Sort Disagreement?
 The disagreement set is sorted such that pairs exhibiting the highest level of disagreement are placed first (weighted by the kind of pairs the we need). This is achieved by scoring the disagreement of each pair.
 
-- If the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] does block a pair, the disagreement is 1 - classifier's duplication probability.
-- Otherwise we have pairs that are never blocked, i.e., the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] doesn't think that there's any chance of duplication:
+- If the Blocker does block a pair, the disagreement is 1 - classifier's duplication probability.
+- Otherwise we have pairs that are never blocked, i.e., the Blocker doesn't think that there's any chance of duplication:
     - Calculate the `ratio`: number of distinct labels to number of duplicate labels. A high ratio indicates more duplicate labels are needed, a low ratio indicates more distinct labels.
     - Calculate the disagreement as `ratio**2 * classifier_prob`.
 
