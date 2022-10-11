@@ -13,7 +13,7 @@ The deduplication script instantiates the Deduper with file paths to the trained
 
 Finally, two new pandas data frames are returned as output: One clean deduplicated dataset, and one containing all of the rows that were dropped. Every row in the original dataset will appear in one of these tables, meaning that no data is literally dropped during the process.
 
-## Performance Tips
+### Performance Tips
 
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/deduper.py]]
@@ -42,19 +42,33 @@ Here we can go into lots more depth about explaining how everything works. What 
 Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
 
 ### How to Choose the Surviving Record?
-The 
+The dedup's main functionality is to take clusters from the matcher of duplicate records and pick a survivingrecord to act as a representative of that entire clusterso the question ariseshow do we determinewhat's thatbest record is to be a representative for the rest of the datawe currently use a very simple methodbeing that we just pick the row that has the most data in itthat is we picked the recordwith the least amount of missing datathis may indeed be overly simplistic as we clearly care about columns such as longitute and latitude more than we care about columns such assource year or traces of leadhoweverto to ensure that our code remains robust to as many differentdata sources as possiblewe have not hardcoded in any such logic although this could certainly be done quite easilywe would recommend that if such action was to beimplemented that if such logic were to be implemented that he simply takea weighted linear combinationofwhich columns contain dataso this could belong as she didn't latitude have a score of 1000the geochemistry columns have a score of1and perhaps the authorship columns have scores of 0.1as an example
 * This method is the main one of this class. It returns the data frame of deduplicated records and dropped records. 
 * It calls method **_pick_survivor()** to pick up survior in each cluster that `Matcher.py` divides into. 
 * It also add one column in dropped records data frame to show the corresponding survivor records:
 
 ### Why not Merge Records?
 This is a separate problem
+Why don't we just merge all of the records in a given cluster of duplicateswell we certainly could attempt to do thatand in fact in many cases we do see records where two records between themhavelots of data that could easily be mergedhowever this is a very dangerous practisebecauseif our system ever makes a mistake inclustering together some duplicatesincorrectly that are actually different records then we can quickly come up with samplesafter merging thatcould never exist in reality and don't make any senseso to avoid constructingnonsensical sampleswe instead take the pragmatic approachof never merging recordseven when we could be extremely confident that this would be a sensible thing to dolither jupe was never designed to solve this problem
 
 # Example Usage
 
-Some code blocks here showing the various ways to use the component may be nice
+Initialise Deduper with file paths and a [[Data|https://github.com/CameronChandler/lithodupe-wiki/wiki/Data]] object
 ```py
+from lithodupe.deduper import Deduper
+from lithodupe.data import Data
+file_paths = {
+    'blocking_learner': 'your_blocking_learner.pkl',
+    'classifying_learner': 'your_classifying_learner.pkl',
+}
+data = Data(file_paths={'data_input': 'your/file/path/here.csv'})
+deduper = Deduper(file_paths, data)
+```
 
+Deduplicate Data
+```py
+deduper.deduplicate()
+>>> # Not displayed here, but returns two pandas DataFrames
 ```
 
 # Future Work
