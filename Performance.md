@@ -1,11 +1,11 @@
 <p align="center"> 
-<img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/duplicates_detected.png" width="50%">
-<img alt="Fig2" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/remaining_records.png" width="50%">
+<img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/duplicates_detected.png" width="49%">
+<img alt="Fig2" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/remaining_records.png" width="49%">
 </p>
 
 <p align="center"> 
-<img alt="Fig3" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/marginal_prob_duplicates_detected.png" width="50%">
-<img alt="Fig4" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/marginal_prob_remaining_records.png" width="50%">
+<img alt="Fig3" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/marginal_prob_duplicates_detected.png" width="48%">
+<img alt="Fig4" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/marginal_prob_remaining_records.png" width="48%">
 </p>
 
 ![Zoomed In](https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/marginal_prob_remaining_records_zoom.png)
