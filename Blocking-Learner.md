@@ -48,7 +48,11 @@ During deduplication the [[Matcher|https://github.com/CameronChandler/lithodupe-
 ### Why Block the Data?
 The [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] is able to predict the probability of duplication for any given pair, although this comes at the cost of time and computation. Without blocking, the Classifier must make predictions for every single possible pair. In a dataset of $n$ records there are $n(n-1)/2$ comparisons to make. This is feasible for $n$ as small as 500: $500\times 499 / 2 \approx 125,000$. But for large $n$ such as $1,000,000$ this becomes completely intractable: $1,000,000\times 999,999 / 2 \approx 500,000,000,000$. With a super computer able to make predictions for $10,000$ pairs a second, this would still take over a year to finish. A visual analogy of this explosive growth is found below.
 
-DIAGRAM of complete graphs
+<p align="center"> 
+<img alt="Complete Graph" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/complete_6.png" width="30%">
+<img alt="Complete Graph" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/complete_10.png" width="30%">
+<img alt="Complete Graph" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/complete_50.png" width="30%">
+</p>
 
 Each node here represents a record in the dataset, each edge represents a pairwise comparison. For 6 records this is not too bad, for 200 there are a lot of comparison. For 1000 records there almost half a million.
 
@@ -110,14 +114,14 @@ blocker.fit(pairs, labels)
 
 Get blocked records from Blocker
 ```py
-blocker.get_blocks()
->>> [[0, 1], [1, 2, 3], [4, 5], [2]]
+>>> blocker.get_blocks()
+[[0, 1], [1, 2, 3], [4, 5], [2]]
 ```
 
 Determine if a pair was ever blocked together (duplicate) or not (distinct)
 ```py
-blocker.label(pair)
->>> Label.DUPLICATE
+>>> blocker.label(pair)
+Label.DUPLICATE
 ```
 
 Save the Blocker
