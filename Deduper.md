@@ -1,3 +1,7 @@
+<p align="left"> 
+<img alt="Deduper" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/deduper.png" width="10%">
+</p>
+
 The Deduper deduplicates the data, partitioning it into deduplicated records and dropped (duplicate) records.
 
 # Contents
@@ -10,6 +14,10 @@ The Deduper deduplicates the data, partitioning it into deduplicated records and
 # Overview
 
 The deduplication script instantiates the Deduper with file paths to the trained [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]]. The Deduper will immediately instantiate a [[Matcher|https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher]] to cluster the data into disjoint groups of duplicates. The role of the Deduper is then to decide which record should "survive" in each cluster; all other records in each cluster are denoted as duplicates to drop. 
+
+<p align="center"> 
+<img alt="Deduper" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduper.png" width="40%">
+</p>
 
 Finally, two new pandas data frames are returned as output: One clean deduplicated dataset, and one containing all of the rows that were dropped. Every row in the original dataset will appear in one of these tables, meaning that no data is literally dropped during the process.
 
@@ -36,20 +44,17 @@ Finally, two new pandas data frames are returned as output: One clean deduplicat
 
 # Details
 
-Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? 
-
-* For each cluster, pick one record with the most information (the number of columns that are not empty)
-Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? What improvements are left to make?
-
 ### How to Choose the Surviving Record?
-The dedup's main functionality is to take clusters from the matcher of duplicate records and pick a survivingrecord to act as a representative of that entire clusterso the question ariseshow do we determinewhat's thatbest record is to be a representative for the rest of the datawe currently use a very simple methodbeing that we just pick the row that has the most data in itthat is we picked the recordwith the least amount of missing datathis may indeed be overly simplistic as we clearly care about columns such as longitute and latitude more than we care about columns such assource year or traces of leadhoweverto to ensure that our code remains robust to as many differentdata sources as possiblewe have not hardcoded in any such logic although this could certainly be done quite easilywe would recommend that if such action was to beimplemented that if such logic were to be implemented that he simply takea weighted linear combinationofwhich columns contain dataso this could belong as she didn't latitude have a score of 1000the geochemistry columns have a score of1and perhaps the authorship columns have scores of 0.1as an example
-* This method is the main one of this class. It returns the data frame of deduplicated records and dropped records. 
-* It calls method **_pick_survivor()** to pick up survior in each cluster that `Matcher.py` divides into. 
-* It also add one column in dropped records data frame to show the corresponding survivor records:
+The Deduper's main functionality is to take cluster from the [[Matcher|https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher]] and pick a surviving record that acts as a representative for the entire cluster of duplicate data. A very simple method is currently implemented for this task: the row with the most data is picked as the survivor (being the record with the least amount of missing data). This is because we wish to retain as much information as possible.
 
-### Why not Merge Records?
-This is a separate problem
-Why don't we just merge all of the records in a given cluster of duplicateswell we certainly could attempt to do thatand in fact in many cases we do see records where two records between themhavelots of data that could easily be mergedhowever this is a very dangerous practisebecauseif our system ever makes a mistake inclustering together some duplicatesincorrectly that are actually different records then we can quickly come up with samplesafter merging thatcould never exist in reality and don't make any senseso to avoid constructingnonsensical sampleswe instead take the pragmatic approachof never merging recordseven when we could be extremely confident that this would be a sensible thing to dolither jupe was never designed to solve this problem
+This method may be overly simplistic as some columns such as longitude and latitude are clearly more important than others. This means that a weighted sum could be taken to score each record. Consider the following example where "Longitude not nan" means that the Longitude value is not missing etc.
+
+$$\text{Survivor Score }= 10\times{Longitude not nan} + 10\times {Latitude not nan} + 1\times \text{li_ppm not nan} + 2\times \text{au_ppm not nan} + \cdots$$
+
+Although this hardcoded formula is likely to yield slightly better results, nothing like it has been implemented thus far to ensure that Lithodupe is robust to any kind of incoming dataset.
+
+### Why not Merge Records Instead of Picking a Survivor?
+Merging records is an independent problem that Lithodupe was never aimed to solve. This isn't to say that it could be integrated into the system, however it is a dangerous task. Consider the case where the Matcher mistakenly clusters records that are not actually duplicate. Merging these records could produce entirely nonsensical results representing samples that could never exist in reality.
 
 # Example Usage
 
@@ -67,8 +72,8 @@ deduper = Deduper(file_paths, data)
 
 Deduplicate Data
 ```py
-deduper.deduplicate()
->>> # Not displayed here, but returns two pandas DataFrames
+>>> deduper.deduplicate()
+# Output not displayed here, but returns two pandas DataFrames
 ```
 
 # Future Work
