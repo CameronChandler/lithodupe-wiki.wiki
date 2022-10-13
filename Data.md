@@ -1,3 +1,7 @@
+<p align="left"> 
+<img alt="Data" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/data.png" width="10%">
+</p>
+
 The Data class is responsible for loading csvs and allowing the rest of Lithodupe access to the data.
 
 # Contents
