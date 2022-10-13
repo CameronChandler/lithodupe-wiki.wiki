@@ -1,6 +1,6 @@
 <p align="center"> 
 <img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Lithodupe_white.png" width="9%">
-<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/lithodat.PNG" width="45%">
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/lithodat.PNG" width="50%">
 <img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/unimelb.PNG" width="10%">
 </p>
 
