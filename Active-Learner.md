@@ -1,7 +1,6 @@
 <p align="left"> 
-<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/active_learner.png" width="20%">
+<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/active_learner.png" width="10%">
 </p>
-
 
 The Active Learner should be viewed as a manager of sorts; it is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]].
 
@@ -16,14 +15,14 @@ The Active Learner should be viewed as a manager of sorts; it is responsible for
 
 When training begins the [[GUI|https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI]] is created which instantiates an Active Learner. The Active Learner is passed all of the training [[data|https://github.com/CameronChandler/lithodupe-wiki/wiki/Data]] and immediately starts preparing for learning. Learning preparation involves sampling pairs of records for human labelling, initialising the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]], and generating the initial disagreement set.
 
+<p align="center"> 
+<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_active_learner.png" width="50%">
+</p>
+
 During the training process, the Active Learner iteratively fits better models as more labels come in, and uses those better models to find better labels to present to the human. This is what makes the learning "active". At each step of the learning process the GUI will pass labels to the Active Learner which then passes the next pair back to the GUI.
 
 CONTENT
 Explain purpose of disagreement set here - Likely best labels to present to human to improve system as disagreement represents uncertainty about how to treat a given pair. We say if the system is confident and in agreement with itself then it is probably right (assumption)
-
-<p align="center"> 
-<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_active_learner.png" width="50%">
-</p>
 
 ### Performance Tips
 Unlabelled pairs
