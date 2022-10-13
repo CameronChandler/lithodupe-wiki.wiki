@@ -4,17 +4,26 @@ This page contains a high level overview of how the training and deduplication p
 
 Lithodupe is utilised in two main workflows:
 
-1. v
+1. **Learning:** Lithodupe is trained one time on a specific data schema. This process involves a human expert working with Lithodupe to provide labels to pairs of records. The results of the learning process is a trained system that is ready to deduplicate.
 
-2. a
+2. **Deduplicating:** This process cannot be undertaken without having first completed the learning process. Deduplication involves pointing Lithodupe to a dataset with the same schema as that seen during learning. The dataset is deduplicated and saved.
 
 # Learning
 
-<img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_learn.png" width="80%" align='center'>
+<p align="center"> 
+<img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_learn.png" width="80%">
+</p>
 
-# 
+<p align="center"> 
+<img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_gui.png" width="40%">
+</p>
 
-<img alt="Deduplicating Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduplicate.png" width="80%" align='center'>
+# Deduplicating
+
+<p align="center"> 
+<img alt="Deduplicating Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduplicate.png" width="80%">
+</p>
+
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
