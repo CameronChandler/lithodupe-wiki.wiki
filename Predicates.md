@@ -1,3 +1,7 @@
+<p align="left"> 
+<img alt="Predicates" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/predicates.png" width="10%">
+</p>
+
 The Predicates block the data into disjoint sets such that records with similar attribute values are blocked together.
 
 # Contents
@@ -10,6 +14,10 @@ The Predicates block the data into disjoint sets such that records with similar 
 # Overview
 
 The [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] works by choosing a set of predicates to segment the data according to certain rules. There are several types of predicate (as outlined in the [Code Documentation](#code-documentation)) that each group the data according to different rules. Each predicate will also act on specific data types and columns.
+
+<p align="center"> 
+<img alt="Predicates" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_predicates.png" width="40%">
+</p>
 
 ### Performance Tips
 
@@ -120,20 +128,20 @@ predicate1 = LongLatPredicate(data_frame)
 
 Get number of records in largest block
 ```py
-predicate1.max_block_size()
->>> 43
+>>> predicate1.max_block_size()
+43
 ```
 
 Determine if a pair is ever blocked together
 ```py
-predicate1.is_blocked((4, 2))
->>> False
+>>> predicate1.is_blocked((4, 2))
+False
 ```
 
 Get blocked records from predicate. Note that this will exclude records with nan values in relevant columns
 ```py
-predicate1.blocks
->>> [[3, 1], [0, 4, 5], [2]]
+>>> predicate1.blocks
+[[3, 1], [0, 4, 5], [2]]
 ```
 
 # Future Work
