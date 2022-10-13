@@ -1,5 +1,5 @@
-<p align="right"> 
-<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/active_learner.png" width="10%">
+<p align="left"> 
+<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/active_learner.png" width="20%">
 </p>
 
 
@@ -22,7 +22,7 @@ CONTENT
 Explain purpose of disagreement set here - Likely best labels to present to human to improve system as disagreement represents uncertainty about how to treat a given pair. We say if the system is confident and in agreement with itself then it is probably right (assumption)
 
 <p align="center"> 
-<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_active_learner.png" width="30%">
+<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_active_learner.png" width="50%">
 </p>
 
 ### Performance Tips
