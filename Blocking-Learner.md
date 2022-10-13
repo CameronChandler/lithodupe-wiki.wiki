@@ -16,8 +16,9 @@ The Blocking Learner (or blocker) enables Lithodupe to scale to datasets of any 
 During training the Blocking Learner aims to find a minimal set of rules by which it groups (blocks) the training data. Each rule is enacted by a [[Predicate|https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates]] and corresponds to one disjoint partitioning of the data (into blocks). This means that with many different rules, there will be many disjoint partitionings which when pooled together create many overlapping blocks.
 
 <p align="center"> 
-<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker.png" width="40%">
-<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker2.png" width="40%">
+<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker.png" width="39%">
+<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/line.png" width="20%">
+<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker2.png" width="39%">
 </p>
 
 It is computationally intractable for the [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] to make predictions for all possible pairs of data in a given dataset. However, it can make predication for all possible pairs in smaller blocks of data. This is the primary motivation for blocking. (For more details see [Why Block the Data?](#why-block-the-data))
