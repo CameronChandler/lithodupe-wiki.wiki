@@ -1,6 +1,6 @@
 <p align="center"> 
-<img alt="Data" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Lithodupe_white.png" width="10%">
-<img alt="Data" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/collab.png" width="30%">
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Lithodupe_white.png" width="10%">
+<img alt="Banner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/collab.PNG" width="30%">
 </p>
 
 ### What is Lithodupe?
