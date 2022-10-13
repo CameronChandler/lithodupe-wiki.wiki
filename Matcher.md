@@ -1,3 +1,7 @@
+<p align="left"> 
+<img alt="Matcher" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/matcher.png" width="10%">
+</p>
+
 The Matcher applies trained machine learning models to cluster records into groups of duplicates.
 
 # Contents
@@ -10,6 +14,10 @@ The Matcher applies trained machine learning models to cluster records into grou
 # Overview
 
 The [[Deduper|https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper]] relies on the Matcher to find all groups of duplicates such that it can perform deduplication. The Matcher in turn relies on a good quality [[blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] to make sense of the data. The [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] of course grouping together potential duplicates that the [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] then inspects more closely.
+
+<p align="center"> 
+<img alt="Matcher" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_matcher.png" width="40%">
+</p>
 
 The Matcher takes each block, and retrieves all pairwise probabilities of duplication from the [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]]. It will then convert these probabilities to "distances" that quantify how dissimilar each pair is. Lastly, these distances are run through a clustering algorithm to form groups of duplicates (See [What is Clustering?](#what-is-clustering)). There are more steps outlined in [Details](#details), but essentially the output of the clustering process is taken as the final grouping of duplicates.
 
@@ -79,22 +87,22 @@ matcher = Matcher(file_paths, data)
 
 Cluster records into predicted duplicates
 ```py
-matcher.cluster()
->>> [[2, 4, 5], [0, 3], [1]]
+>>> matcher.cluster()
+[[2, 4, 5], [0, 3], [1]]
 ```
 
 Break blocks into smaller chunks for faster computation
 ```py
-blocks = [[0, 1, 2, 3, 4], [4, 3]]
-matcher.break_blocks(blocks, max_block_size=3)
->>> [[0, 1, 2], [3, 4], [4, 3]]
+>>> blocks = [[0, 1, 2, 3, 4], [4, 3]]
+>>> matcher.break_blocks(blocks, max_block_size=3)
+[[0, 1, 2], [3, 4], [4, 3]]
 ```
 
 Detect clusters of duplicates within a single block
 ```py
-block = [0, 1, 3, 4, 7, 5]
-matcher.cluster_each_block(block)
->>> [[3, 4, 7], [0], [1, 5]]
+>>> block = [0, 1, 3, 4, 7, 5]
+>>> matcher.cluster_each_block(block)
+[[3, 4, 7], [0], [1, 5]]
 ```
 
 # Future Work
