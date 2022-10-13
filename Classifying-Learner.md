@@ -21,7 +21,7 @@ Both of these facets are required by the [[Active Learner|https://github.com/Cam
 
 <p align="center"> 
 <img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_classifier.png" width="39%">
-<img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png"classifier"05%">
+<img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="5%">
 <img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_classifier2.png" width="39%">
 </p>
 
