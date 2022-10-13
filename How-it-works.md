@@ -1,7 +1,4 @@
-This page contains a high level overview of how the training and deduplication processes work. Please see the [[User Guide|[user guide]]] for information on how to use Lithodupe.
-
-[[User Guide|https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide]]
-
+This page contains a high level overview of how the training and deduplication processes work. Please see the [User Guide] for information on how to use Lithodupe.
 
 ![Learning Workflow](https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_learn.png)
 
@@ -51,4 +48,4 @@ The following diagram shows the detail data flows in each step:
 [matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
 [performance]: https://github.com/CameronChandler/lithodupe-wiki/wiki/performance
 [predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
-[user guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
+[User Guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
