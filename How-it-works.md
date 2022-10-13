@@ -18,10 +18,26 @@ Lithodupe is utilised in two main workflows:
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_gui.png" width="40%">
 </p>
 
+<p align="center"> 
+<img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_active_learner.png" width="40%">
+</p>
+
+<p align="center"> 
+<img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker.png" width="40%">
+</p>
+
 # Deduplicating
 
 <p align="center"> 
 <img alt="Deduplicating Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduplicate.png" width="80%">
+</p>
+
+<p align="center"> 
+<img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduper.png" width="40%">
+</p>
+
+<p align="center"> 
+<img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_matcher.png" width="40%">
 </p>
 
 
