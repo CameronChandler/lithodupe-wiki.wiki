@@ -1,10 +1,53 @@
+<p align="left"> 
+<img alt="Data" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Lithodupe_white.png" width="10%">
+</p>
+
 ### What is Lithodupe?
 Lithodupe is a software tool that aims to efficiently leverage human expertise to create a robust deduplication process.
+
+### What is the Problem?
+- Talk about how rare duplicates are
+- Talk about all the different way duplicates can occur
+- Talk about how different analysis same sample causes issues
+- Talk about how human knowledge is too difficult to write a set of rules for - hence
+
+### Why Machine Learning?
+It is difficult to determine a set of rules that dictates whether or not a given set of records are duplicates. Furthermore, even if we could come up with such rules, they would not translate to different datasets. We could of course
 
 1. What is Lithodupe
 2. What is Lithodupe for?
 3. What problem does Lithodupe solve?
 4. How does Lithodupe work?
+
+To Do:
+- Grab stuff from sem 1 report
+- home
+- how it works
+- notes for future developers
+- performance
+    - experiments
+- user guide
+- CONTENT, LINKs and DIAGRAMs
+- Remove "we", "I", "us"
+- Remove repeated links (overlinking)
+
+List of Diagrams to make:
+- Full training pipeline
+- Full deduping pipeline
+- Neighbouring components:
+    - Active Learner
+    - Blocking Learner
+    - Classifying Learner
+    - Data
+    - Deduper
+    - Dissimilarity Measures
+    - GUI
+    - Matcher
+    - Predicates
+- Active Learner DIAGRAM of iterative process
+- Active Learner DIAGRAM table of calculation examples for disagreement scoref
+- Blocker DIAGRAM table of successful blocking
+- Classifier DIAGRAM of logistic curve
 
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
 
