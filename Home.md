@@ -1,5 +1,6 @@
-<p align="left"> 
+<p align="center"> 
 <img alt="Data" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Lithodupe_white.png" width="10%">
+<img alt="Data" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/collab.png" width="30%">
 </p>
 
 ### What is Lithodupe?
