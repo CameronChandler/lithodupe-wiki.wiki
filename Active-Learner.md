@@ -1,4 +1,7 @@
-<img src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/active_learner.png" width="50">
+<p align="right"> 
+<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/active_learner.png" width="10%">
+</p>
+
 
 The Active Learner should be viewed as a manager of sorts; it is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]].
 
@@ -18,7 +21,9 @@ During the training process, the Active Learner iteratively fits better models a
 CONTENT
 Explain purpose of disagreement set here - Likely best labels to present to human to improve system as disagreement represents uncertainty about how to treat a given pair. We say if the system is confident and in agreement with itself then it is probably right (assumption)
 
-<img src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_active_learner.png" width="200">
+<p align="center"> 
+<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_active_learner.png" width="30%">
+</p>
 
 ### Performance Tips
 Unlabelled pairs
