@@ -41,19 +41,17 @@ For the most part Data is just a glorified pandas DataFrame; it has some extra b
 # Details
 
 ### Loading Data
-When we load the datawe make an effortto assert the type of each column as it comes inthe first thing we do it's a very simple processwe simplysay if the column is completely empty it's safer to assume that it's a stringif we assume it's a float but then a new data set comes in and it turns out it's a stringthis will cause many critical errorsif the column is non empty we simply attempt to convert it into a floatif this works we say it's a flute if this failswe say it's a stringthis could cause errors if perhaps we have a column that is truly a string columnbut the only values that are seen in the training dataare able to be converted into floatsin practisewe may then find more datawhere the values actually were stringsbut we've said the columnist float and this will cause critical errors that crash the programmefor this reasonit is important to train with this larger data set as possiblesuch that as many different values in each column can be observed by lither dupe such that it can make an accurate assessment of the data type of each column
-Asserting Data Types process
+When loading in data we can pass in a dictionary of data types. This allows efficient reading of the data and enables the correct predicates and dissimilarity measures to be applied to each column. If no data types are provided then the Data class will perform a simple analysis to guess the type of each column. The guessed data types are then saved and used for all future datasets of the same schema.
+
+If the column is completely empty then it is safer to assume that the column should contain string data types. If it is incorrectly assumed to be a float then this can cause critical errors when new data comes in with string values in these columns. If the column is not empty then Data will first attempt to convert it to a float, failing that it will then leave it as a string.
+
+There is still one way that this method can cause critical errors. If the initial dataset has a string column that happens to contain only numeric values then the assertion process will mistakenly assert that the column contains floats. A new dataset with non-numeric string values in this column will then fail to be loaded. For this reason it is important to train on a large dataset such that Lithodupe is exposed to a diversity of possible values in each column and can make an accurate assertion about the associated data types.
 
 ### Why not just use a pandas DataFrame?
 
-A pandas data_frame can indeed infer data types to some extent, however, not quite as specifically as Lithodupe requires. If pandas is given a column containing both a number and a name it will assign the column as a generic `object` dtype. Lithodupe needs to know instead if it should treat the column as a number or text.
+A pandas data frame can indeed infer data types to some extent, however, not quite as specifically as Lithodupe requires. If pandas is given a column containing both a number and a name it will assign the column as a generic `object` dtype. Lithodupe needs to know instead if it should treat the column as a number or text.
 
-The `data_types` are wrapped up in the object right with the associated `data_frame`.
-
-So why don't we just use a pandas dataframewella pandas dataframe can assert datatypes to some extentbut will very often leave columnsin the form ofwith data type object a generic data typewhich is not specific enough for our needswe are only interested in two data typestext on numbersThis is why we use floats and strings when we assert the data type of an incoming data source.
-This data types dictionary is then carried aroundwith thedata object throughout the rest of the programme it is convenient to have it accessible in the objecthowever pandas can do a very similar thing with dataframe dot D typesit's possible that the code could be refactoredsuch thisdata classbecomes unnecessaryand a simple naked pandas dataframecan instead be used
-
-can be thought of as a wrapper around a pandas data frame object to allow extra functionality. allows access to the rows of data and associated data types.
+The `data_types` are wrapped up in the Data object right with the associated `data_frame`. It is possible that pandas data frames can be used in the same way with more caution and testing. With a future refactoring the Data class could become redundant and replaced with a simple pandas data frame.
 
 # Example Usage
 
@@ -93,16 +91,20 @@ It is suspected that the Data class could be completely refactored out of the sy
 
 Incorrect data type assertion issue - Perhaps user can specify data types through Lithodupe in advance -> This is already possible through coding, just pass `data_types` in to `Data`
 
-[activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
-[blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
-[classifyinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
+[Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
+[Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
+[Classifier]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
+[Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
-[dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
-[gui]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
+[Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
+[GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
-[matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
+[Matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
 [performance]: https://github.com/CameronChandler/lithodupe-wiki/wiki/performance
 [predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
-[user guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
+[Predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[Predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[User Guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
