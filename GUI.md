@@ -2,7 +2,7 @@
 <img alt="GUI" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/gui.png" width="10%">
 </p>
 
-The Graphical User Interface (GUI) enables the human expert to interact with the [[Active Learner|https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner]] during the training process. This means that an expert geologist with no machine learning or programming knowledge is able impart their knowledge into Lithodupe.
+The Graphical User Interface (GUI) enables the human expert to interact with the [Active Learner] during the training process. This means that an expert geologist with no machine learning or programming knowledge is able impart their knowledge into Lithodupe.
 
 # Contents
 - [Overview](#overview)
@@ -19,7 +19,7 @@ Lithodupe aims to encode the knowledge of an expert human into a set of rules in
 <img alt="GUI" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_gui.png" width="40%">
 </p>
 
-When instantiated the GUI creates a `Window` object that in turn creates several components (listed as attributes in the [Code Documentation](#code-documentation)). The Window hooks up buttons to methods that can be called when they are pressed. One such button is the "Start" button that when pressed, creates an [[Active Learner|https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner]] to begin the training process. The GUI then continuously interacts with the Active Learner throughout the duration of training.
+When instantiated the GUI creates a `Window` object that in turn creates several components (listed as attributes in the [Code Documentation](#code-documentation)). The Window hooks up buttons to methods that can be called when they are pressed. One such button is the "Start" button that when pressed, creates an [Active Learner] to begin the training process. The GUI then continuously interacts with the Active Learner throughout the duration of training.
 
 ### Performance Tips
 
@@ -71,16 +71,20 @@ GUI(file_paths)
 
 What improvements are left to make?
 
-[activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
-[blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
-[classifyinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
+[Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
+[Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
+[Classifier]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
+[Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
-[dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
-[gui]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
+[Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
+[GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
-[matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
+[Matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
 [performance]: https://github.com/CameronChandler/lithodupe-wiki/wiki/performance
 [predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
-[user guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
+[Predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[Predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[User Guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
