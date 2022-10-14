@@ -14,21 +14,31 @@ Lithodupe is utilised in two main workflows:
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_learn.png" width="80%">
 </p>
 
+Learning Overview
+
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_gui.png" width="40%">
 </p>
+
+Human and GUI interaction with Active Learner
 
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_active_learner.png" width="40%">
 </p>
 
+Active Learner interaction with Blocker and Classifier
+
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker.png" width="40%">
 </p>
 
+Blocker functionality with Predicates
+
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_classifier.png" width="40%">
 </p>
+
+Classifier functionality with Dissimilarity Measures
 
 # Deduplicating
 
@@ -36,13 +46,19 @@ Lithodupe is utilised in two main workflows:
 <img alt="Deduplicating Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduplicate.png" width="70%">
 </p>
 
+Deduplicating Overview
+
 <p align="center"> 
 <img alt="Deduplicating Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduper.png" width="30%">
 </p>
 
+Deduper and Matcher Interaction
+
 <p align="center"> 
 <img alt="Deduplicating Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_matcher.png" width="50%">
 </p>
+
+Matcher interaction with trained Blocker and Classifier
 
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
