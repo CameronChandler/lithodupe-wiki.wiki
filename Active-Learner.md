@@ -2,7 +2,7 @@
 <img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/active_learner.png" width="10%">
 </p>
 
-The Active Learner should be viewed as a manager of sorts; it is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]].
+The Active Learner should be viewed as a manager of sorts; it is responsible for controlling the active learning process with the human expert. It decides what pairs to present to the expert and manages the [Blocker] and [Classifier].
 
 # Contents
 - [Overview](#overview)
@@ -13,7 +13,7 @@ The Active Learner should be viewed as a manager of sorts; it is responsible for
 
 # Overview
 
-When training begins the [[GUI|https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI]] is created which instantiates an Active Learner. The Active Learner is passed all of the training [[data|https://github.com/CameronChandler/lithodupe-wiki/wiki/Data]] and immediately starts preparing for learning. Learning preparation involves sampling pairs of records for human labelling, initialising the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]], and generating the initial disagreement set.
+When training begins the [GUI] is created which instantiates an Active Learner. The Active Learner is passed all of the training [data] and immediately starts preparing for learning. Learning preparation involves sampling pairs of records for human labelling, initialising the [Blocker] and [Classifier], and generating the initial disagreement set.
 
 <p align="center"> 
 <img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_active_learner.png" width="50%">
@@ -66,12 +66,12 @@ One key problem during training was that the human was only being presented with
 
 The primary source of this problem is that duplicates are rare. In a hypothetical dataset of 100 equally sized duplicate clusters, about 1% of all possible pairs are duplicate. In real datasets this number is orders of magnitude lower, (see [[What is the Problem?|LINK]]).
 
-The solution? Every 10 pairs presented to the human, the system takes some time to find likely duplicates to present. It uses clustering infrastructure from the deduplication process to achieve this, namely the [[Matcher|https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher]] with the current state of the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]]. This makes the training process iterative: Initial pairs and labels are used to fit a basic model; the basic model is used to produce higher quality pairs and thus labels; these better labels produce a better model etc.
+The solution? Every 10 pairs presented to the human, the system takes some time to find likely duplicates to present. It uses clustering infrastructure from the deduplication process to achieve this, namely the [Matcher] with the current state of the [Blocker] and [Classifier]. This makes the training process iterative: Initial pairs and labels are used to fit a basic model; the basic model is used to produce higher quality pairs and thus labels; these better labels produce a better model etc.
 
 DIAGRAM of iterative process
 
 ### How to Create a Disagreement Set?
-The disagreement set is a sorted list of pairs that the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] disagree on. To construct it, the Active Learner asks for each `unlabelled_pair` if the Blocker blocks them together and the Classifier's probability of duplication. 
+The disagreement set is a sorted list of pairs that the [Blocker] and [Classifier] disagree on. To construct it, the Active Learner asks for each `unlabelled_pair` if the Blocker blocks them together and the Classifier's probability of duplication. 
 
 Disagreement can occur in two ways:
 
@@ -94,11 +94,11 @@ DIAGRAM table of calculation examples
 ### How to Pick a Pair for Labelling?
 The Active Learner is responsible for deciding which pair that the human should label next. Luckily the disagreement set is sorted, so the Active Learner can simply present the first pair exhibiting the highest level of disagreement.
 
-However, this method empirically gave poor results: almost always presenting the human with distinct pairs when more balance is desired. To counter this behaviour, every five pairs the Active Learner instead presents the human with the pair that is most likely duplicate. This is based on the [[Classifier's|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] opinion and ignores the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]]. The net effect is a more balanced training set to yield higher quality information for the model. 
+However, this method empirically gave poor results: almost always presenting the human with distinct pairs when more balance is desired. To counter this behaviour, every five pairs the Active Learner instead presents the human with the pair that is most likely duplicate. This is based on the [Classifier]'s opinion and ignores the [Blocker]. The net effect is a more balanced training set to yield higher quality information for the model. 
 
 # Example Usage
 
-Initialise Active Learner with a [[Data|https://github.com/CameronChandler/lithodupe-wiki/wiki/Data]] object
+Initialise Active Learner with a [Data] object
 ```py
 from lithodupe.active_learner import ActiveLearner
 from lithodupe.data import Data
@@ -158,16 +158,20 @@ Better ways to pick pairs to present. What about cases where the classifier give
 
 Blocker disagreement measured by number of times pair is blocked together rather than binary
 
-[activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
-[blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
-[classifyinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
+[Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
+[Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
+[Classifier]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
+[Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
-[dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
-[gui]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
+[Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
+[GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
-[matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
+[Matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
 [performance]: https://github.com/CameronChandler/lithodupe-wiki/wiki/performance
 [predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
-[user guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
+[Predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[Predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[User Guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
