@@ -21,11 +21,11 @@ When training begins the [GUI] is created which instantiates an Active Learner. 
 
 During the training process, the Active Learner iteratively fits better models as more labels come in, and uses those better models to find better labels to present to the human. This is what makes the learning "active". At each step of the learning process the GUI will pass labels to the Active Learner which then passes the next pair back to the GUI.
 
-CONTENT
-Explain purpose of disagreement set here - Likely best labels to present to human to improve system as disagreement represents uncertainty about how to treat a given pair. We say if the system is confident and in agreement with itself then it is probably right (assumption)
+A large part of the Active Learner's role is on picking the next pair to present to the human. It will calculate a disagreement set to source pairs from. This set includes all of the pairs that the Blocker and Classifier disagree about. We highlight these pairs as disagreement between these sublearners may represent some uncertainty in the system about how to treat a given pair. The assumption is that when each sublearner is in agreement they are probably right.
 
 ### Performance Tips
-Unlabelled pairs
+Number of Unlabelled pairs, 
+size of training dataset
 
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/active_learner.py]]
