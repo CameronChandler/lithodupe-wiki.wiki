@@ -15,9 +15,9 @@ The Classifying Learner (or classifier) assigns a probability of duplication to 
 
 In isolation the classifier solves the classical machine learning problem of binary classification: "Does this instance belong to class 1 or class 2?". 
 In Lithodupe's classifier, each instance corresponds to a pair of records. 
-The dissimilarity across many features are calculated with [[Dissimilarity Measures|https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures]] which are then fed into a [machine learning model](#regularised-logistic-regression). 
+The dissimilarity across many features are calculated with [Dissimilarity Measures] which are then fed into a [machine learning model](#regularised-logistic-regression). 
 If passed in with labels, the model can be `fit`, otherwise the model can make probabilistic predications for those pairs of records. 
-Both of these facets are required by the [[Active Learner|https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner]] during training, and only the predictive capabilities are required during deduplication.
+Both of these facets are required by the [Active Learner] during training, and only the predictive capabilities are required during deduplication.
 
 <p align="center"> 
 <img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_classifier.png" width="39%">
@@ -25,7 +25,7 @@ Both of these facets are required by the [[Active Learner|https://github.com/Cam
 <img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_classifier2.png" width="39%">
 </p>
 
-In order to perform deduplication, the [[Matcher|https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher]] first gets blocks from the [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]], and then asks the Classifier to make predictions for all pairwise comparisons within each block. 
+In order to perform deduplication, the [Matcher] first gets blocks from the [Blocker], and then asks the Classifier to make predictions for all pairwise comparisons within each block. 
 When making predictions, the Classifier assigns a probability between 0 and 1 that represents how likely the given pair is to be duplicate.
 
 ### Performance Tips
@@ -76,7 +76,7 @@ Every time the Classifier is `fit` it performs a round of feature selection. The
 ### What is Regularised Logistic Regression?
 Logistic Regression is a Machine Learning model that can predict the probability of an outcome once given relevant information. The Classifier's Logistic Regression model takes in information about the dissimilarity between two records and outputs a probability (between 0 and 1) of the pair actually representing the same record (being duplicate).
 
-Lithodupe's Logistic Regression takes $n$ [[Dissimilarity Measures|https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures]] between a given pair, and puts these in a list called a "feature vector" (below denoted as $x$). It will then calculate a weighted sum of these features to create a "Total Dissimilarity":
+Lithodupe's Logistic Regression takes $n$ [Dissimilarity Measures] between a given pair, and puts these in a list called a "feature vector" (below denoted as $x$). It will then calculate a weighted sum of these features to create a "Total Dissimilarity":
 
 $$\text{Total Dissimilarity }=x_0\beta_0 + x_1\beta_1 + \cdots + x_n\beta_n = \sum_{i=1}^n x_i\beta_i = x'\beta$$
 
@@ -100,7 +100,7 @@ The nature of Regularised Logistic Regression's penalty is that coefficients are
 
 # Example Usage
 
-Initialise Classifier with a [[Data|https://github.com/CameronChandler/lithodupe-wiki/wiki/Data]] object
+Initialise Classifier with a [Data] object
 ```py
 from lithodupe.classifying_learner import ClassifyingLearner
 from lithodupe.data import Data
@@ -155,16 +155,20 @@ Perhaps
 ### Investigate Other Machine Learning Models
 Regularised Logistic Regression was selected as the classifying model for many reasons (see [Why Use Regularised Logistic Regression](#why-use-regularised-logistic-regression)), however it is not necessarily the best in terms of performance. Anecdotally, it appears that many of the key factors in determining the duplication of a given pair have non-linear effects. For example, the jump in dissimilarity from 0 to 0.1 is huge as it signifies the difference between being exactly identical and not. This small jump is probably more significant that a jump in dissimilarity from 0.1 to 10. For this reason a non-linear machine learning classifier such as [[Random Forest|https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html]] may greatly improve the Classifier's performance.
 
-[activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
-[blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
-[classifyinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
+[Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
+[Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
+[Classifier]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
+[Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
-[dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
-[gui]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
+[Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
+[GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
-[matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
+[Matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
 [performance]: https://github.com/CameronChandler/lithodupe-wiki/wiki/performance
 [predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
-[user guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
+[Predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[Predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[User Guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
