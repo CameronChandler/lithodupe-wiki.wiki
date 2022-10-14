@@ -13,7 +13,7 @@ The Deduper deduplicates the data, partitioning it into deduplicated records and
 
 # Overview
 
-The deduplication script instantiates the Deduper with file paths to the trained [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] and [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]]. The Deduper will immediately instantiate a [[Matcher|https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher]] to cluster the data into disjoint groups of duplicates. The role of the Deduper is then to decide which record should "survive" in each cluster; all other records in each cluster are denoted as duplicates to drop. 
+The deduplication script instantiates the Deduper with file paths to the trained [Blocker] and [Classifier]. The Deduper will immediately instantiate a [Matcher] to cluster the data into disjoint groups of duplicates. The role of the Deduper is then to decide which record should "survive" in each cluster; all other records in each cluster are denoted as duplicates to drop. 
 
 <p align="center"> 
 <img alt="Deduper" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduper.png" width="40%">
@@ -45,7 +45,7 @@ Finally, two new pandas data frames are returned as output: One clean deduplicat
 # Details
 
 ### How to Choose the Surviving Record?
-The Deduper's main functionality is to take cluster from the [[Matcher|https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher]] and pick a surviving record that acts as a representative for the entire cluster of duplicate data. A very simple method is currently implemented for this task: the row with the most data is picked as the survivor (being the record with the least amount of missing data). This is because we wish to retain as much information as possible.
+The Deduper's main functionality is to take cluster from the [Matcher] and pick a surviving record that acts as a representative for the entire cluster of duplicate data. A very simple method is currently implemented for this task: the row with the most data is picked as the survivor (being the record with the least amount of missing data). This is because we wish to retain as much information as possible.
 
 This method may be overly simplistic as some columns such as longitude and latitude are clearly more important than others. This means that a weighted sum could be taken to score each record. Consider the following example where "Longitude not nan" means that the Longitude value is not missing etc.
 
@@ -58,7 +58,7 @@ Merging records is an independent problem that Lithodupe was never aimed to solv
 
 # Example Usage
 
-Initialise Deduper with file paths and a [[Data|https://github.com/CameronChandler/lithodupe-wiki/wiki/Data]] object
+Initialise Deduper with file paths and a [Data] object
 ```py
 from lithodupe.deduper import Deduper
 from lithodupe.data import Data
@@ -80,16 +80,20 @@ Deduplicate Data
 
 What improvements are left to make?
 
-[activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
-[blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
-[classifyinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
+[Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
+[Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
+[Classifier]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
+[Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
-[dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
-[gui]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
+[Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
+[GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
-[matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
+[Matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
 [performance]: https://github.com/CameronChandler/lithodupe-wiki/wiki/performance
 [predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
-[user guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
+[Predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[Predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[User Guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
