@@ -2,7 +2,7 @@
 <img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/blocker.png" width="10%">
 </p>
 
-The Blocking Learner (or blocker) enables Lithodupe to scale to datasets of any size. It blocks records with shared features that the [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] can then perform a more fine-grained analysis on.
+The Blocking Learner (or blocker) enables Lithodupe to scale to datasets of any size. It blocks records with shared features that the [Classifier] can then perform a more fine-grained analysis on.
 
 # Contents
 - [Overview](#overview)
@@ -13,7 +13,7 @@ The Blocking Learner (or blocker) enables Lithodupe to scale to datasets of any 
 
 # Overview
 
-During training the Blocking Learner aims to find a minimal set of rules by which it groups (blocks) the training data. Each rule is enacted by a [[Predicate|https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates]] and corresponds to one disjoint partitioning of the data (into blocks). This means that with many different rules, there will be many disjoint partitionings which when pooled together create many overlapping blocks.
+During training the Blocking Learner aims to find a minimal set of rules by which it groups (blocks) the training data. Each rule is enacted by a [Predicate] and corresponds to one disjoint partitioning of the data (into blocks). This means that with many different rules, there will be many disjoint partitionings which when pooled together create many overlapping blocks.
 
 <p align="center"> 
 <img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker.png" width="39%">
@@ -21,9 +21,9 @@ During training the Blocking Learner aims to find a minimal set of rules by whic
 <img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker2.png" width="39%">
 </p>
 
-It is computationally intractable for the [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] to make predictions for all possible pairs of data in a given dataset. However, it can make predication for all possible pairs in smaller blocks of data. This is the primary motivation for blocking. (For more details see [Why Block the Data?](#why-block-the-data))
+It is computationally intractable for the [Classifier] to make predictions for all possible pairs of data in a given dataset. However, it can make predication for all possible pairs in smaller blocks of data. This is the primary motivation for blocking. (For more details see [Why Block the Data?](#why-block-the-data))
 
-During deduplication the [[Matcher|https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher]] gets all of the unique blocks from the Blocker and forms clusters of duplicates from these blocks. Therefore each block ideally contains potential duplicates.
+During deduplication the [Matcher] gets all of the unique blocks from the Blocker and forms clusters of duplicates from these blocks. Therefore each block ideally contains potential duplicates.
 
 ### Performance Tips
 
@@ -56,7 +56,7 @@ During deduplication the [[Matcher|https://github.com/CameronChandler/lithodupe-
 # Details
 
 ### Why Block the Data?
-The [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] is able to predict the probability of duplication for any given pair, although this comes at the cost of time and computation. Without blocking, the Classifier must make predictions for every single possible pair. In a dataset of $n$ records there are $n(n-1)/2$ comparisons to make. This is feasible for $n$ as small as 500: $500\times 499 / 2 \approx 125,000$. But for large $n$ such as $1,000,000$ this becomes completely intractable: $1,000,000\times 999,999 / 2 \approx 500,000,000,000$. With a super computer able to make predictions for $10,000$ pairs a second, this would still take over a year to finish. A visual analogy of this explosive growth is found below:
+The [Classifier] is able to predict the probability of duplication for any given pair, although this comes at the cost of time and computation. Without blocking, the Classifier must make predictions for every single possible pair. In a dataset of $n$ records there are $n(n-1)/2$ comparisons to make. This is feasible for $n$ as small as 500: $500\times 499 / 2 \approx 125,000$. But for large $n$ such as $1,000,000$ this becomes completely intractable: $1,000,000\times 999,999 / 2 \approx 500,000,000,000$. With a super computer able to make predictions for $10,000$ pairs a second, this would still take over a year to finish. A visual analogy of this explosive growth is found below:
 
 <p align="center"> 
 <img alt="Complete Graph" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/complete_6.png" width="30%">
@@ -75,16 +75,16 @@ In summary, blocking permits Lithodupe to scale roughly linearly with the size o
 LINK to performance experimental results
 
 ### What Makes a Good Block?
-In a perfect world the Blocking Learner's blocks would exactly block together each set of duplicates and never block data that was not duplicate. Unfortunately the Blocker uses very simple [[predicate|https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates]] rules in order to block records in order to fast. 
+In a perfect world the Blocking Learner's blocks would exactly block together each set of duplicates and never block data that was not duplicate. Unfortunately the Blocker uses very simple [predicate] rules in order to block records in order to fast. 
 
-In practice the most important measure of a block's quality is duplicate coverage. Ideally, all duplicates of the same record will at some point be blocked together. This then allows the [[Classifier|https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner]] to perform its job and detect the duplication. Having many non-duplicate records also blocked in is less of a concern.
+In practice the most important measure of a block's quality is duplicate coverage. Ideally, all duplicates of the same record will at some point be blocked together. This then allows the [Classifier] to perform its job and detect the duplication. Having many non-duplicate records also blocked in is less of a concern.
 
 At the same time, we want small blocks to reduce the number of pairs the the classifier must compare. This introduces two conflicting goals. Large blocks are necessary to capture all duplicates into the same blocks, but too large blocks will make  Lithodupe unbearably slow. Balance is required here. Small blocks make a fast system, but too small blocks will miss many duplicates.
 
 DIAGRAM table of successful blocking. Maybe a couple non-distinct. One pair and one triple dupe
 
 ### How to Choose the Best Blocking Rules?
-The Blocking Learner will generate every possible blocking so that it can accurately evaluate which [[predicates|https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates]] to choose. During this process the Blocker immediately disqualifies predicates that create too large blocks as these will make Lithodupe too slow.
+The Blocking Learner will generate every possible blocking so that it can accurately evaluate which [predicates] to choose. During this process the Blocker immediately disqualifies predicates that create too large blocks as these will make Lithodupe too slow.
 
 During the `fit` method, the Blocker runs a greedy (fast but not necessarily optimal) algorithm to determine which predicates to retain:
 
@@ -101,7 +101,7 @@ As predicates are defined in relation to a specific `Data` object, the Blocker d
 
 # Example Usage
 
-Initialise Blocking Learner with a [[Data|https://github.com/CameronChandler/lithodupe-wiki/wiki/Data]] object
+Initialise Blocking Learner with a [Data] object
 ```py
 from lithodupe.blocking_learner import BlockingLearner
 from lithodupe.data import Data
@@ -154,16 +154,20 @@ Currently `fit` does not account for the default predicates covering some of the
 
 Default predicates are not the best. Consider massive dataset of 100,000,000 records. We are forcing certain blocks which may be intractable. Disjunctive blocking is likely required for such circumstances.
 
-[activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
-[blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
-[classifyinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
+[Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
+[Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
+[Classifier]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
+[Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
-[dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
-[gui]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
+[Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
+[GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
-[matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
+[Matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
 [performance]: https://github.com/CameronChandler/lithodupe-wiki/wiki/performance
 [predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
-[user guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
+[Predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[Predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[User Guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
