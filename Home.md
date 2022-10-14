@@ -33,7 +33,7 @@ To Do:
 - user guide
 - CONTENT, LINKs and DIAGRAMs
 - Remove "we", "I", "us"
-- Remove repeated links (overlinking)
+- Remove repeated links (over-linking)
 
 List of Diagrams to make:
 - Full training pipeline
@@ -49,7 +49,7 @@ List of Diagrams to make:
     - Matcher
     - Predicates
 - Active Learner DIAGRAM of iterative process
-- Active Learner DIAGRAM table of calculation examples for disagreement scoref
+- Active Learner DIAGRAM table of calculation examples for disagreement score
 - Blocker DIAGRAM table of successful blocking
 - Classifier DIAGRAM of logistic curve
 
@@ -69,16 +69,20 @@ def f(a, b) -> None:
 $$test = \sum_{i=1}^N x_i$$
 
 
-[activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
-[blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
-[classifyinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
+[Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
+[Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
+[Classifier]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
+[Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
-[dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
-[gui]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
+[Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
+[GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
-[matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
+[Matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
 [performance]: https://github.com/CameronChandler/lithodupe-wiki/wiki/performance
 [predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
-[user guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
+[Predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[Predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[User Guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
