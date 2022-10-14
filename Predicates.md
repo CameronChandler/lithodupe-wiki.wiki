@@ -13,7 +13,7 @@ The Predicates block the data into disjoint sets such that records with similar 
 
 # Overview
 
-The [[Blocker|https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner]] works by choosing a set of predicates to segment the data according to certain rules. There are several types of predicate (as outlined in the [Code Documentation](#code-documentation)) that each group the data according to different rules. Each predicate will also act on specific data types and columns.
+The [Blocker] works by choosing a set of predicates to segment the data according to certain rules. There are several types of predicate (as outlined in the [Code Documentation](#code-documentation)) that each group the data according to different rules. Each predicate will also act on specific data types and columns.
 
 <p align="center"> 
 <img alt="Predicates" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_predicates.png" width="40%">
@@ -153,16 +153,20 @@ Another piece of the code that was implementedscratchthat was created but never 
 
 What improvements are left to make?
 
-[activelearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
-[blockinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
-[classifyinglearner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
+[Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
+[Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
+[Classifier]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
+[Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
-[dissimilarity measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
-[gui]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
+[Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
+[GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
 [how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
-[matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
+[Matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
 [performance]: https://github.com/CameronChandler/lithodupe-wiki/wiki/performance
 [predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
-[user guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
+[Predicates]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[Predicate]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates
+[User Guide]: https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide
