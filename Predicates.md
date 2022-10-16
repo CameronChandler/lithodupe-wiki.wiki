@@ -139,7 +139,7 @@ Here is `RoundPredicate(column="sample_name", offset=False, dp=1)`
 
 **Blocks:** (0), (1, 2, 3), (4)
 
-Here is `RoundPredicate(column="sample_name", offset=True, dp=1)`
+Here is `RoundPredicate(column="mgo", offset=True, dp=1)`
 | Index | MgO  | Predicate Value | BlockID
 | ---   | ---  | ---             | ---
 | 0     | 0.04 | -0.05        |    0
@@ -155,23 +155,32 @@ The `LongLatPredicate` is just a special case of the `RoundPredicate` where ther
 
 When blocking by longitude and latitude we can equivalently imagine places a grid over the records. Points in the same square are then blocked together. Increasing the number of decimal places that we consider is equivalent to reducing the size of the grid by a factor of 10.
 
+Consider the difference between `LongLatPredicate(dp=0, offset=False)` and `LongLatPredicate(dp=0, offset=True)` for the four blue duplicate records in the below diagram (and tables). They happen to have slightly different long-lat coordinates that go over major long-lat lines (black) so are not blocked together without offset. However, if we offset those lines (red) we can successfully block all records together.
+
 <p align="center"> 
 <img alt="Predicates" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/grid1.PNG" width="40%">
 <img alt="Predicates" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/grid2.PNG" width="40%">
 </p>
 
-Ascentia Leethe predicate takes in a number of decimal placesto consider how much rounding to dobasically we place a square grid over the long shooting latitude planeand we snap all the pointsthat appear in the gridto the bottom left corner of any squares that they're insee examplehoweversee example for where this does not workfor this reason we require an offsetsuch that we offset this grid halfway between its originalpositionthis allows us to capture these extra points and also block them together such that the classifier has a chance of detecting them as duplicatesof analysing their duplication status
+Here is `LongLatPredicate(dp=0, offset=False)`
+| Index | Longitude  | Latitude | Predicate Value | BlockID
+| ---   | ---        | ---      | ---             | ---  
+| 0     | 19.8       | 42.7     | (19, 42)        |   0 
+| 1     | 19.6       | 43.2     | (19, 43)        |   1
+| 2     | 20.4       | 42.9     | (20, 42)        |   2
+| 3     | 20.3       | 43.1     | (20, 43)        |   3
 
-Here is `EqualPredicate("sample_name")` - it will block records with identical sample names
-| Index | Sample Name | Predicate Value | BlockID
-| ---   | ---         | ---             | ---
-| 0     | Samp101     | Samp101         |    0
-| 1     | samp101     | samp101         |    1
-| 2     | Samp102     | Samp102         |    2
-| 3     | Rock238b    | Rock238b        |    3
-| 4     | Samp101     | Samp101         |    0
+**Blocks:** (0), (1), (2), (3)
 
-**Blocks:** (0, 4), (1), (2), (3)
+Here is `LongLatPredicate(dp=0, offset=True)`
+| Index | Longitude  | Latitude | Predicate Value | BlockID
+| ---   | ---        | ---      | ---             | ---  
+| 0     | 19.8       | 42.7     | (19.5, 42.5)    |   0 
+| 1     | 19.6       | 43.2     | (19.5, 42.5)    |   0
+| 2     | 20.4       | 42.9     | (19.5, 42.5)    |   0
+| 3     | 20.3       | 43.1     | (19.5, 42.5)    |   0
+
+**Blocks:** (0, 1, 2, 3)
 
 
 # Example Usage
@@ -206,12 +215,21 @@ Get blocked records from predicate. Note that this will exclude records with nan
 
 # Future Work
 
-Use disjunctive predicates
-
 ### Disjunctive Predicates
-Another piece of the code that was implementedscratchthat was created but never used slash implementedwell the disjunctive predicatesa disjunctive predicateallows us to take two existing two or more existing predicatesand combine them together to make a narrower and more specific blocking rulethis is particularly useful2if if blocks are too big for either of the predicatesfor exampleconsider the casewhere longitude and latitudeI'm not producing small enough blocksperhaps because they have too many decimal placesnot enough decimal placesso I'm making two larger gridalso consider the case that the prefix predicate of links 3is notproducing small enough blockssince their blocks are too big either predicate is useless on its ownhowever if we combine the twothis will cut blocks into much smaller segmentswhich are thenwhich may then containstill which may then still cover all of the same duplicatesbut allow the classifier to look at smaller sections at a timeallowed the classifier to look at smaller blocks at a time which is faster or more efficientsee example below
+Called "Disjunctive Predicates", these predicates are the union of two or more existing predicates to create smaller, more specific blocks. This additional functionality is already implemented, but currently unused. They are particularly useful when blocks are too big for any individual predicate. See the following example for how they would work.
 
-What improvements are left to make?
+Here is `DisjunctivePredicate([PrefixPredicate(column="sample_name", prefix_len=5), RoundPredicate(column="mgo", offset=False, dp=1)])`
+| Index | Sample Name | Predicate Value1 | MgO  | Predicate Value2 | Final Predicate Value | BlockID
+| ---   | ---         | ---              | ---  | ---              | ---                   | ---
+| 0     | Samp101     | Samp1            | 0.04 |  0.0             | (Samp1, 0.0)          |      0
+| 1     | samp101     | samp1            | 0.11 |  0.1             | (samp1, 0.1)          |      1
+| 2     | Samp102     | Samp1            | 0.14 |  0.1             | (Samp1, 0.1)          |      2
+| 3     | Rck2        | Rck2             | 0.16 |  0.1             | (Rck2, 0.1)           |      3
+| 4     | Samp101     | Samp1            | 0.24 |  0.2             | (Samp1, 0.2)          |      4
+| 5     | Samp10001   | Samp1            | 0.08 |  0.0             | (Samp1, 0.0)          |      0
+
+**Blocks:** (0, 5), (1), (2), (3), (4)
+
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
