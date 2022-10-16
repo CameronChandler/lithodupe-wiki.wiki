@@ -1,5 +1,12 @@
 This page contains a high level overview of how the training and deduplication processes work. Please see the [User Guide] for information on how to use Lithodupe.
 
+# Contents
+- [Overview](#overview)
+    - [What's the Main Idea?](#whats-the-main-idea)
+    - [What's Active Learning?](#whats-active-learning)
+- [Learning Workflow](#learning-workflow)
+- [Deduplication Workflow](#deduplication-workflow)     
+
 # Overview 
 
 Lithodupe is utilised in two main workflows:
@@ -8,9 +15,7 @@ Lithodupe is utilised in two main workflows:
 
 2. **Deduplicating:** This process cannot be undertaken without having first completed the learning process. Deduplication involves pointing Lithodupe to a dataset with the same schema as that seen during learning. The dataset is deduplicated and saved.
 
-### The Active Learning Process
-Lithodupe encodes human knowledge using an "Active Learning" process. This means that the expert works alongside the machine learning system to improve it. The human provides labelled data to improve the model: The improved model can request labels that will help it learn the most.
-
+### What's the Main Idea?
 <p align="center"> 
 <img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/func_blocker.PNG" width="15%" align='center'>
 <img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="8%" align='center'>
@@ -18,6 +23,9 @@ Lithodupe encodes human knowledge using an "Active Learning" process. This means
 <img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="8%" align='center'>
 <img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/func_classifier.PNG" width="25%" align='center'>
 </p>
+
+### What is Active Learning?
+Lithodupe encodes human knowledge using an "Active Learning" process. This means that the expert works alongside the machine learning system to improve it. The human provides labelled data to improve the model: The improved model can request labels that will help it learn the most.
 
 <p align="center"> 
 <img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/disagreement.PNG" width="25%" align='center'>
@@ -27,7 +35,7 @@ Lithodupe encodes human knowledge using an "Active Learning" process. This means
 <img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/agreement.PNG" width="25%" align='center'>
 </p>
 
-# Learning
+# Learning Workflow
 
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_learn.png" width="80%">
@@ -59,7 +67,7 @@ Blocker functionality with Predicates
 
 Classifier functionality with Dissimilarity Measures
 
-# Deduplicating
+# Deduplication Workflow
 
 <p align="center"> 
 <img alt="Deduplicating Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduplicate.png" width="70%">
