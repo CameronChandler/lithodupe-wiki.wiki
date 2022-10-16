@@ -80,8 +80,11 @@ The concept of converting a probability to a distance is a little abstract, howe
 - The function should output distances that are strictly non-negative: $d(p) \geq 0$
 - The function should be strictly decreasing over $p$ : $d'(p) < 0$ 
 
-the matcher will then take these probabilities and convert them into distancesso a high probabilitymeans that pair is very similarso in our feature space they should be close together and have a low distanceif a given pair is nothing like each otherthen the classifier will have assigned a near 0 probability of duplicationin our new distant space these dissimilar pairs should be placed very far apartwith all of these distances we can feed them into an agglomerative clustering algorithm
+These properties motivate the choice for the following function to convert probabilities into distances:
 
+$$d(p) = \frac{1}{p+\varepsilon} - 1 + \varepsilon, \qquad \varepsilon = 0.01$$
+
+(For the curious: [A Better Probability to Distance Conversion](#a-better-probability-to-distance-conversion))
 
 ### What is Agglomerative Clustering?
 
@@ -132,6 +135,8 @@ Detect clusters of duplicates within a single block
 What improvements are left to make?
 
 Linkage methods?
+
+### A Better Probability to Distance Conversion
 
 $$\text{dist} = \frac{\alpha(\alpha+1)(D-d)}{\text{prob}+\alpha} + d - \alpha(D-d)$$
 
