@@ -80,7 +80,7 @@ Lithodupe's Logistic Regression takes $n$ [Dissimilarity Measures] between a giv
 
 $$\text{Total Dissimilarity }=x_0\beta_0 + x_1\beta_1 + \cdots + x_n\beta_n = \sum_{i=1}^n x_i\beta_i = x'\beta$$
 
-Note that the model learns the weights ($\beta$) $\beta$ \[\beta\] during training. This Total Dissimilarity can now be converted directly into a predicted probability of duplication. High dissimilarities indicate a low probability of duplication, low dissimilarities indicate high probabilities of duplication (read more at [[Wikipedia|https://en.wikipedia.org/wiki/Logistic_regression]]).
+Note that the model learns the weights ( $\beta$ ) during training. This Total Dissimilarity can now be converted directly into a predicted probability of duplication. High dissimilarities indicate a low probability of duplication, low dissimilarities indicate high probabilities of duplication (read more at [[Wikipedia|https://en.wikipedia.org/wiki/Logistic_regression]]).
 
 DIAGRAM from slides
 
