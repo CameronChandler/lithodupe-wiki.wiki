@@ -65,7 +65,7 @@ When initialised the Active Learner will immediately sample a pool of `unlabelle
 ### Why Supplement `unlabelled_pairs`?
 One key problem during training was that the human was only being presented with distinct records to label. This meant the the model struggled to learn what duplication looked like since it was not exposed to these cases.
 
-The primary source of this problem is that duplicates are rare. In a hypothetical dataset of 100 equally sized duplicate clusters, about 1% of all possible pairs are duplicate. In real datasets this number is orders of magnitude lower, (see [[What is the Problem?|LINK]]).
+The primary source of this problem is that duplicates are rare. In a hypothetical dataset of 100 equally sized duplicate clusters, about 1% of all possible pairs are duplicate. In real datasets this number is orders of magnitude lower, (see [[What is the Problem?|https://github.com/CameronChandler/lithodupe-wiki/wiki/Home#what-is-the-problem]]).
 
 The solution? Every 10 pairs presented to the human, the system takes some time to find likely duplicates to present. It uses clustering infrastructure from the deduplication process to achieve this, namely the [Matcher] with the current state of the [Blocker] and [Classifier]. This makes the training process iterative: Initial pairs and labels are used to fit a basic model; the basic model is used to produce higher quality pairs and thus labels; these better labels produce a better model etc.
 
