@@ -21,8 +21,6 @@ The deduplication script instantiates the Deduper with file paths to the trained
 
 Finally, two new pandas data frames are returned as output: One clean deduplicated dataset, and one containing all of the rows that were dropped. Every row in the original dataset will appear in one of these tables, meaning that no data is literally dropped during the process.
 
-### Performance Tips
-
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/deduper.py]]
 
@@ -41,6 +39,9 @@ Finally, two new pandas data frames are returned as output: One clean deduplicat
 | Method            | Parameters | Purpose |
 | ---               | ---        | ---     |
 | **deduplicate**() |            | Returns the deduplicated data frame and dropped data frame |
+
+### Performance Tips
+The Deduper does not perform any computationally exhaustive tasks itself, instead deferring these to the [Matcher]. 
 
 # Details
 
@@ -86,6 +87,7 @@ What improvements are left to make?
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[Deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
 [Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
