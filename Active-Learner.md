@@ -23,10 +23,6 @@ During the training process, the Active Learner iteratively fits better models a
 
 A large part of the Active Learner's role is on picking the next pair to present to the human. It will calculate a disagreement set to source pairs from. This set includes all of the pairs that the Blocker and Classifier disagree about. We highlight these pairs as disagreement between these sublearners may represent some uncertainty in the system about how to treat a given pair. The assumption is that when each sublearner is in agreement they are probably right.
 
-### Performance Tips
-Number of Unlabelled pairs, 
-size of training dataset
-
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/active_learner.py]]
 
@@ -55,6 +51,11 @@ size of training dataset
 | **supplement_unlabelled_pairs**(file_paths, num_pairs) | **file_paths**: `dict[str, str]`<br/>**num_pairs**: `int`, _`default=500`_ | Saves current model and instantiates a `Matcher` to find potential duplicates. These pairs are then added to `unlabelled_pairs` |
 |           **save**(file_paths) | **file_paths**: `dict[str, str]` | Saves current model |
 |           **load**(file_paths) | **file_paths**: `dict[str, str]` | Loads a model |
+
+### Performance Tips
+If the Active Learner is taking too long between labels, it may be worth reducing the `unlabelled_size` to decrease the number of pairs that it needs to consider when generating the disagreement set. Another parameter to reduce could be the `num_pairs` in the `supplement_unlabelled_pairs` method. A simpler option may be to reduce the training set size. Lithodupe was routinely tested on training sets of up to 1,000,000 rows with no problems.
+
+Conversely, if the Active Learner is consistently running out of pairs in the disagreement set then these two parameters can be increased. 
 
 # Details
 
@@ -164,6 +165,7 @@ Blocker disagreement measured by number of times pair is blocked together rather
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[Deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
 [Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
