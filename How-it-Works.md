@@ -8,6 +8,25 @@ Lithodupe is utilised in two main workflows:
 
 2. **Deduplicating:** This process cannot be undertaken without having first completed the learning process. Deduplication involves pointing Lithodupe to a dataset with the same schema as that seen during learning. The dataset is deduplicated and saved.
 
+### The Active Learning Process
+Lithodupe encodes human knowledge using an "Active Learning" process. This means that the expert works alongside the machine learning system to improve it. The human provides labelled data to improve the model: The improved model can request labels that will help it learn the most.
+
+<p align="center"> 
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/func_blocker.PNG" width="15%" align='center'>
+<img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="8%" align='center'>
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/blocker_classifier.PNG" width="30%" align='center'>
+<img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="8%" align='center'>
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/func_classifier.PNG" width="25%" align='center'>
+</p>
+
+<p align="center"> 
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/disagreement.PNG" width="25%" align='center'>
+<img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="8%" align='center'>
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/teaching.PNG" width="20%" align='center'>
+<img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="8%" align='center'>
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/agreement.PNG" width="25%" align='center'>
+</p>
+
 # Learning
 
 <p align="center"> 
