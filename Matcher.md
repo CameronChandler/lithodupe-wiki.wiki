@@ -85,7 +85,7 @@ These properties motivate the choice for the following function to convert proba
 $$d(p) = \frac{1}{p+\varepsilon} - 1 + \varepsilon, \qquad \varepsilon = 0.01$$
 
 <p align="center"> 
-<img alt="Probability to Distance 1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/prob2dist1.png" width="40%">
+<img alt="Probability to Distance 1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/prob2dist1.png" width="50%">
 </p>
 
 (For the curious: [A Better Probability to Distance Conversion](#a-better-probability-to-distance-conversion))
@@ -154,16 +154,13 @@ The aforementioned probability to distance formula had one important drawback: I
 $$\text{dist} = \frac{\alpha(\alpha+1)(D-d)}{\text{prob}+\alpha} + d - \alpha(D-d)$$
 
 <p align="center"> 
-<img alt="Probability to Distance 2" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/prob2dist2.png" width="40%">
+<img alt="Probability to Distance 2" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/prob2dist2.png" width="50%">
 </p>
 
-a(a+1)(D-d) / (x+a) + d - a(D-d)
-
-DIAGRAM comparison
+In this new formula the user can specify a maximum distance $D$ and a minimum distance $d$. The parameter $\alpha$ then controls how close the slope is to linear. $\alpha = \infty$ would specify a straight line, while $\alpha=0$ would imply that all records are distance 0 and is undefined at $p=0$.
 
 ### Experimentation with Other Linkage Methods
-
-DIAGRAM
+Scikit-Learn specifies [[other linkage methods|https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering]] (merging strategies) for the Agglomerative Clustering algorithm. Anecdotally, different linkage strategies have yielded significant differences in results. No differences in performances were found empiracally, but more experimentation must be done to conclude that the average linkage strategy is best for Lithodupe.
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
