@@ -43,23 +43,6 @@ The [Blocker] works by choosing a set of predicates to segment the data accordin
 |   **get_predicate_value**(row) | **row**: `pdSeries` | Calculate the predicate value for a given `row` |
 |      **round_down**(value, dp) | **value**: `Union[float, pdSeries]`<br/>**dp**: `int`, _`default=0`_ | Rounds a float down to a specified number of decimal places (`dp`) |
 
-`LongLatPredicate(data_frame, offset, dp)`
-
-| Parameter            | Type           | Purpose |
-| ---                  | ---            | ---     |
-|         `data_frame` | `pd.DataFrame` | Data frame to block |
-|             `offset` | `bool`, _`default=False`_ | Whether or not to offset rounding |
-|                 `dp` | `int`, _`default=0`_ | Number of decimal places to round to |
-
-`RoundPredicate(data_frame, column, offset, dp)`
-
-| Parameter            | Type       | Purpose |
-| ---                  | ---        | ---     |
-|         `data_frame` | `pd.DataFrame` | Data frame to block |
-|             `column` | `str`       | The column to apply the predicate calculation on |
-|             `offset` | `bool`, _`default=False`_ | Whether or not to offset rounding |
-|                 `dp` | `int`, _`default=0`_ | Number of decimal places to round to |
-
 `EqualPredicate(data_frame, column)`
 
 | Parameter            | Type | Purpose |
@@ -74,6 +57,23 @@ The [Blocker] works by choosing a set of predicates to segment the data accordin
 |         `data_frame` | `pd.DataFrame` | Data frame to block |
 |             `column` | `str`      | The column to apply the predicate calculation on |
 |         `prefix_len` | `int`, _`default=5`_ | Length of prefix to consider |
+
+`RoundPredicate(data_frame, column, offset, dp)`
+
+| Parameter            | Type       | Purpose |
+| ---                  | ---        | ---     |
+|         `data_frame` | `pd.DataFrame` | Data frame to block |
+|             `column` | `str`       | The column to apply the predicate calculation on |
+|             `offset` | `bool`, _`default=False`_ | Whether or not to offset rounding |
+|                 `dp` | `int`, _`default=0`_ | Number of decimal places to round to |
+
+`LongLatPredicate(data_frame, offset, dp)`
+
+| Parameter            | Type           | Purpose |
+| ---                  | ---            | ---     |
+|         `data_frame` | `pd.DataFrame` | Data frame to block |
+|             `offset` | `bool`, _`default=False`_ | Whether or not to offset rounding |
+|                 `dp` | `int`, _`default=0`_ | Number of decimal places to round to |
 
 `DisjunctivePredicate(data_frame, predicates)`
 
@@ -94,24 +94,79 @@ The [Blocker] works by choosing a set of predicates to segment the data accordin
 
 # Details
 
-Here we can go into lots more depth about explaining how everything works. What are the methods, what techniques are used here? What has been tried experimentally? 
-
 ### How do we Block?
-Pandas groupby
-Each predicate has a simple jobtake a rule apply it to certain columns to create what we call a predicate columna predicate column is what we used to then group the data into blocksso everyall the data thatsharesassertion predicate value will be blocked togethersee examplefor the equal predicateand a slightly more complicated example for the prefix predicate
+Each predicate has a simple job: Apply a rule to certain columns to create a "predicate column". As an example, the `PrefixPredicate` may grab the first 5 characters from the sample name column to create a predicate column. A simple pandas groupby is then applied to this new column of predicate values. The indexes of groups formed by this operation are now called "blocks", and represent records with something in common. Please observe some of the following examples to make this concept concrete.
 
 ### EqualPredicate
-The equal predicate is the easiest to explainsimply block together values that are exactly equal
+The `EqualPredicate` is the easiest to explain - Simply block values that are exactly equal
+
+Here is `EqualPredicate(column="sample_name")` - it will block records with identical sample names
+| Index | Sample Name | Predicate Value | BlockID
+| 0     | Samp101     | Samp101         |    0
+| 1     | samp101     | samp101         |    1
+| 2     | Samp102     | Samp102         |    2
+| 3     | Rock238b    | Rock238b        |    3
+| 4     | Samp101     | Samp101         |    0
+
+**Blocks:** (0, 4), (1), (2), (3)
 
 ### PrefixPredicate
-The prefix predicate is similarly simpleit will take in string valuesand we'll take the first N characters in each stringthis this is how the predicate column is createdand it will thenblock values together that have exactly equal prefixes of length N
+The `PrefixPredicate` is similarly simple. It takesit will take in string valuesand we'll take the first N characters in each stringthis this is how the predicate column is createdand it will thenblock values together that have exactly equal prefixes of length N
+
+Here is `PrefixPredicate(column="sample_name", prefix_len=5)` - it will block records with identical sample name prefixes (of length 5)
+| Index | Sample Name | Predicate Value | BlockID
+| 0     | Samp101     | Samp1           |    0
+| 1     | samp101     | samp1           |    1
+| 2     | Samp102     | Samp1           |    0
+| 3     | Rck2        | Rck2            |    2
+| 4     | Samp101     | Samp1           |    0
+
+**Blocks:** (0, 2, 4), (1), (3)
 
 ### RoundPredicate
-The rounding predicateessentially blocks together values that are numerically similarsee example of how offset is used
+The `RoundPredicate` blocks together values that are identical to a certain number of decimal places (dp). The offset allows full coverage of rounding errors. Consider the three values \[9.9, 10.1, 10.6\] and `dp=0`. If we round down with no offset then the predicate values will be \[9, 10, 10\]. If we round down with offset then they will be \[9.5, 9.5, 10.5\]. Notice how this permits the value 10.1 to be blocked with both 9.9 and 10.6.
+
+Here is `RoundPredicate(column="sample_name", offset=False, dp=1)`
+| Index | MgO  | Predicate Value | BlockID
+| 0     | 0.04 | 0.0        |    0
+| 1     | 0.11 | 0.1        |    1
+| 2     | 0.14 | 0.1        |    1
+| 3     | 0.16 | 0.1        |    1
+| 4     | 0.24 | 0.2        |    2
+
+**Blocks:** (0), (1, 2, 3), (4)
+
+Here is `RoundPredicate(column="sample_name", offset=True, dp=1)`
+| Index | MgO  | Predicate Value | BlockID
+| 0     | 0.04 | -0.05        |    0
+| 1     | 0.11 |  0.05        |    1
+| 2     | 0.14 |  0.05        |    1
+| 3     | 0.16 |  0.15        |    2
+| 4     | 0.24 |  0.15        |    2
+
+**Blocks:** (0), (1, 2), (3, 4)
 
 ### LongLatPredicate
-The longitute and latitude predicate is essentially a special case of the rounding predicate
-The longitude and latitude predicateaims to block togetherrecords which are near each otherinspace. Like the long shooting latitude dissimilarity measureideally this would be calculated on XYZ coordinatesbut for simplicityis instead calculated directly on the raw longitude and latitude values. Ascentia Leethe predicate takes in a number of decimal placesto consider how much rounding to dobasically we place a square grid over the long shooting latitude planeand we snap all the pointsthat appear in the gridto the bottom left corner of any squares that they're insee examplehoweversee example for where this does not workfor this reason we require an offsetsuch that we offset this grid halfway between its originalpositionthis allows us to capture these extra points and also block them together such that the classifier has a chance of detecting them as duplicatesof analysing their duplication status
+The `LongLatPredicate` is just a special case of the `RoundPredicate` where there are two numeric values to consider. It aims to block together records that are nearby in coordinate space. Ideally this would be calculated in xyz coordinates but this is yet to be implemented. A more detailed example of how offset works will be given here:
+
+When blocking by longitude and latitude we can equivalently imagine places a grid over the records. Points in the same square are then blocked together. Increasing the number of decimal places that we consider is equivalent to reducing the size of the grid by a factor of 10.
+
+<p align="left"> 
+<img alt="Predicates" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/grid1.PNG" width="40%">
+<img alt="Predicates" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/grid2.PNG" width="40%">
+</p>
+
+Ascentia Leethe predicate takes in a number of decimal placesto consider how much rounding to dobasically we place a square grid over the long shooting latitude planeand we snap all the pointsthat appear in the gridto the bottom left corner of any squares that they're insee examplehoweversee example for where this does not workfor this reason we require an offsetsuch that we offset this grid halfway between its originalpositionthis allows us to capture these extra points and also block them together such that the classifier has a chance of detecting them as duplicatesof analysing their duplication status
+
+Here is `EqualPredicate("sample_name")` - it will block records with identical sample names
+| Index | Sample Name | Predicate Value | BlockID
+| 0     | Samp101     | Samp101         |    0
+| 1     | samp101     | samp101         |    1
+| 2     | Samp102     | Samp102         |    2
+| 3     | Rock238b    | Rock238b        |    3
+| 4     | Samp101     | Samp101         |    0
+
+**Blocks:** (0, 4), (1), (2), (3)
 
 
 # Example Usage
@@ -159,6 +214,7 @@ What improvements are left to make?
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[Deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
 [Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
