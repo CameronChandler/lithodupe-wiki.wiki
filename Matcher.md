@@ -149,15 +149,15 @@ Detect clusters of duplicates within a single block
 # Future Work
 
 ### A Better Probability to Distance Conversion
-The aforementioned probability to distance formula had one important drawback: It was not very interpretable or adjustable. For this reason the following formula has been calculated:
+The aforementioned probability-to-distance formula had two important drawbacks: It was not very interpretable or adjustable. For this reason the following formula has been derived:
 
-$$\text{dist} = \frac{\alpha(\alpha+1)(D-d)}{\text{prob}+\alpha} + d - \alpha(D-d)$$
+$$\text{dist(prob)} = \frac{\alpha(\alpha+1)(D-d)}{\text{prob}+\alpha} + d - \alpha(D-d)$$
 
 <p align="center"> 
 <img alt="Probability to Distance 2" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/prob2dist2.png" width="50%">
 </p>
 
-In this new formula the user can specify a maximum distance $D$ and a minimum distance $d$. The parameter $\alpha$ then controls how close the slope is to linear. $\alpha = \infty$ would specify a straight line, while $\alpha=0$ would imply that all records are distance 0 and is undefined at $p=0$.
+In this new formula the user can specify a maximum distance $D$ and a minimum distance $d$. The parameter $\alpha$ then controls how close the slope is to linear. $\alpha = \infty$ would specify a straight line, while $\alpha=0$ would imply that all records are distance 0 and is undefined at $p=0$. Importantly, $\alpha$ could be tuned to find an optimal curvature for this function. It should be noted that the current formula is a special case of this formula. 
 
 ### Experimentation with Other Linkage Methods
 Scikit-Learn specifies [[other linkage methods|https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering]] (merging strategies) for the Agglomerative Clustering algorithm. Anecdotally, different linkage strategies have yielded significant differences in results. No differences in performances were found empiracally, but more experimentation must be done to conclude that the average linkage strategy is best for Lithodupe.
