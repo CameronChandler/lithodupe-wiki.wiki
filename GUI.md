@@ -21,8 +21,6 @@ Lithodupe aims to encode the knowledge of an expert human into a set of rules in
 
 When instantiated the GUI creates a `Window` object that in turn creates several components (listed as attributes in the [Code Documentation](#code-documentation)). The Window hooks up buttons to methods that can be called when they are pressed. One such button is the "Start" button that when pressed, creates an [Active Learner] to begin the training process. The GUI then continuously interacts with the Active Learner throughout the duration of training.
 
-### Performance Tips
-
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/gui.py]] and code for `Window` components [[here|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/gui_components.py]]
 
@@ -45,6 +43,9 @@ When instantiated the GUI creates a `Window` object that in turn creates several
 | `form`     | `Form`     | A small text prompt |
 | `table`    | `Table`    | Displays all of the data for pairs in the form of an Excel-like table |
 | `footer`   | `Footer`   | Displays labelling buttons for expert to interact with |
+
+### Performance Tips
+The GUI does not perform any computationally exhaustive tasks itself, instead deferring these to the [Active Learner]. 
 
 # Details
 
@@ -77,6 +78,7 @@ What improvements are left to make?
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[Deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
 [Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
