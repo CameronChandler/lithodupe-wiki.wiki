@@ -49,7 +49,7 @@ The Deduper's main functionality is to take cluster from the [Matcher] and pick 
 
 This method may be overly simplistic as some columns such as longitude and latitude are clearly more important than others. This means that a weighted sum could be taken to score each record. Consider the following example where "Longitude not nan" means that the Longitude value is not missing etc.
 
-$$\text{Survivor Score }= 10\times\text{Longitude not nan} + 10\times \text{Latitude not nan} + 1\times \text{li\_ppm not nan} + 2\times \text{au\_ppm not nan} + \cdots$$
+$$\text{Survivor Score }= 10\times\text{Longitude not nan} + 10\times \text{Latitude not nan} + 1\times \text{li ppm not nan} + 2\times \text{au ppm not nan} + \cdots$$
 
 Although this hardcoded formula is likely to yield slightly better results, nothing like it has been implemented thus far to ensure that Lithodupe is robust to any kind of incoming dataset.
 
