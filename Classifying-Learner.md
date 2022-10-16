@@ -16,7 +16,7 @@ The Classifying Learner (or classifier) assigns a probability of duplication to 
 In isolation the classifier solves the classical machine learning problem of binary classification: "Does this instance belong to class 1 or class 2?". 
 In Lithodupe's classifier, each instance corresponds to a pair of records. 
 The dissimilarity across many features are calculated with [Dissimilarity Measures] which are then fed into a [machine learning model](#regularised-logistic-regression). 
-If passed in with labels, the model can be `fit`, otherwise the model can make probabilistic predications for those pairs of records. 
+If passed in with labels, the model can be `fit`, otherwise the model can make probabilistic predictions for those pairs of records. 
 Both of these facets are required by the [Active Learner] during training, and only the predictive capabilities are required during deduplication.
 
 <p align="center"> 
@@ -27,15 +27,6 @@ Both of these facets are required by the [Active Learner] during training, and o
 
 In order to perform deduplication, the [Matcher] first gets blocks from the [Blocker], and then asks the Classifier to make predictions for all pairwise comparisons within each block. 
 When making predictions, the Classifier assigns a probability between 0 and 1 that represents how likely the given pair is to be duplicate.
-
-### Performance Tips
-
-Matrix size considerations
-Model changing out
-Overfitting? Regularisation?
-Model speed (runtime)?
-Accuracy - Other models?
-Fake duplicate tweaking here?
 
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/classifying_learner.py]]
@@ -63,6 +54,15 @@ Fake duplicate tweaking here?
 |           **save**(file_paths) | **file_paths**: `dict[str, str]` | Saves current model |
 |           **load**(file_paths) | **file_paths**: `dict[str, str]` | Loads a model |
 
+### Performance Tips
+
+There is a lot of room for performance improvements here.
+- If `_gen_X` is generating MemoryErrors then the `size` in `predict_prob` may need to be reduced. It chunks predictions into batches of the given `size` so reducing it can avoid using too much memory.
+- Fake duplicates are generated under the assumption that any column can be modified and two records can still be duplicates. If this assumption is false then `_randomly_change` will need to be adjusted to reflect that.
+- Many considerations can be made with improving the classifier model itself (which is currently a scikit-learn `LogisticRegression`):
+    - The regularisation parameter `C` should be chosen through thorough hyperparameter tuning
+    - A different model altogether could likely yield much better results (see [Investigate Other Machine Learning Models](#investigate-other-machine-learning-models))
+
 # Details
 
 ### Why Create Fake Duplicates?
@@ -80,7 +80,7 @@ Lithodupe's Logistic Regression takes $n$ [Dissimilarity Measures] between a giv
 
 $$\text{Total Dissimilarity }=x_0\beta_0 + x_1\beta_1 + \cdots + x_n\beta_n = \sum_{i=1}^n x_i\beta_i = x'\beta$$
 
-Note that the model learns the weights ( $\beta$ ) during training. This Total Dissimilarity can now be converted directly into a predicted probability of duplication. High dissimilarities indicate a low probability of duplication, low dissimilarities indicate high probabilities of duplication (read more at [[Wikipedia|https://en.wikipedia.org/wiki/Logistic_regression]]).
+Note that the model learns the weights ($\beta$) during training. This Total Dissimilarity can now be converted directly into a predicted probability of duplication. High dissimilarities indicate a low probability of duplication, low dissimilarities indicate high probabilities of duplication (read more at [[Wikipedia|https://en.wikipedia.org/wiki/Logistic_regression]]).
 
 DIAGRAM from slides
 
@@ -144,16 +144,17 @@ classifier.load(file_paths)
 
 # Future Work
 
-What improvements are left to make?
-
-- Dimensionality Reduction?
-- Model is not calibrated but probably doesn't need to be unless someone wants to interpret probability as a probability
-- Little experimentation was tried with different models. We chose 
-Perhaps 
-- Consider renaming Classifier to model or something
-
 ### Investigate Other Machine Learning Models
 Regularised Logistic Regression was selected as the classifying model for many reasons (see [Why Use Regularised Logistic Regression](#why-use-regularised-logistic-regression)), however it is not necessarily the best in terms of performance. Anecdotally, it appears that many of the key factors in determining the duplication of a given pair have non-linear effects. For example, the jump in dissimilarity from 0 to 0.1 is huge as it signifies the difference between being exactly identical and not. This small jump is probably more significant that a jump in dissimilarity from 0.1 to 10. For this reason a non-linear machine learning classifier such as [[Random Forest|https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html]] may greatly improve the Classifier's performance.
+
+### Dimensionality Reduction
+With so many features the classifier is prone to overfitting despite strong regularisation. Dimensionality reduction could be considered to remove irrelevant features from ever being considered. This was not implemented as it would likely first require major refactoring of the Classifying class to allow arbitrary pipeline changes. Note that any such transformations must be able to be saved and loaded consistently.
+
+### Rename Classifier
+As a miniscule almost irrelevant side note: The `ClassifyingLearner` currently has a classifier (being the `LogisticRegression`). This is potentially confusing for developers coming onto the project and should likely be changed to `ClassifyingLearner` having a `model`. This has not been done thus far to avoid introducing bugs.
+
+### Model Calibration
+As another unimportant note, the output of a logistic regression is not really a good measure of duplication probability. This is because the model has not been calibrated. This means that a prediction of 0.5 may really correspond to a 90% probability of duplication, or even 10%. This should not really effect model performance, but for consistency and interpretability it may be worth calibrating the classifier. (See [[this link|https://scikit-learn.org/stable/modules/calibration.html]] for more information).
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
@@ -161,6 +162,7 @@ Regularised Logistic Regression was selected as the classifying model for many r
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[Deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
 [Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
