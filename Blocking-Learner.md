@@ -21,11 +21,9 @@ During training the Blocking Learner aims to find a minimal set of rules by whic
 <img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker2.png" width="39%">
 </p>
 
-It is computationally intractable for the [Classifier] to make predictions for all possible pairs of data in a given dataset. However, it can make predication for all possible pairs in smaller blocks of data. This is the primary motivation for blocking. (For more details see [Why Block the Data?](#why-block-the-data))
+It is computationally intractable for the [Classifier] to make predictions for all possible pairs of data in a given dataset. However, it can make predictions for all possible pairs in smaller blocks of data. This is the primary motivation for blocking. (For more details see [Why Block the Data?](#why-block-the-data))
 
 During deduplication the [Matcher] gets all of the unique blocks from the Blocker and forms clusters of duplicates from these blocks. Therefore each block ideally contains potential duplicates.
-
-### Performance Tips
 
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/blocking_learner.py]]
@@ -53,6 +51,13 @@ During deduplication the [Matcher] gets all of the unique blocks from the Blocke
 |           **save**(file_paths) | **file_paths**: `dict[str, str]` | Saves current model |
 |           **load**(file_paths) | **file_paths**: `dict[str, str]` | Loads a model |
 
+### Performance Tips
+When initialised, the Blocker will generate all possible predicates in the `_init_predicates` method. This is the reason for the large initial wait time after the data is loaded in the GUI. A less diverse set of predicates can be generated in the `_gen_all_factories` method if this is unbearably slow.
+
+If the Blocker is very slow during block time it is usually because blocks are too big. The `threshold` in `_trim` can be adjusted to reduce the max size of blocks that can be selected during training.
+
+To deal with bigger data (beyond 1,000,000 records) it is possible that [Disjunctive Predicates](#future-work) are required to maintain the roughly linear runtime scaling. That is because they can ensure block sizes remain smaller.
+
 # Details
 
 ### Why Block the Data?
@@ -68,7 +73,7 @@ The above graphs have 6, 10 and 50 nodes respectively. Each node represents a re
 
 So what's the alternative? In the aforementioned 500 billion comparisons there are probably many that never needed to be made. For example, consider a pair of records from opposite sides of the planet: these are almost always not going to be duplicates. Reversing this example, consider a pair of records that were supposedly taken metres away from each other: these should definitely be investigated more closely. Essentially, if we can block records that share similar values along some specific features, then the Classifier need only perform pairwise comparisons within each block.
 
-Now let's consider the hypothetical performance of this method. Consider a dataset made up of $10,000$ clusters of duplicates (each cluster being $100$ records). This dataset has $1,000,000$ ($10,000 \times 100$) records as before, but we can now try blocking it before the Classifier makes predictions. Supposing that blocking was perfectly discriminatory, we now have $10,000$ blocks for the Classifier to check out. Therefore the Classifier makes $10,000 \times 100 \times 99 / 2 \approx 50,000,000$ comparisons all up: 0.01% of the 500 billion from before. In practice blocks tend to be much smaller which further improves performance.
+Now let's consider the hypothetical performance of this method. Consider a dataset made up of $10,000$ clusters of duplicates (each cluster being $100$ records). This dataset has $1,000,000$ ( $10,000 \times 100$ ) records as before, but we can now try blocking it before the Classifier makes predictions. Supposing that blocking was perfectly discriminatory, we now have $10,000$ blocks for the Classifier to check out. Therefore the Classifier makes $10,000 \times 100 \times 99 / 2 \approx 50,000,000$ comparisons all up: 0.01% of the 500 billion from before. In practice blocks tend to be much smaller which further improves performance.
 
 In summary, blocking permits Lithodupe to scale roughly linearly with the size of the data rather than quickly exploding into the realm of computational intractability. 
 
@@ -160,6 +165,7 @@ Default predicates are not the best. Consider massive dataset of 100,000,000 rec
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[Deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
 [Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
