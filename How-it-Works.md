@@ -47,26 +47,29 @@ The diagram below represents a high-level overview of the learning workflow. Eac
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_learn.png" width="80%">
 </p>
 
-### Human and GUI interaction with Active Learner
-The human expert imparts their knowledge on the system through interaction with the [GUI]. The GUI displays pairs of records to be labelled, where the next pair is sourced from the [Active Learner]. Exact details on how to use the GUI can be found in the [User Guide].
+### Human and GUI Interaction
+The human expert imparts their knowledge on the system through interaction with the [GUI]. The GUI displays pairs of records to be labelled, where the next pair is sourced from the [Active Learner]. These labels are fed back into the Active Learner to improve its models. Exact details on how to use the GUI can be found in the [User Guide].
 
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_gui.png" width="40%">
 </p>
 
-### Active Learner interaction with Blocker and Classifier
+### Active Learner
+At learning time the [GUI] initialises an [Active Learner] that in turn initialises the [Blocker] and [Classifier] learners. In order to present the GUI with the next pair for labelling, the Active Learner must consult these learners. Additionally, labels from the GUI are passed on through the Active Learner to these base learners which are independently fit.
 
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_active_learner.png" width="40%">
 </p>
 
-### Blocker functionality with Predicates
+### Blocker
+The [Blocker] maintains a collection of [Predicates] that each encode a particular rule for blocking the data. It is responsible for deciding which Predicates yield the best blocks.
 
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker.png" width="40%">
 </p>
 
-### Classifier functionality with Dissimilarity Measures
+### Classifier
+The [Classifier] maintains a collection of [Dissimilarity Measures] that represent particular methods of quantifying how different a pair of records are. It is responsible for performing feature engineering to create the best model for predicting duplication.
 
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_classifier.png" width="40%">
