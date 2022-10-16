@@ -102,6 +102,7 @@ The `EqualPredicate` is the easiest to explain - Simply block values that are ex
 
 Here is `EqualPredicate(column="sample_name")` - it will block records with identical sample names
 | Index | Sample Name | Predicate Value | BlockID
+| ---   | ---         | ---             | ---
 | 0     | Samp101     | Samp101         |    0
 | 1     | samp101     | samp101         |    1
 | 2     | Samp102     | Samp102         |    2
@@ -115,6 +116,7 @@ The `PrefixPredicate` is similarly simple. It takesit will take in string values
 
 Here is `PrefixPredicate(column="sample_name", prefix_len=5)` - it will block records with identical sample name prefixes (of length 5)
 | Index | Sample Name | Predicate Value | BlockID
+| ---   | ---         | ---             | ---
 | 0     | Samp101     | Samp1           |    0
 | 1     | samp101     | samp1           |    1
 | 2     | Samp102     | Samp1           |    0
@@ -128,6 +130,7 @@ The `RoundPredicate` blocks together values that are identical to a certain numb
 
 Here is `RoundPredicate(column="sample_name", offset=False, dp=1)`
 | Index | MgO  | Predicate Value | BlockID
+| ---   | ---  | ---             | ---
 | 0     | 0.04 | 0.0        |    0
 | 1     | 0.11 | 0.1        |    1
 | 2     | 0.14 | 0.1        |    1
@@ -138,6 +141,7 @@ Here is `RoundPredicate(column="sample_name", offset=False, dp=1)`
 
 Here is `RoundPredicate(column="sample_name", offset=True, dp=1)`
 | Index | MgO  | Predicate Value | BlockID
+| ---   | ---  | ---             | ---
 | 0     | 0.04 | -0.05        |    0
 | 1     | 0.11 |  0.05        |    1
 | 2     | 0.14 |  0.05        |    1
@@ -151,7 +155,7 @@ The `LongLatPredicate` is just a special case of the `RoundPredicate` where ther
 
 When blocking by longitude and latitude we can equivalently imagine places a grid over the records. Points in the same square are then blocked together. Increasing the number of decimal places that we consider is equivalent to reducing the size of the grid by a factor of 10.
 
-<p align="left"> 
+<p align="center"> 
 <img alt="Predicates" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/grid1.PNG" width="40%">
 <img alt="Predicates" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/grid2.PNG" width="40%">
 </p>
@@ -160,6 +164,7 @@ Ascentia Leethe predicate takes in a number of decimal placesto consider how muc
 
 Here is `EqualPredicate("sample_name")` - it will block records with identical sample names
 | Index | Sample Name | Predicate Value | BlockID
+| ---   | ---         | ---             | ---
 | 0     | Samp101     | Samp101         |    0
 | 1     | samp101     | samp101         |    1
 | 2     | Samp102     | Samp102         |    2
