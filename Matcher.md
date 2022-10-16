@@ -84,17 +84,27 @@ These properties motivate the choice for the following function to convert proba
 
 $$d(p) = \frac{1}{p+\varepsilon} - 1 + \varepsilon, \qquad \varepsilon = 0.01$$
 
+DIAGRAM
+
 (For the curious: [A Better Probability to Distance Conversion](#a-better-probability-to-distance-conversion))
 
 ### What is Agglomerative Clustering?
 
-Clustering is an unsupervised machine learning method that aims to group together similar instances. Clustering algorithms will consider some form of similarity/dissimilarity between records to decide how to group them. Lithodupe's Matcher takes in duplication probabilities as a measure of similarity between all records and uses a clustering algorithm to group duplicates.
+Clustering is an unsupervised machine learning method that aims to group together similar instances. Clustering algorithms will consider some form of distance/dissimilarity between records to decide how to group them. 
+Agglomerative clustering is a particular family of clustering algorithms that build clusters by successively merging or splitting clusters. In particular, Lithodupe uses agglomerative clustering with "Average linkage" to merge clusters together that meet a particular criteria. When deciding whether or not to merge two clusters, Lithodupe's clustering algorithm will calculate the average distance between points in each cluster. It will then compare this to the distance associated with a 50% probability of duplication ( $d(0.5)$ - see [How to Convert a Probability into a Distance?](#how-to-convert-a-probability-into-a-distance)). If the clusters are on average closer than this, then they are merged as duplicates.
 
+<p align="center"> 
+<img alt="Agglomerative Clustering" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/agglomerative.png" width="50%">
+</p>
 
-this is an algorithmthat is explained in this sectionthe agglomerative clustering algorithmis able to predict where clusters of duplicates appearin the given block using the distances between pairsas a way to measure similarityat the end of clustering
+In the above example, the distances (green) are averaged and compared to the threshold distance ( $d(0.5)$ ) to determine if the two clusters should be merged. Lithodupe uses the Classifier's probability predications to calculate these distances. (See the [[Scikit-Learn Agglomerative Clustering User Guide|https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering]] for more information).
 
 ### What are Connected Components?
+A mathematical graph consists of edges and nodes. Connected components are sets of nodes such that there exists a path from one node to any other. In the following image there are three connected components (J is a connected component of size 1).
 
+<p align="center"> 
+<img alt="Agglomerative Clustering" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/connected.png" width="50%">
+</p>
 
 # Example Usage
 
@@ -141,6 +151,8 @@ Linkage methods?
 $$\text{dist} = \frac{\alpha(\alpha+1)(D-d)}{\text{prob}+\alpha} + d - \alpha(D-d)$$
 
 a(a+1)(D-d) / (x+a) + d - a(D-d)
+
+DIAGRAM
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
