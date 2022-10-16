@@ -83,13 +83,15 @@ The diagram below represents a high-level overview of the deduplication workflow
 <img alt="Deduplicating Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduplicate.png" width="70%">
 </p>
 
-### Deduper and Matcher Interaction
+### Deduper
+At deduplication time the [Deduper] takes clusters of duplicates from the [Matcher] to deduplicate. It picks a single "survivor" record from each cluster that represents the entire cluster; all other records are considered duplicates and can be dropped.
 
 <p align="center"> 
 <img alt="Deduplicating Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduper.png" width="30%">
 </p>
 
-### Matcher interaction with trained Blocker and Classifier
+### Matcher
+The [Matcher] loads the trained [Blocker] and [Classifier] that are the result from the Learning Workflow. It will request blocks of potential duplicates from the Blocker, and then feed the Classifier all pairs from said blocks. The Classifier outputs a duplication probability for each pair, and the Matcher utilises this information to group records into clusters of duplicates.
 
 <p align="center"> 
 <img alt="Deduplicating Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_matcher.png" width="50%">
