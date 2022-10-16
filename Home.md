@@ -18,9 +18,9 @@ The key challenges with this deduplication problem are multi-faceted:
 - It is intractable to attempt to make all pairwise comparisons.
 
 # Why Machine Learning?
-It is difficult to determine a set of rules that dictates whether or not a given set of records are duplicates. Supposing that we could come up with such rules, they would likely not translate to different datasets. So it appears necessary to have human expert knowledge to complete such a task - but this of course does not scale and could take weeks for a human to deduplicate a single dataset accurately. The solution then must somehow encode human knowledge into a system that can apply it to the full dataset. This is clearly a job for Machine Learning.
+It is difficult to determine a set of rules that dictates whether or not a given set of records are duplicates. Supposing that we could come up with such rules, they would likely not translate to different datasets. So it appears necessary to have human expert knowledge to complete such a task - but this of course does not scale and could take weeks for a human to deduplicate a single dataset accurately. The solution then must somehow encode human knowledge into a system that can apply it to the full dataset. This is clearly a job for machine learning.
 
-# How Does Lithodupe Work?
+# [[Now Check Out: How Does Lithodupe Work?|https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works]]
 
 <p align="center"> 
 <img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/func_blocker.PNG" width="15%" align='center'>
