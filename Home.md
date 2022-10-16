@@ -24,17 +24,17 @@ It is difficult to determine a set of rules that dictates whether or not a given
 
 <p align="center"> 
 <img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/func_blocker.PNG" width="15%" align='center'>
-<img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="3%" align='center'>
+<img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="6%" align='center'>
 <img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/blocker_classifier.PNG" width="30%" align='center'>
-<img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="3%" align='center'>
+<img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="6%" align='center'>
 <img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/func_classifier.PNG" width="20%" align='center'>
 </p>
 
 <p align="center"> 
-<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/disagreement.PNG" width="30%" align='center'>
-<img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="3%" align='center'>
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/disagreement.PNG" width="25%" align='center'>
+<img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="8%" align='center'>
 <img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/teaching.PNG" width="20%" align='center'>
-<img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="3%" align='center'>
+<img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="8%" align='center'>
 <img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/agreement.PNG" width="25%" align='center'>
 </p>
 
