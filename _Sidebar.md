@@ -2,7 +2,7 @@
 * [Home][home]
 * [User Guide][user guide]
 * [Performance][performance]
-* [How it works][how it works]
+* [How it Works][how it works]
 * [Notes for Future Developers][notes for future developers]
 ## Components
 * [Active Learner][activelearner]
