@@ -23,19 +23,19 @@ It is difficult to determine a set of rules that dictates whether or not a given
 # How Does Lithodupe Work?
 
 <p align="center"> 
-<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/func_blocker.png" width="9%" align='center'>
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/func_blocker.PNG" width="20%" align='center'>
 <img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="3%" align='center'>
-<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/blocker_classifier.PNG" width="50%" align='center'>
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/blocker_classifier.PNG" width="20%" align='center'>
 <img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="3%" align='center'>
-<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/func_classifier.PNG" width="10%" align='center'>
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/func_classifier.PNG" width="20%" align='center'>
 </p>
 
 <p align="center"> 
-<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/disagreement.png" width="9%" align='center'>
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/disagreement.PNG" width="20%" align='center'>
 <img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="3%" align='center'>
-<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/teaching.PNG" width="50%" align='center'>
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/teaching.PNG" width="20%" align='center'>
 <img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="3%" align='center'>
-<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/agreement.PNG" width="10%" align='center'>
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/agreement.PNG" width="20%" align='center'>
 </p>
 
 Cameron's To Do List:
