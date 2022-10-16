@@ -21,9 +21,6 @@ The raw values of a given record should hold no sway over a decision to whether 
 
 The [Classifier] generates feature vectors for each pair of records to quantify their dissimilarity across many different facets. It uses Dissimilarity Measures to perform all of these calculations by passing in values from each record.
 
-### Performance Tips
-Default dissimilarity
-
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/dissimilarity_measures.py]]
 
@@ -43,6 +40,9 @@ Default dissimilarity
 | `LogAbsoluteDifference`  | `float`    | Log absolute difference between two numbers |
 | `StringLengthDifference` | `str`      | Difference in length between two strings |
 | `LogLongLatDifference`   | `tuple[float, float]` | Log difference between the xyz coordinates of two points |
+
+### Performance Tips
+One particular weakness of the Dissimilarity Measures is what to do about missing values. At the moment all missing values are invoking a default dissimilarity (of 1). This is a very crude method and can likely be improved upon substantially. It's quite possible that even something as equally crude as mean/mode imputation would out-perform this. For now, the `DEFAULT_DISSIMILARITY` can be adjusted in the global scope of `dissimilarity_measures.py`.
 
 # Details
 
@@ -118,7 +118,8 @@ dtype: float64
 ### Levenshtein Distance
 The only string similarity currently in place is the `StringLengthDifference`: A relatively weak measure of dissimilarity as it makes no attempt to account for the characters contained within the text. Originally, the Levenshtein Distance was used to fill this gap and measure the "edit distance" between two words. An edit could be the addition, deletion or change of a character. "Basalt" $\rightarrow$ "basalt" is distance 1, as is "Basalt" $\rightarrow$ "asalt". This measure yields highly accurate and intuitive measures of dissimilarity between any two strings, however, was extremely slow to compute. It could be up to 1000x slower, and even worse for longer strings. Once possible way to bring this high quality measure back could be to calculate the Levenshtein distance for the first 10 characters of each string.
 
-### Bloom Filter?
+### Other String Dissimilarity Measures
+Bloom Filter
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
@@ -126,6 +127,7 @@ The only string similarity currently in place is the `StringLengthDifference`: A
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[Deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
 [Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
