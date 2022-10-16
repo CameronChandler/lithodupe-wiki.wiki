@@ -48,6 +48,7 @@ The diagram below represents a high-level overview of the learning workflow. Eac
 </p>
 
 ### Human and GUI interaction with Active Learner
+The human expert imparts their knowledge on the system through interaction with the [GUI]. The GUI displays pairs of records to be labelled, where the next pair is sourced from the [Active Learner]. Exact details on how to use the GUI can be found in the [User Guide].
 
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_gui.png" width="40%">
