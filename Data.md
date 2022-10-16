@@ -15,9 +15,6 @@ The Data class is responsible for loading csvs and allowing the rest of Lithodup
 
 For the most part Data is just a glorified pandas DataFrame; it has some extra bells and whistles regarding data types to enable consistent treatment of data (see [Why not just use a pandas DataFrame?](#why-not-just-use-a-pandas-dataframe)). Data will read a csv from a provided file path and will infer data types if not given. Almost all of Lithodupe's classes act on Data objects in both training and deduplication.
 
-### Performance Tips
-**Wherever possible, use data types when loading data.** Pandas is utilised to load the data from a csv file into a pandas data frame. If pandas is not given data types in advance, it must inefficiently load all of the data and then infer the data type. If pandas is given the data types, then it knows in advance exactly what to expect so can load data much more quickly (on the order of 10x).
-
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/data.py]]
 
@@ -37,6 +34,9 @@ For the most part Data is just a glorified pandas DataFrame; it has some extra b
 | **get_rows**(idx) | **idx**: `Union[RecordID, list[RecordID]]` | Accessor to allow other objects to access data by `RecordID` |
 | **sample_rows**(n_samples, random_state) | **n_samples**: `int`, _`default=1`_<br/>**random_state**: `Optional[int]`, _`default=None`_ | Returns a sample of rows from the `data_frame` (without replacement) |
 | **to_csv**(file_path) | **file_path**: `str` | Saves the `data_frame` to file |
+
+### Performance Tips
+**Wherever possible, use data types when loading data.** If not given data types in advance, it must inefficiently load all of the data and then infer the data type. When given the data types, it knows in advance exactly what to expect so can load data much more quickly (on the order of 10x faster).
 
 # Details
 
@@ -97,6 +97,7 @@ Incorrect data type assertion issue - Perhaps user can specify data types throug
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[Deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
 [Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
