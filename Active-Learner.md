@@ -57,6 +57,10 @@ If the Active Learner is taking too long between labels, it may be worth reducin
 
 Conversely, if the Active Learner is consistently running out of pairs in the disagreement set then these two parameters can be increased. 
 
+If not enough duplicates are being presented in training then the `dupe_freq` can be reduced in the `pop` method, or more weight can be placed on the `ratio` in `disagreement_score`.
+
+Remaining issues with a slow Active Learner can likely be attributed to the [Blocker] and [Classifier].
+
 # Details
 
 ### How to Sample `unlabelled_pairs`?
