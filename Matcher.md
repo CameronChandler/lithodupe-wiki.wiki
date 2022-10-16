@@ -84,7 +84,9 @@ These properties motivate the choice for the following function to convert proba
 
 $$d(p) = \frac{1}{p+\varepsilon} - 1 + \varepsilon, \qquad \varepsilon = 0.01$$
 
-DIAGRAM
+<p align="center"> 
+<img alt="Probability to Distance 1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/prob2dist1.png" width="40%">
+</p>
 
 (For the curious: [A Better Probability to Distance Conversion](#a-better-probability-to-distance-conversion))
 
@@ -94,16 +96,20 @@ Clustering is an unsupervised machine learning method that aims to group togethe
 Agglomerative clustering is a particular family of clustering algorithms that build clusters by successively merging or splitting clusters. In particular, Lithodupe uses agglomerative clustering with "Average linkage" to merge clusters together that meet a particular criteria. When deciding whether or not to merge two clusters, Lithodupe's clustering algorithm will calculate the average distance between points in each cluster. It will then compare this to the distance associated with a 50% probability of duplication ( $d(0.5)$ - see [How to Convert a Probability into a Distance?](#how-to-convert-a-probability-into-a-distance)). If the clusters are on average closer than this, then they are merged as duplicates.
 
 <p align="center"> 
-<img alt="Agglomerative Clustering" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/agglomerative.PNG" width="50%">
+<img alt="Agglomerative Clustering" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/agglomerative.PNG" width="40%">
 </p>
 
 In the above example, the distances (green) are averaged and compared to the threshold distance ( $d(0.5)$ ) to determine if the two clusters should be merged. Lithodupe uses the Classifier's probability predications to calculate these distances. (See the [[Scikit-Learn Agglomerative Clustering User Guide|https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering]] for more information).
 
 ### What are Connected Components?
-A mathematical graph consists of edges and nodes. Connected components are sets of nodes such that there exists a path from one node to any other. In the following image there are three connected components (J is a connected component of size 1).
+In the earlier example (from [How does the Matcher Find Duplicates?](#how-does-the-matcher-find-duplicates)) the following sets were given:
+
+$$(A, B, C), (D, E, F), (G, H), (C, G, I), (J)$$
+
+These are merged together efficiently by considering a representative graph (below). A mathematical graph consists of edges and nodes; here each edge represents two records being in at least one set together. Connected components are sets of nodes such that there exists a path from one node to any other. In the following image there are three connected components (J is a connected component of size 1).
 
 <p align="center"> 
-<img alt="Connected Components" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/connected.PNG" width="50%">
+<img alt="Connected Components" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/connected.PNG" width="60%">
 </p>
 
 # Example Usage
@@ -142,15 +148,20 @@ Detect clusters of duplicates within a single block
 
 # Future Work
 
-What improvements are left to make?
-
-Linkage methods?
-
 ### A Better Probability to Distance Conversion
+The aforementioned probability to distance formula had one important drawback: It was not very interpretable or adjustable. For this reason the following formula has been calculated:
 
 $$\text{dist} = \frac{\alpha(\alpha+1)(D-d)}{\text{prob}+\alpha} + d - \alpha(D-d)$$
 
+<p align="center"> 
+<img alt="Probability to Distance 2" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/prob2dist2.png" width="40%">
+</p>
+
 a(a+1)(D-d) / (x+a) + d - a(D-d)
+
+DIAGRAM comparison
+
+### Experimentation with Other Linkage Methods
 
 DIAGRAM
 
