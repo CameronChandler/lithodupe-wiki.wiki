@@ -19,8 +19,6 @@ The [Blocker] works by choosing a set of predicates to segment the data accordin
 <img alt="Predicates" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_predicates.png" width="40%">
 </p>
 
-### Performance Tips
-
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/predicates.py]]
 
@@ -92,13 +90,16 @@ The [Blocker] works by choosing a set of predicates to segment the data accordin
 | ---                            | ---        | ---     |
 | **init_predicate**(data_frame) | **data_frame**: `pd.DataFrame` | Instantiate predicate based on stored information |
 
+### Performance Tips
+The pandas groupby to form blocks is already very efficient. Better performance can likely only be achieved by integrating the [Disjunctive Predicates](#disjunctive-predicates) into the [Blocker].
+
 # Details
 
 ### How do we Block?
 Each predicate has a simple job: Apply a rule to certain columns to create a "predicate column". As an example, the `PrefixPredicate` may grab the first 5 characters from the sample name column to create a predicate column. A simple pandas groupby is then applied to this new column of predicate values. The indexes of groups formed by this operation are now called "blocks", and represent records with something in common. Please observe some of the following examples to make this concept concrete.
 
 ### EqualPredicate
-The `EqualPredicate` is the easiest to explain - Simply block values that are exactly equal
+The `EqualPredicate` is the easiest to explain: Simply block values that are exactly equal.
 
 Here is `EqualPredicate(column="sample_name")` - it will block records with identical sample names
 | Index | Sample Name | Predicate Value | BlockID
@@ -112,7 +113,7 @@ Here is `EqualPredicate(column="sample_name")` - it will block records with iden
 **Blocks:** (0, 4), (1), (2), (3)
 
 ### PrefixPredicate
-The `PrefixPredicate` is similarly simple. It takesit will take in string valuesand we'll take the first N characters in each stringthis this is how the predicate column is createdand it will thenblock values together that have exactly equal prefixes of length N
+The `PrefixPredicate` is similarly simple: It will block string values with identical prefixes of a given length.
 
 Here is `PrefixPredicate(column="sample_name", prefix_len=5)` - it will block records with identical sample name prefixes (of length 5)
 | Index | Sample Name | Predicate Value | BlockID
