@@ -41,56 +41,55 @@ It is the [Blocker] and the [Classifier] in Lithodupe that require this feedback
 
 # Learning Workflow
 
+The diagram below represents a high-level overview of the learning workflow. Each part of this workflow is broken down and discussed underneath.
+
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_learn.png" width="80%">
 </p>
 
-Learning Overview
+### Human and GUI interaction with Active Learner
 
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_gui.png" width="40%">
 </p>
 
-Human and GUI interaction with Active Learner
+### Active Learner interaction with Blocker and Classifier
 
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_active_learner.png" width="40%">
 </p>
 
-Active Learner interaction with Blocker and Classifier
+### Blocker functionality with Predicates
 
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker.png" width="40%">
 </p>
 
-Blocker functionality with Predicates
+### Classifier functionality with Dissimilarity Measures
 
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_classifier.png" width="40%">
 </p>
 
-Classifier functionality with Dissimilarity Measures
-
 # Deduplication Workflow
+
+The diagram below represents a high-level overview of the deduplication workflow. Each part of this workflow is broken down and discussed underneath.
 
 <p align="center"> 
 <img alt="Deduplicating Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduplicate.png" width="70%">
 </p>
 
-Deduplicating Overview
+### Deduper and Matcher Interaction
 
 <p align="center"> 
 <img alt="Deduplicating Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduper.png" width="30%">
 </p>
 
-Deduper and Matcher Interaction
+### Matcher interaction with trained Blocker and Classifier
 
 <p align="center"> 
 <img alt="Deduplicating Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_matcher.png" width="50%">
 </p>
-
-Matcher interaction with trained Blocker and Classifier
-
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
