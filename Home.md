@@ -14,13 +14,54 @@ The problem is that there are duplicates in some of Lithodat's data packages. Th
 
 The key challenges with this deduplication problem are multi-faceted:
 - There are many ways that duplication can arise - this leads to duplication taking many forms such that simple rules cannot adequately catch everything
-- Duplicates are rare: Only a tiny fraction (<<0.01%) of randomly sampled pairs are duplicate. This creates a large class imbalance problem.
+- Duplicates are rare: Only a tiny fraction ( $\ll 0.01%$ ) of randomly sampled pairs are duplicate. This creates a large class imbalance problem.
 - It is intractable to attempt to make all pairwise comparisons.
 
 # Why Machine Learning?
 It is difficult to determine a set of rules that dictates whether or not a given set of records are duplicates. Supposing that we could come up with such rules, they would likely not translate to different datasets. So it appears necessary to have human expert knowledge to complete such a task - but this of course does not scale and could take weeks for a human to deduplicate a single dataset accurately. The solution then must somehow encode human knowledge into a system that can apply it to the full dataset. This is clearly a job for machine learning.
 
-### [[Now Check Out: How Does Lithodupe Work?|https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works]]
+# [[Now Check Out: How Does Lithodupe Work?|https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works]]
+
+Cameron's To Do List:
+- Grab stuff from sem 1 report
+- home
+- how it works
+- notes for future developers
+- performance
+    - experiments
+- user guide
+- CONTENT, LINKs and DIAGRAMs
+- Remove "we", "I", "us"
+- Remove repeated links (over-linking)
+- Explicit justification of algorithms
+    - e.g. why use Agglomerative Clustering
+- Describe how fake data for experiments was generated
+- Describe what the baseline is in detail
+
+List of Diagrams to make:
+- Full training pipeline
+- Full deduping pipeline
+- Neighbouring components:
+    - Active Learner
+    - Blocking Learner
+    - Classifying Learner
+    - Data
+    - Deduper
+    - Dissimilarity Measures
+    - GUI
+    - Matcher
+    - Predicates
+- Active Learner DIAGRAM of iterative process
+- Active Learner DIAGRAM table of calculation examples for disagreement score
+- Blocker DIAGRAM table of successful blocking
+- Classifier DIAGRAM of logistic curve
+- Matcher function DIAGRAM x2
+
+[how it works]: https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works
+
+Example home page: [https://github.com/Netflix/Hystrix/wiki](https://github.com/Netflix/Hystrix/wiki)
+
+Example tutorial [https://docs.microsoft.com/en-us/azure/machine-learning/tutorial-1st-experiment-hello-world](https://docs.microsoft.com/en-us/azure/machine-learning/tutorial-1st-experiment-hello-world)
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
@@ -28,6 +69,7 @@ It is difficult to determine a set of rules that dictates whether or not a given
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[Deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
 [Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
