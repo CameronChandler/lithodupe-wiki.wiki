@@ -21,9 +21,6 @@ The [[Deduper|https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper]] r
 
 The Matcher takes each block, and retrieves all pairwise probabilities of duplication from the [Classifier]. It will then convert these probabilities to "distances" that quantify how dissimilar each pair is. Lastly, these distances are run through a clustering algorithm to form groups of duplicates (See [What is Agglomerative Clustering?](#what-is-agglomerative-clustering)). There are more steps outlined in [Details](#details), but essentially the output of the clustering process is taken as the final grouping of duplicates.
 
-### Performance Tips
-Clustering may take a very long time with large blocks -> break blocks can be tweaked with, but if there are truly 1000 duplicates for example, this can become intractable :/
-
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/matcher.py]]
 
@@ -48,6 +45,11 @@ Clustering may take a very long time with large blocks -> break blocks can be tw
 | **cluster**() |  | Retrieves blocks from `blocker` and uses these to cluster duplicates into disjoint groups |
 | **break_blocks**(blocks, max_block_size) | **blocks**: `list[list[RecordID]]`<br/>**max_block_size**: `int`, _`default=300`_ | Breaks up large blocks into smaller blocks for faster cluster computation |
 | **cluster_each_block**(block) | **block**: `list[RecordID]` | Detects clusters of duplicates within a single block |
+
+### Performance Tips
+A current major weakness of the Matcher is how vulnerable it is to large blocks. The training process aims to avoid creating large blocks, but it cannot see ahead to what will happen in new datasets. If the Matcher encounters a huge block it will still attempt to process it. Given that this involves a request to the [Classifier] for all pairwise comparisons, this step can become intractable.
+
+One option to protect against big blocks is to try training on the same dataset that is to be deduplicated. This ensures that the [Blocker] has exposure to how big blocks can get and learns to avoid them. However, in the unlikely circumstance that there are legitimately 1000s of near-identical records in the dataset, Lithodupe may always be slow here.
 
 # Details
 
@@ -99,7 +101,7 @@ Agglomerative clustering is a particular family of clustering algorithms that bu
 <img alt="Agglomerative Clustering" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/agglomerative.PNG" width="40%">
 </p>
 
-In the above example, the distances (green) are averaged and compared to the threshold distance ( $d(0.5)$ ) to determine if the two clusters should be merged. Lithodupe uses the Classifier's probability predications to calculate these distances. (See the [[Scikit-Learn Agglomerative Clustering User Guide|https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering]] for more information).
+In the above example, the distances (green) are averaged and compared to the threshold distance ( $d(0.5)$ ) to determine if the two clusters should be merged. Lithodupe uses the Classifier's probability predictions to calculate these distances. (See the [[Scikit-Learn Agglomerative Clustering User Guide|https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering]] for more information).
 
 ### What are Connected Components?
 In the earlier example (from [How does the Matcher Find Duplicates?](#how-does-the-matcher-find-duplicates)) the following sets were given:
@@ -160,7 +162,7 @@ $$\text{dist(prob)} = \frac{\alpha(\alpha+1)(D-d)}{\text{prob}+\alpha} + d - \al
 In this new formula the user can specify a maximum distance $D$ and a minimum distance $d$. The parameter $\alpha$ then controls how close the slope is to linear. $\alpha = \infty$ would specify a straight line, while $\alpha=0$ would imply that all records are distance 0 and is undefined at $p=0$. Importantly, $\alpha$ could be tuned to find an optimal curvature for this function. It should be noted that the current formula is a special case of this formula. 
 
 ### Experimentation with Other Linkage Methods
-Scikit-Learn specifies [[other linkage methods|https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering]] (merging strategies) for the Agglomerative Clustering algorithm. Anecdotally, different linkage strategies have yielded significant differences in results. No differences in performances were found empiracally, but more experimentation must be done to conclude that the average linkage strategy is best for Lithodupe.
+Scikit-Learn specifies [[other linkage methods|https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering]] (merging strategies) for the Agglomerative Clustering algorithm. Anecdotally, different linkage strategies have yielded significant differences in results. No differences in performances were found empirically, but more experimentation must be done to conclude that the average linkage strategy is best for Lithodupe.
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
