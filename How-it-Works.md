@@ -16,7 +16,7 @@ Lithodupe is utilised in two main workflows:
 2. **Deduplication:** This process cannot be undertaken without having first completed the learning process. Deduplication involves pointing Lithodupe to a dataset with the same schema as that seen during learning. The dataset is deduplicated and saved.
 
 ### What's the Main Idea?
-Lithodupe rests on two foundational components: the [Blocker] and the [Classifier]. The Blocker is efficient but heavy-handed: it groups all records into "blocks" that share common characteristics - meaning that each block may contain some duplicates. The Classifier then goes through each block with a fine-toothed comb and analyses each pair of records carefully; it will assign a probability of duplication to each pair. These probabilities are passed to higher-level components (the [Matcher] and [Deduper]) that make the final call on which records are duplicate.
+Lithodupe rests on two foundational components: the [Blocker] and the [Classifier]. The Blocker is efficient but heavy-handed: it groups all records into "blocks" that share common characteristics. This means that each block may contain some duplicates. The Classifier then goes through each block with a fine-toothed comb and analyses each pair of records carefully; it will assign a probability of duplication to each pair. These probabilities are passed to higher-level components (the [Matcher] and [Deduper]) to make the final call on which records are duplicate.
 
 <p align="center"> 
 <img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/func_blocker.PNG" width="15%" align='center'>
@@ -27,7 +27,9 @@ Lithodupe rests on two foundational components: the [Blocker] and the [Classifie
 </p>
 
 ### What is Active Learning?
-Lithodupe encodes human knowledge using an "Active Learning" process. This means that the expert works alongside the machine learning system to improve it. The human provides labelled data to improve the model: The improved model can request labels that will help it learn the most.
+Lithodupe encodes human knowledge using an "Active Learning" process where the expert and machine learning system work together to efficiently create a trained model. At each step the system asks the human to label data that will be most beneficial to learn about. Upon the expert providing these labels, the system improves and better understands what it should learn about next. 
+
+It is the [Blocker] and the [Classifier] in Lithodupe that require this feedback. During Active Learning, Lithodupe asks these learners about which records they disagree about. This could look like the Classifier assigning a high duplication probability to a pair that the Blocker never blocks together. Since this disagreement represents uncertainty in the system, the human can then step in and tell the learners the correct answer (whether a pair is duplicate or not). This cycle of finding disagreement and learning repeats until the learners happily agree.
 
 <p align="center"> 
 <img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/disagreement.PNG" width="25%" align='center'>
