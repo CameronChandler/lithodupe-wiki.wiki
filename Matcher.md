@@ -19,7 +19,7 @@ The [[Deduper|https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper]] r
 <img alt="Matcher" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_matcher.png" width="40%">
 </p>
 
-The Matcher takes each block, and retrieves all pairwise probabilities of duplication from the [Classifier]. It will then convert these probabilities to "distances" that quantify how dissimilar each pair is. Lastly, these distances are run through a clustering algorithm to form groups of duplicates (See [What is Clustering?](#what-is-clustering)). There are more steps outlined in [Details](#details), but essentially the output of the clustering process is taken as the final grouping of duplicates.
+The Matcher takes each block, and retrieves all pairwise probabilities of duplication from the [Classifier]. It will then convert these probabilities to "distances" that quantify how dissimilar each pair is. Lastly, these distances are run through a clustering algorithm to form groups of duplicates (See [What is Agglomerative Clustering?](#what-is-agglomerative-clustering)). There are more steps outlined in [Details](#details), but essentially the output of the clustering process is taken as the final grouping of duplicates.
 
 ### Performance Tips
 Clustering may take a very long time with large blocks -> break blocks can be tweaked with, but if there are truly 1000 duplicates for example, this can become intractable :/
@@ -51,22 +51,46 @@ Clustering may take a very long time with large blocks -> break blocks can be tw
 
 # Details
 
-### What is Clustering?
+### How does the Matcher Find Duplicates?
+The Matcher initially requests all blocks of potential duplicates from the [Blocker]. For each block it will perform the following:
+
+- Each block will likely contain many distinct records, so the Matcher asks the [Classifier] to check all pairs of records in each block. This results in a duplication probability for each pair.
+- Each probability is then converted into a distance such that it can be fed into the clustering algorithm (see [How to Convert a Probability into a Distance?](#how-to-convert-a-probability-into-a-distance)). The clustering algorithm can then detect duplicates (see [What is Agglomerative Clustering?](#what-is-agglomerative-clustering))
+
+At this stage we have sets of duplicate records such as the following example five sets:
+
+$$(A, B, C), (D, E, F), (G, H), (C, G, I), (J)$$
+
+Records A, B and C were found to be duplicates of each other since they were blocked together and assigned high probabilities of duplication. However, note that C and G appear in more than one set. This is an artefact of multiple blocks covering the same records. Perhaps A, B and C were blocked together with identical sample names, while C, G and I were blocked together with similar long-lat coordinates. Whatever the reason may be, these sets are merged together efficiently by finding connected components to give the following result, (see [What are Connected Components?](#what-are-connected-components)).
+
+$$(A, B, C, G, H, I), (D, E, F), (J)$$
+
+After merging we have disjoint sets, meaning that there is no overlap between them. This means that we can safely cluster each set without having the previous overlap problem. Probabilities and distances are recalculated and a final clustering is achieved:
+
+$$[A, B], [C, G, H, I], [D, E, F], [J]$$
+
+Ideally, this final partitioning will perfectly group all duplicates together. We conclude that A and B are duplicates of each other, and distinct from all other records etc.
+
+### How to Convert a Probability into a Distance?
+The concept of converting a probability to a distance is a little abstract, however necessary since the Classifier predicts probabilities and the clustering algorithm requires distances between records. A distance then represents some kind of dissimilarity. A sharp-eyed reader may suggest that we simply use the total dissimilarity as calculated by the Classifier (which can be recovered with the negative logit function). Unfortunately this will not work as the total dissimilarity can be negative (on account of the Classifier's intercept, weighting and rescaling). Additionally, this method would offer less control by the Matcher about precisely when records should be considered duplicate. Instead it applies a functional transformation to perform the conversion. A successful transform will have the following properties:
+
+- **Similar** records (with duplication probabilities near **1**) should have **small** distances such that they **are** clustered together: $d(p\approx 1) \approx 0$
+- **Dissimilar** records (with duplication probabilities near **0**) should have **large** distances such that they **are not** clustered together: $d(p\approx 0) \gg 0$
+- The function should work for all probabilities (between 0 and 1 inclusive): $d(p)$ is defined $\forall p \in [0, 1]$
+- The function should output distances that are strictly non-negative: $d(p) \geq 0$
+- The function should be strictly decreasing over $p$ : $d'(p) < 0$ 
+
+the matcher will then take these probabilities and convert them into distancesso a high probabilitymeans that pair is very similarso in our feature space they should be close together and have a low distanceif a given pair is nothing like each otherthen the classifier will have assigned a near 0 probability of duplicationin our new distant space these dissimilar pairs should be placed very far apartwith all of these distances we can feed them into an agglomerative clustering algorithm
+
+
+### What is Agglomerative Clustering?
 
 Clustering is an unsupervised machine learning method that aims to group together similar instances. Clustering algorithms will consider some form of similarity/dissimilarity between records to decide how to group them. Lithodupe's Matcher takes in duplication probabilities as a measure of similarity between all records and uses a clustering algorithm to group duplicates.
 
-### Clustering Process
-Al clustering methodworks in two stepsfirst of all it gets all of the blocks from the blockerrecalled that each block containspotential duplicates and together all the blocks will ideallyat some point block every duplicate togetherhowever in each block there are many records that are not duplicates as wellhence the need for the classifierthe matcher will iterate through each blockand cluster each blockthis means it will ask the classifier2try to process and analyse every single pairevery possible pair within each blockit will need to assign a probability of duplication to every pair in each blockthe matcher will then take these probabilities and convert them into distancesso a high probabilitymeans that pair is very similarso in our feature space they should be close together and have a low distanceif a given pair is nothing like each otherthen the classifier will have assigned a near 0 probability of duplicationin our new distant space these dissimilar pairs should be placed very far apartwith all of these distances we can feed them into an agglomerative clustering algorithmthis is an algorithmthat is explained in this sectionthe agglomerative clustering algorithmis able to predict where clusters of duplicates appearin the given block using the distances between pairsas a way to measure similarityat the end of clusteringthe block has been divided into disjoint setswhere each set is a cluster of duplicatesOKsowe do one round of clustering on all of the blocking learners blocksso the problem isthat syncs the blockssince a single record can be contained in many of the blocking learners blocks since it has many different predicates and rules for blockingthis means that each record can also appear in many different clustersthis is a problemSo what we do is we merge clusters together that contain any duplicatethat contain anyof the same recordssee exampleOKso now we've got these larger merged clustersbut againthe classifier should evaluate these new clusters to see if all of the pairs in there are all duplicate or notso we take each of these new blocks merged clustersand rerun the clustering algorithm on themthis gives us a final clusteringwhich is a disjoint partitioning of the original data setand ideally has placed the data into clustersof duplicate records
 
-There are two issues, one is that a cluster can be a subset of another cluster and another is grouping duplicates. **Connected components graph algorithm** is implemented to handle both of them.
+this is an algorithmthat is explained in this sectionthe agglomerative clustering algorithmis able to predict where clusters of duplicates appearin the given block using the distances between pairsas a way to measure similarityat the end of clustering
 
-### How to Convert a Probability into a Distance?
-
-
-### Agglomerative Clustering
-
-
-### Connected Components
+### What are Connected Components?
 
 
 # Example Usage
@@ -119,6 +143,7 @@ a(a+1)(D-d) / (x+a) + d - a(D-d)
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[Deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
 [Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
