@@ -13,9 +13,11 @@ Lithodupe is utilised in two main workflows:
 
 1. **Learning:** Lithodupe is trained one time on a specific data schema. This process involves a human expert working with Lithodupe to provide labels to pairs of records. The results of the learning process is a trained system that is ready to deduplicate.
 
-2. **Deduplicating:** This process cannot be undertaken without having first completed the learning process. Deduplication involves pointing Lithodupe to a dataset with the same schema as that seen during learning. The dataset is deduplicated and saved.
+2. **Deduplication:** This process cannot be undertaken without having first completed the learning process. Deduplication involves pointing Lithodupe to a dataset with the same schema as that seen during learning. The dataset is deduplicated and saved.
 
 ### What's the Main Idea?
+Lithodupe rests on two foundational components: the [Blocker] and the [Classifier]. The Blocker is efficient but heavy-handed: it groups all records into "blocks" that share common characteristics - meaning that each block may contain some duplicates. The Classifier then goes through each block with a fine-toothed comb and analyses each pair of records carefully; it will assign a probability of duplication to each pair. These probabilities are passed to higher-level components (the [Matcher] and [Deduper]) that make the final call on which records are duplicate.
+
 <p align="center"> 
 <img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/func_blocker.PNG" width="15%" align='center'>
 <img alt="Line" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="8%" align='center'>
@@ -94,6 +96,7 @@ Matcher interaction with trained Blocker and Classifier
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[Deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
 [Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
