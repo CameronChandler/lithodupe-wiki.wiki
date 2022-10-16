@@ -14,7 +14,7 @@ The problem is that there are duplicates in some of Lithodat's data packages. Th
 
 The key challenges with this deduplication problem are multi-faceted:
 - There are many ways that duplication can arise - this leads to duplication taking many forms such that simple rules cannot adequately catch everything
-- Duplicates are rare: Only a tiny fraction ( $\ll 0.01%$ ) of randomly sampled pairs are duplicate. This creates a large class imbalance problem.
+- Duplicates are rare: Only a tiny fraction ( $\ll 0.01\%$ ) of randomly sampled pairs are duplicate. This creates a large class imbalance problem.
 - It is intractable to attempt to make all pairwise comparisons.
 
 # Why Machine Learning?
