@@ -10,9 +10,9 @@ To generate a unique row we:
 
 1. **Generate Longitude and Latitude coordinates:** These were sampled independently from uniform distributions $U(-180, 180)$ and $U(-90, 90)$ respectively.
 
-2. **Generate the 10 text values:** The length of column $i$ ($i\in\{1,...,9\}$) is sampled from Poisson distributions of mean $2+2i$. Sample name was generated with a mean of 7. Using this given length, characters were then uniformly sampled from "a-z", "A-Z", "0-9" and "-/ ".
+2. **Generate the 10 text values:** The length of column $i$ ( $i\in\{1,...,9\}$ ) is sampled from Poisson distributions of mean $2+2i$. Sample name was generated with a mean of 7. Using this given length, characters were then uniformly sampled from "a-z", "A-Z", "0-9" and "-/ ".
 
-3. **Generate the 100 numeric values:** For columns $i$ ($i \in \{1, ..., 100\}$), $X_i$ was sampled from an Exponential distribution with mean $99/[199-x]$, and $Y_i$ was sampled from the uniform distribution $U(0, 50)$. The final value for each column is then $Z_i = 10^(X_i-2) + Y_i$
+3. **Generate the 100 numeric values:** For columns $i$ ( $i \in \{1, ..., 100\}$ ), $X_i$ was sampled from an Exponential distribution with mean $99/[199-x]$, and $Y_i$ was sampled from the uniform distribution $U(0, 50)$. The final value for each column is then $Z_i = 10^(X_i-2) + Y_i$
 
 <p align="center"> 
 <img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table1.PNG" width="65%">
