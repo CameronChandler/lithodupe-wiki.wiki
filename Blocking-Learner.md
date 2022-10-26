@@ -86,8 +86,6 @@ Perfect blocks would exactly group together all duplicates and never block non-d
 
 At the same time, we want small blocks to reduce the number of pairs the the Classifier must compare. This introduces two conflicting goals: Large blocks are necessary to capture more duplicates, but enormous blocks will make Lithodupe unbearably slow. Likewise small blocks make a fast system, but tiny blocks will miss many duplicates.
 
-DIAGRAM table of successful blocking. Maybe a couple non-distinct. One pair and one triple dupe
-
 ### How to Choose the Best Blocking Rules?
 The Blocking Learner will generate every possible blocking so that it can accurately evaluate which [predicates] to choose. During this process the Blocker immediately disqualifies predicates that create too large blocks as these will make Lithodupe too slow.
 
@@ -153,11 +151,12 @@ blocker.load(file_paths)
 
 # Future Work
 
-What improvements are left to make?
+### Improve Default Predicate Selection
+The default predicates are designed to enforce sensible initial choices for predicates. However, it is possible that these predicates will create large, inefficient blocks, particularly for large datasets. A better implementation would allow for these default predicates to be replaced with more efficient predicates. [[Disjunctive predicates|https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates#disjunctive-predicates]] are likely required for such cases.
 
-Currently `fit` does not account for the default predicates covering some of the duplicates -> This means fit tries to find predicates to cover duplicates that are already covered. This is not desired behaviour but has not been fixed.
+### Improve Fit Method
+Currently the `fit` method greedily picks predicates that cover the most duplicate pairs. There are likely simple heuristics that can give far better results. It may also be beneficial to consider minimising the number of non-duplicates blocked together to ensure faster performance in both training and deduplication.
 
-Default predicates are not the best. Consider massive dataset of 100,000,000 records. We are forcing certain blocks which may be intractable. Disjunctive blocking is likely required for such circumstances.
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
