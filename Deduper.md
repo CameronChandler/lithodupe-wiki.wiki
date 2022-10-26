@@ -48,12 +48,6 @@ The Deduper does not perform any computationally exhaustive tasks itself, instea
 ### How to Choose the Surviving Record?
 The Deduper's main functionality is to take cluster from the [Matcher] and pick a surviving record that acts as a representative for the entire cluster of duplicate data. A very simple method is currently implemented for this task: the row with the most data is picked as the survivor (being the record with the least amount of missing data). This is because we wish to retain as much information as possible.
 
-This method may be overly simplistic as some columns such as longitude and latitude are clearly more important than others. This means that a weighted sum could be taken to score each record. Consider the following example where "Longitude not nan" means that the Longitude value is not missing etc.
-
-$$\text{Survivor Score }= 10\times\text{Longitude not nan} + 10\times \text{Latitude not nan} + 1\times \text{li ppm not nan} + 2\times \text{au ppm not nan} + \cdots$$
-
-Although this hardcoded formula is likely to yield slightly better results, nothing like it has been implemented thus far to ensure that Lithodupe is robust to any kind of incoming dataset.
-
 ### Why not Merge Records Instead of Picking a Survivor?
 Merging records is an independent problem that Lithodupe was never aimed to solve. This isn't to say that it could be integrated into the system, however it is a dangerous task. Consider the case where the Matcher mistakenly clusters records that are not actually duplicate. Merging these records could produce entirely nonsensical results representing samples that could never exist in reality.
 
@@ -79,7 +73,12 @@ Deduplicate Data
 
 # Future Work
 
-What improvements are left to make?
+### Improved Survivor Selection
+The current method may be overly simplistic as some columns such as longitude and latitude are clearly more important than others. This means that a weighted sum could be taken to score each record. Consider the following example where "Longitude not nan" means that the Longitude value is not missing etc.
+
+$$\text{Survivor Score }= 10\times\text{Longitude not nan} + 10\times \text{Latitude not nan} + 1\times \text{li ppm not nan} + 2\times \text{au ppm not nan} + \cdots$$
+
+Although this hardcoded formula is likely to yield slightly better results, nothing like it has been implemented thus far to ensure that Lithodupe is robust to any data schema.
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
