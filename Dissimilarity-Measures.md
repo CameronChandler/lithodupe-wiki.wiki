@@ -119,7 +119,7 @@ dtype: float64
 The only string similarity currently in place is the `StringLengthDifference`: A relatively weak measure of dissimilarity as it makes no attempt to account for the characters contained within the text. Originally, the Levenshtein Distance was used to fill this gap and measure the "edit distance" between two words. An edit could be the addition, deletion or change of a character. "Basalt" $\rightarrow$ "basalt" is distance 1, as is "Basalt" $\rightarrow$ "asalt". This measure yields highly accurate and intuitive measures of dissimilarity between any two strings, however, was extremely slow to compute. It could be up to 1000x slower, and even worse for longer strings. Once possible way to bring this high quality measure back could be to calculate the Levenshtein distance for the first 10 characters of each string.
 
 ### Other String Dissimilarity Measures
-Bloom Filter
+There are many other string dissimilarity measures that are quite efficient that could be implemented. One such method could be using cosine similarity: Text values to be compared are converted into integer vectors of character counts, normalised, and then the cosine between these vectors represents a measure of dissimilarity. Other measures include the [[Dice Coefficient|https://en.wikipedia.org/wiki/S%C3%B8rensen%E2%80%93Dice_coefficient]] and [[Jaccard Index|https://en.wikipedia.org/wiki/Jaccard_index]] methods.
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
