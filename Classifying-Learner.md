@@ -92,8 +92,8 @@ Note that the model learns the weights ( $\beta$ ) during training. This Total D
 The word "regularised" indicates that a **penalty** is applied to the model to help avoid **overfitting** **Overfitting** is when a model fits too strongly to the training data, so strongly that it fails to make good predictions. A classic example of overfitting is given below where a model can fit well to given data points, but will not perform well on future predictions. 
 
 <p align="center"> 
-<img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/overfit1.PNG" width="49%">
-<img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/overfit2.PNG" width="49%">
+<img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/overfit1.png" width="49%">
+<img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/overfit2.png" width="49%">
 </p>
 
 
