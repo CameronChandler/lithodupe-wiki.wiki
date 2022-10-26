@@ -87,9 +87,13 @@ data.data_types = data_types
 
 # Future Work
 
+### Refactor
+
 It is suspected that the Data class could be completely refactored out of the system architecture. Perhaps a simpler design would instead assert data types at reading time, and then pass a `data_frame` with set `data_types` around the system. This method may require more care to ensure that the `data_types` stay consistent, and would possibly be messier than the current design if `data_types` had to be passed as a separate object to the `data_frame`.
 
-Incorrect data type assertion issue - Perhaps user can specify data types through Lithodupe in advance -> This is already possible through coding, just pass `data_types` in to `Data`
+### Improve Data Assertion
+
+There is a possibility of critical errors as a result of incorrect data type assertions as discussed in [Loading Data](#loading-data). One solution is just to allow the user to specify data types through Lithodupe in advance. This is already possible through the code constructs: Simply pass a dictionary of `data_types` into `Data`.
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
