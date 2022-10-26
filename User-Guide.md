@@ -8,20 +8,18 @@ Lithodupe requires Python Version 3.9 or later. Download and install the correct
 
 ### 2. Download Lithodupe from GitHub
 
-Lithodupe's code is stored on Lithodat's private GitHub repository that can be accessed [[here|https://github.com/lithodat-pty-ltd/lithodupe]] (if you have permission).
-
 Download the code as a zip file, unzip it locally and place library in whichever file directory you like.
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/github.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/github.PNG" width="80%">
 </p>
 
 ### 3. Install Lithodupe's Dependencies
 
-**If using Windows:** Double click on the lithodupe folder to open it. The folder may be instead called "lithodupe-main"
+**3a) If using Windows:** Double click on the lithodupe folder to open it. The folder may be instead called "lithodupe-main"
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/open folder.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/open folder.PNG" width="25%">
 </p>
 
 Now inside of the lithodupe folder, click on the navigation bar and type `cmd`. Hit enter to open up a terminal
@@ -30,16 +28,16 @@ Now inside of the lithodupe folder, click on the navigation bar and type `cmd`. 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/cmd.PNG" width="40%">
 </p>
 
-**If using Mac:** Right click on the lithodupe folder and open a "New terminal at Folder"
+**3a) If using Mac:** Right click on the lithodupe folder and open a "New terminal at Folder"
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/open terminal mac.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/open terminal mac.PNG" width="60%">
 </p>
 
-**Then for either OS:** Type `pip3 install -r requirements.txt` to install all of Lithodupe's dependencies.
+**3b) Then for either OS:** Type `pip3 install -r requirements.txt` to install all of Lithodupe's dependencies.
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/requirements.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/requirements.PNG" width="70%">
 </p>
 
 You're now ready to train and deduplicate with Lithodupe!
@@ -50,13 +48,13 @@ You're now ready to train and deduplicate with Lithodupe!
 Opening the terminal from inside the lithodupe folder once more, type `python3 lithodupe/lithodupe_learn.py` or `python lithodupe/lithodupe_learn.py` if that doesn't work.
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/learn1.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/learn1.PNG" width="60%">
 </p>
 
 GUI sections
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/learn gui.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/learn gui.PNG" width="70%">
 </p>
 
 Choose file
