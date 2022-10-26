@@ -1,3 +1,7 @@
+<p align="center"> 
+<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Lithodupe_white.png" width="9%" align='center'>
+</p>
+
 # Lithodupe
 * [Home][home]
 * [User Guide][user guide]
