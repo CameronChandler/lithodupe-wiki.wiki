@@ -3,19 +3,19 @@ Lithodupe's performance can be measured by a few key metrics: How many duplicate
 # Generating Artificial Data
 
 <p align="center"> 
-<img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table1.png" width="49%">
+<img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table1.PNG" width="49%">
 </p>
 
 <p align="center"> 
-<img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table2.png" width="49%">
+<img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table2.PNG" width="49%">
 </p>
 
 <p align="center"> 
-<img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table3.png" width="49%">
+<img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table3.PNG" width="49%">
 </p>
 
 <p align="center"> 
-<img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table4.png" width="49%">
+<img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table4.PNG" width="49%">
 </p>
 
 
