@@ -88,47 +88,56 @@ Now the data is loaded, Lithodupe is ready to work with you! There are only thre
 
 So during training, **how do you know which label to give?** Lithodupe relies on the human expert giving perfectly accurate labels, so please take your time when labelling.
 
-If you believe that the two records presented represent the exact same analysis conducted on the exact same sample, then please select "Duplicate". If you believe that the two records represent two different samples, or two different analyses conducted on the same sample, then please selected "Not Duplicate". If you are unsure to the point that you are not confident in either option, please select "Unsure". 
+If you believe that the two records presented represent **the exact same analysis** conducted on **the exact same sample**, then please select **"Duplicate"**. If you believe that the two records represent **two different samples**, or **two different analyses** conducted on the same sample, then please selected **"Not Duplicate"**. If you are unsure to the point that you are not confident in either option, please select "Unsure". 
 
-Note that these edge cases where the expert struggles to determine duplication are likely the most valuable records to label for the system - so please do your best to spend time analysing the records to determine if they are duplicate. However, it is always better to click "Unsure" than incorrectly clicking the other two. Lithodupe will discard pairs that are labelled "Unsure" and not learn anything from it.
+Note that these edge cases where the expert struggles to determine duplication are likely **the most valuable records to label** for the system - so please do your best to spend time analysing the records to determine if they are duplicate. However, it is always better to click "Unsure" than incorrectly clicking the other two. Lithodupe will discard pairs that are labelled "Unsure" and not learn anything from it.
 
 Features that can help identify duplication include checking if sample names and long/lat coordinates are identical or nearly identical, and checking if the majority of numeric columns identical (to a certain level of precision). Lithodupe will highlight exact duplicate values in red (see rock_name = "basalt" in the screenshot below).
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/data loaded.PNG" width="70%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/data loaded.PNG" width="80%">
 </p>
 
-Recalculating Disagreement Set
+Every ten pairs presented, Lithodupe will take some time to come up with even better pairs to present to the human. It will say "Recalculating Disagreement Set to find better pairs to label". This process can take between 5-30s depending on the size of the training dataset. See [[Active Learner - Supplementing Unlabelled Pairs|https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner#why-supplement-unlabelled_pairs]] for more information.
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Recalculating.PNG" width="70%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Recalculating.PNG" width="90%">
 </p>
 
-### When to stop?
+### 5. Finishing Training
+When should the expert stop training? A single number cannot be given here as it is dependent on how complex the training set and deduplication scenarios are. However, anecdotally it appears that a minimum of 10 duplicate labels and 50 not-duplicate labels should be given to train a quality model. More is always better, but remember that Lithodupe is designed to save expert time.
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/stop.PNG" width="60%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/stop.PNG" width="50%">
 </p>
 
-Close window
+When the expert concludes training, they should press "Save/Quit" which will save the model and close the window.
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/closing.PNG" width="60%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/closing.PNG" width="50%">
 </p>
 
 ### Training Results
+
+After training, you can look at the `save` folder to see what has been created.
 
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save folder.PNG" width="25%">
 </p>
 
+Inside of `save/data` there is now `data_types.pkl` which contains the type of each column in the training data (text or number). This is used during deduplication to determine the data types of new data.
+
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save1.PNG" width="30%">
 </p>
 
+`save/labels` now contains a timestamped csv of all the given labels for record-keeping purposes.
+
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save2.PNG" width="30%">
 </p>
+
+The trained models and `lithodupe.log` file is saved into `save/model`. The models are used to deduplicate data.
 
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save3.PNG" width="30%">
@@ -136,22 +145,32 @@ Close window
 
 ### An aside: Working with other Data Schemas
 
+To use Lithodupe on multiple data schemas, it is important to train and deduplicate with a different [Classifier], [Blocker] and data types. That is because a model trained on one data schema cannot be used to deduplicate data of a different schema. In order to train on a new schema, new filenames must be given to the `classifying_learner`, `blocking_learner` and `data_types` in the `lithodupe/config.yml` file. This configuration file is used for both training and deduplicating, so must be used consistently across both processes also.
+
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/schema2.PNG" width="70%">
 </p>
 
 # Deduplicating Data
 
+Given a trained model for a data schema, Lithodupe can deduplicate any new data of the same schema.
+
+### 1. Specifying Data Location
+
+To tell Lithodupe which csv file (of the same format as the training data) that you would like to deduplicate, you must give the file location in the `lithodupe/config.yml` file. Note that the `../` tells Lithodupe to look one folder further up the file structure hierarchy.
+
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/config.PNG" width="70%">
 </p>
 
+Once more opening the command prompt in the lithodupe folder, the deduplication process begins by typing `python lithodupe/lithodupe_dedupe.py`.
+
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/clustering.PNG" width="80%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/clustering.PNG" width="90%">
 </p>
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/completed.PNG" width="80%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/completed.PNG" width="90%">
 </p>
 
 <p align="center"> 
