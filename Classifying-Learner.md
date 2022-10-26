@@ -89,15 +89,14 @@ Note that the model learns the weights ( $\beta$ ) during training. This Total D
 <img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/dissim2prob.PNG" width="60%">
 </p>
 
-The word "regularised" indicates that a **penalty** is applied to the model to help avoid **overfitting** **Overfitting** is when a model fits too strongly to the training data, so strongly that it fails to make good predictions. A classic example of overfitting is given below where a model can fit well to given data points, but will not perform well on future predictions. 
+The word "regularised" indicates that a **penalty** is applied to the model to help avoid **overfitting** **Overfitting** is when a model fits too strongly to the training data, so strongly that it fails to make good predictions. A classic example of overfitting is given on the right below where a model can fit well to given data points, but will not perform well on future predictions. 
 
 <p align="center"> 
 <img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/overfit1.png" width="40%">
 <img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/overfit2.png" width="40%">
 </p>
 
-
-To avoid overfitting we can apply a complexity **penalty**, thus encouraging simpler models. In Lithodupe overfitting can pose a large problem. Because there are so many variables the Logistic Regression is prone to pick up spurious relationships in the training data and make bad future predictions. The added regularisation penalty should help avoid this and ensure that predictions are robust.
+To avoid overfitting we can apply a complexity **penalty**, thus encouraging simpler models. In Lithodupe overfitting can pose a large problem. Because there are so many variables the Logistic Regression is prone to pick up spurious relationships in the training data and make bad future predictions. The added regularisation penalty should help avoid this and ensure that predictions are robust. With regularisation, the simpler model on the left above can be attained.
 
 ### Why Use Regularised Logistic Regression?
 - Logistic Regression is a very simple and **interpretable** model. This means that we can look directly at the coefficients of the model to see how it works. For example, the weight associated with the long-lat distance feature should be negative to indicate that greater distances decrease the probability of duplication. If it was positive then this indicates a problem with the labelling or training procedure.
