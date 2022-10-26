@@ -51,31 +51,36 @@ Opening the terminal from inside the lithodupe folder once more, type `python3 l
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/learn1.PNG" width="60%">
 </p>
 
-GUI sections
+### 2. Choose Training Data
+This will open the Graphical User Interface ([GUI]) for training. Click "Choose a File" to get started.
 
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/learn gui.PNG" width="70%">
 </p>
 
-Choose file
+This will open a prompt box where you can select any csv as your training data. Larger training data will improve quality of training, but may be slightly slower. Lithodupe has been regularly tested with training sets with 1,000,000 rows with no issues. The training data should have a header row of column names, and each row should correspond to the record of one sample. The training data must also have the exact same column names as the data to be deduplicated. It's not a problem if the training data and data to be deduplicated are the same file - in fact this is likely to give better results. Click "open" to confirm your choice of training data. 
 
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/choose file.PNG" width="70%">
 </p>
 
-Says ready to start
+### 3. Load Training Data
+Now the training data has been chosen, click "Start" to load the data and begin training
 
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/chosen file.PNG" width="60%">
 </p>
 
-Click start, loading data, building predicates
+The training data must be loaded into Python which can be an inherently slow process depending on the data size. For a dataset of 1,000,000 rows this may take between 30s to a minute. Do not fret, this is a limitation of Python that Lithodupe has merely inherited.
+
+After the data is loaded you will see it "Building Predicates". This is simply Lithodupe constructing some large data structures that will improve the quality of training, and this should not take as long as loading the data in the first place. See [Predicates] for more information.
 
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/loading data.PNG" width="60%">
 </p>
 
-### Training
+### 4. Training
+Now the data is loaded
 Ready to train - How to know which button to press
 
 <p align="center"> 
