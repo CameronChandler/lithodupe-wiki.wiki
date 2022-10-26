@@ -1,5 +1,5 @@
 <p align="left"> 
-<img alt="Dissimilarity Measures" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/dissimilarity_measures.png" width="10%">
+<img alt="Dissimilarity Measures" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/dissimilarity_measures2.PNG" width="10%">
 </p>
 
 The Dissimilarity Measures perform feature engineering to provide the [Classifier] with quality information to make predictions.
