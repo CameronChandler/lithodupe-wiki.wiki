@@ -29,7 +29,3 @@
 [matcher]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Matcher
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
 [classifyinglearner]:https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
-
-<p align="left"> 
-<img alt="Logo" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Lithodupe_white.png" width="15%" align='center'>
-</p>
