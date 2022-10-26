@@ -2,7 +2,7 @@
 <img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/blocker.png" width="10%">
 </p>
 
-The Blocking Learner (or blocker) enables Lithodupe to scale to datasets of any size. It blocks records with shared features that the [Classifier] can then perform a more fine-grained analysis on.
+The Blocking Learner (or blocker) enables Lithodupe's runtime to scale linearly with the size of the dataset. It blocks records with shared features that the [Classifier] can then perform a more fine-grained analysis on.
 
 # Contents
 - [Overview](#overview)
@@ -13,15 +13,19 @@ The Blocking Learner (or blocker) enables Lithodupe to scale to datasets of any 
 
 # Overview
 
-During training the Blocking Learner aims to find a minimal set of rules by which it groups (blocks) the training data. Each rule is enacted by a [Predicate] and corresponds to one disjoint partitioning of the data (into blocks). This means that with many different rules, there will be many disjoint partitionings which when pooled together create many overlapping blocks.
+During training the Blocking Learner aims to find a minimal set of rules by which it groups (blocks) the training data. Each rule is enacted by a [Predicate] and corresponds to one disjoint partitioning of the data (into blocks). This means that with many different rules, there will be many disjoint partitionings which when pooled together create many overlapping blocks. Below we see a dataset of shapes that are blocked by two predicates: colour and type.
+
+<p align="center"> 
+<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/blocks.PNG" width="40%">
+</p>
+
+It is computationally intractable for the [Classifier] to make predictions for all possible pairs of data in a given dataset. However, it can make predictions for all possible pairs in smaller blocks of data. This is the primary motivation for blocking. (For more details see [Why Block the Data?](#why-block-the-data))
 
 <p align="center"> 
 <img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker.png" width="39%">
 <img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="5%">
 <img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker2.png" width="39%">
 </p>
-
-It is computationally intractable for the [Classifier] to make predictions for all possible pairs of data in a given dataset. However, it can make predictions for all possible pairs in smaller blocks of data. This is the primary motivation for blocking. (For more details see [Why Block the Data?](#why-block-the-data))
 
 During deduplication the [Matcher] gets all of the unique blocks from the Blocker and forms clusters of duplicates from these blocks. Therefore each block ideally contains potential duplicates.
 
