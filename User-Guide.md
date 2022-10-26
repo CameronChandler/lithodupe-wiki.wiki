@@ -117,7 +117,7 @@ When the expert concludes training, they should press "Save/Quit" which will sav
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/closing.PNG" width="50%">
 </p>
 
-### Training Results
+### 6. Training Output
 
 After training, you can look at the `save` folder to see what has been created.
 
@@ -163,6 +163,8 @@ To tell Lithodupe which csv file (of the same format as the training data) that 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/config.PNG" width="70%">
 </p>
 
+### 2. Performing Deduplication
+
 Once more opening the command prompt in the lithodupe folder, the deduplication process begins by typing `python lithodupe/lithodupe_dedupe.py`.
 
 After loading the dataset into memory (which may take 30s-1min for larger datasets of 100k-1M rows), Lithodupe will immediately begin clustering similar records. See the [Matcher] for more information.
@@ -176,6 +178,8 @@ The Matcher requires a second round of clustering to yield sets of duplicate rec
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/completed.PNG" width="90%">
 </p>
+
+### 3. Deduplication Output
 
 After deduplication, `save/data` now has two new timestamped csv files. `data_output` will contain the clean, deduplicated data in its original format. Meanwhile, the data that was dropped is found in the `dropped_output` file. All of the original records will be found in one and only one of these two files.
 
@@ -200,6 +204,7 @@ Lithodupe will also log key actions during training and deduplication. Here we c
 # Limitations
 must contain latitude, longitude, sample_name
 Training over 100 samples (begins to slow down on fitting time -> haven't pinned down why this is)
+Runtime probably not scalable, but chunking idea?
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
