@@ -13,10 +13,10 @@ The Blocking Learner (or blocker) enables Lithodupe's runtime to scale linearly 
 
 # Overview
 
-During training the Blocking Learner aims to find a minimal set of rules by which it groups (blocks) the training data. Each rule is enacted by a [Predicate] and corresponds to one disjoint partitioning of the data (into blocks). This means that with many different rules, there will be many disjoint partitionings which when pooled together create many overlapping blocks. Below we see a dataset of shapes that are blocked by two predicates: colour and type.
+During training the Blocking Learner aims to find a minimal set of rules by which it groups (blocks) the training data. Each rule is enacted by a [Predicate] and corresponds to one disjoint partitioning of the data (into blocks). Below we see a dataset of shapes that are blocked by two predicates: colour and type. Note that each predicate creates a disjoint partitioning of the data, but the blocks from different predicates can overlap. A geologically-related example could be blocking records that share long-lat coordinates, and also blocking data that share sample names.
 
 <p align="center"> 
-<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/blocks.PNG" width="40%">
+<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/blocks.PNG" width="35%">
 </p>
 
 It is computationally intractable for the [Classifier] to make predictions for all possible pairs of data in a given dataset. However, it can make predictions for all possible pairs in smaller blocks of data. This is the primary motivation for blocking. (For more details see [Why Block the Data?](#why-block-the-data))
@@ -79,16 +79,12 @@ So what's the alternative? In the aforementioned 500 billion comparisons there a
 
 Now let's consider the hypothetical performance of this method. Consider a dataset made up of $10,000$ clusters of duplicates (each cluster being $100$ records). This dataset has $1,000,000$ ( $10,000 \times 100$ ) records as before, but we can now try blocking it before the Classifier makes predictions. Supposing that blocking was perfectly discriminatory, we now have $10,000$ blocks for the Classifier to check out. Therefore the Classifier makes $10,000 \times 100 \times 99 / 2 \approx 50,000,000$ comparisons all up: 0.01% of the 500 billion from before. In practice blocks tend to be much smaller which further improves performance.
 
-In summary, blocking permits Lithodupe to scale roughly linearly with the size of the data rather than quickly exploding into the realm of computational intractability. 
-
-LINK to performance experimental results
+In summary, blocking permits Lithodupe to scale roughly linearly with the size of the data rather than quickly exploding into the realm of computational intractability. See [[Experimental Runtime Results|https://github.com/CameronChandler/lithodupe-wiki/wiki/performance#experiment-3-how-long-will-this-take]].
 
 ### What Makes a Good Block?
-In a perfect world the Blocking Learner's blocks would exactly block together each set of duplicates and never block data that was not duplicate. Unfortunately the Blocker uses very simple [predicate] rules in order to block records in order to fast. 
+Perfect blocks would exactly group together all duplicates and never block non-duplicates. The Blocker instead uses fast and simple [predicate] rough rules to block records. In practice the most important measure of a block's quality is duplicate coverage. Ideally, all duplicates of the same record will at some point be blocked together such that the [Classifier] can detect the duplication. Having many non-duplicate records also blocked is not a problem as the Classifier should separate them out.
 
-In practice the most important measure of a block's quality is duplicate coverage. Ideally, all duplicates of the same record will at some point be blocked together. This then allows the [Classifier] to perform its job and detect the duplication. Having many non-duplicate records also blocked in is less of a concern.
-
-At the same time, we want small blocks to reduce the number of pairs the the classifier must compare. This introduces two conflicting goals. Large blocks are necessary to capture all duplicates into the same blocks, but too large blocks will make  Lithodupe unbearably slow. Balance is required here. Small blocks make a fast system, but too small blocks will miss many duplicates.
+At the same time, we want small blocks to reduce the number of pairs the the Classifier must compare. This introduces two conflicting goals: Large blocks are necessary to capture more duplicates, but enormous blocks will make Lithodupe unbearably slow. Likewise small blocks make a fast system, but tiny blocks will miss many duplicates.
 
 DIAGRAM table of successful blocking. Maybe a couple non-distinct. One pair and one triple dupe
 
