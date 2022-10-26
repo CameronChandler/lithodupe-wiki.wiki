@@ -85,7 +85,9 @@ $$\text{Total Dissimilarity }=x_0\beta_0 + x_1\beta_1 + \cdots + x_n\beta_n = \s
 
 Note that the model learns the weights ( $\beta$ ) during training. This Total Dissimilarity can now be converted directly into a predicted probability of duplication. High dissimilarities indicate a low probability of duplication, low dissimilarities indicate high probabilities of duplication (read more at [[Wikipedia|https://en.wikipedia.org/wiki/Logistic_regression]]).
 
-DIAGRAM from slides
+<p align="center"> 
+<img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/dissim2prob.PNG" width="60%">
+</p>
 
 The word "regularised" indicates that a **penalty** is applied to the model to help avoid **overfitting** **Overfitting** is when a model fits too strongly to the training data, so strongly that it fails to make good predictions. A classic example of overfitting is given below where a model can fit well to given data points, but will not perform well on future predictions. 
 
