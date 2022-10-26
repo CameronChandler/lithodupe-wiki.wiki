@@ -60,82 +60,82 @@ GUI sections
 Choose file
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/choose file.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/choose file.PNG" width="70%">
 </p>
 
 Says ready to start
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/chosen file.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/chosen file.PNG" width="60%">
 </p>
 
 Click start, loading data, building predicates
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/loading data.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/loading data.PNG" width="60%">
 </p>
 
 ### Training
 Ready to train - How to know which button to press
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/data loaded.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/data loaded.PNG" width="70%">
 </p>
 
 Recalculating Disagreement Set
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Recalculating.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Recalculating.PNG" width="70%">
 </p>
 
 ### When to stop?
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/stop.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/stop.PNG" width="60%">
 </p>
 
 Close window
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/closing.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/closing.PNG" width="60%">
 </p>
 
 ### Training Results
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save folder.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save folder.PNG" width="25%">
 </p>
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save1.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save1.PNG" width="30%">
 </p>
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save2.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save2.PNG" width="30%">
 </p>
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save3.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save3.PNG" width="30%">
 </p>
 
 ### An aside: Working with other Data Schemas
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/schema2.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/schema2.PNG" width="70%">
 </p>
 
 # Deduplicating Data
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/config.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/config.PNG" width="70%">
 </p>
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/clustering.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/clustering.PNG" width="80%">
 </p>
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/completed.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/completed.PNG" width="80%">
 </p>
 
 <p align="center"> 
@@ -143,11 +143,11 @@ Close window
 </p>
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/data out.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/data out.PNG" width="70%">
 </p>
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/log.PNG" width="40%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/log.PNG" width="70%">
 </p>
 
 the GUI initiallyasks the human to choose a file and Start learningthe human can then click on the choose a file buttonlocate the data that they wishto work withand then load that upthey are then prompted to click start eachactivates the active learning processthe human expert is then presented a pair of recordsat a timeand prompted to label this pairas duplicate unsure or not duplicatewhen we say duplicate here we mean that these two records refer to the exact same analysisso this could mean that we have the same sampleanalysed two different timesand this would correspond to not duplicatewe are interested in detecting caseswhere the exact same data is present just in two different forms in multiple different forms multiple different recordsthe human is able to see the number of pairs that they have labelled up the top rightas well as that split into how many times they labelledduplicate and how many distinct records distinct pairs that they have labelledthe humancan modify the font sizenotice side to CameronI just realised this is potentially better off in the user guide section but I will continueand of notethe human can see the data in two formsthey can observe the pair in the terminaland alsoin the table belowthe Tamil only prints rosewhere either recordhad some data present to comparethe table instead shows all columns in the dataeven if most of them have no data in themhave missing data I'm missing datawe recommend that the expert continues to train the modeluntil they have labelled at least 10 duplicates and at least 50 distinct records. Following this these requirementsbeing satisfiedthe human can then press save and quitwhich will save the model according to the location in the configfilethe human is also able to undo the previous label at any point by pressing the undo button
