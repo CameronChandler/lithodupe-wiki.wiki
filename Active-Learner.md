@@ -22,7 +22,7 @@ When training begins the [GUI] is created which instantiates an Active Learner. 
 During the training process, the Active Learner iteratively fits better models as more labels come in, and uses those better models to find better labels to present to the human. This is what makes the learning "active". At each step of the learning process the GUI will pass labels to the Active Learner which then passes the next pair back to the GUI.
 
 <p align="center"> 
-<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Active%20Learning.PNG" width="50%">
+<img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Active%20Learning.PNG" width="60%">
 </p>
 
 A large part of the Active Learner's role is on picking the next pair to present to the human. It will calculate a disagreement set to source pairs from. This set includes all of the pairs that the Blocker and Classifier disagree about. We highlight these pairs as disagreement between these sublearners may represent some uncertainty in the system about how to treat a given pair. The assumption is that when each sublearner is in agreement they are probably right.
@@ -77,8 +77,6 @@ The primary source of this problem is that duplicates are rare. In a hypothetica
 
 The solution? Every 10 pairs presented to the human, the system takes some time to find likely duplicates to present. It uses clustering infrastructure from the deduplication process to achieve this, namely the [Matcher] with the current state of the [Blocker] and [Classifier]. This makes the training process iterative: Initial pairs and labels are used to fit a basic model; the basic model is used to produce higher quality pairs and thus labels; these better labels produce a better model etc.
 
-DIAGRAM of iterative process
-
 ### How to Create a Disagreement Set?
 The disagreement set is a sorted list of pairs that the [Blocker] and [Classifier] disagree on. To construct it, the Active Learner asks for each `unlabelled_pair` if the Blocker blocks them together and the Classifier's probability of duplication. 
 
@@ -88,7 +86,7 @@ Disagreement can occur in two ways:
 
 2. The Blocker never blocks the pair, but the Classifier assigns a duplicate probability >50%
 
-It is slightly disingenuous to pretend that the blocker can give a duplication label for a given pair by checking its blocks, however it appears to be the closest way to measure disagreement. 
+It is slightly disingenuous to pretend that the blocker can give a duplication label for a given pair by checking its blocks, however it acts as a good proxy for measuring disagreement. 
 
 ### How to Sort Disagreement?
 The disagreement set is sorted such that pairs exhibiting the highest level of disagreement are placed first (weighted by the kind of pairs the we need). This is achieved by scoring the disagreement of each pair.
@@ -98,7 +96,18 @@ The disagreement set is sorted such that pairs exhibiting the highest level of d
     - Calculate the `ratio`: number of distinct labels to number of duplicate labels. A high ratio indicates more duplicate labels are needed, a low ratio indicates more distinct labels.
     - Calculate the disagreement as `ratio**2 * classifier_prob`.
 
-DIAGRAM table of calculation examples
+Suppose there have been 5 duplicate labels and 15 distinct labels - the ratio is 15/5 = 3
+
+| Pair | Blocker Label | Classifier Probability | Disagreement Score |
+| ---  | ---           | ---                    | ---                |
+| 1    | Duplicate     | 0.8                    | N/A                |
+| 2    | Duplicate     | 0.3                    | 1 - 0.3 = 0.7      |
+| 3    | Duplicate     | 0.1                    | 1 - 0.1 = 0.9      |
+| 4    | Distinct      | 0.2                    | N/A                |
+| 5    | Distinct      | 0.6                    | 3^2 * 0.6 = 5.4    |
+| 6    | Distinct      | 0.9                    | 3^2 * 0.9 = 8.1    |
+
+Pairs 1 and 4 do not represent disagreement so are not included in the disagreement set. The Active Learner will choose the pair number 6 to present to the human as it has the highest disagreement score
 
 ### How to Pick a Pair for Labelling?
 The Active Learner is responsible for deciding which pair that the human should label next. Luckily the disagreement set is sorted, so the Active Learner can simply present the first pair exhibiting the highest level of disagreement.
