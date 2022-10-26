@@ -1,18 +1,22 @@
 Lithodupe's performance can be measured by a few key metrics: How many duplicates does it detect? How much data does it retain? How long does it take? Unfortunately these questions are difficult to answer without having ground truth. In real datasets, this knowledge is almost impossible to obtain. The solution is to generate a fake dataset such that we know exactly which records are duplicates. Then we can evaluate Lithodupe on this test set.
 
 # Generating Artificial Data
-The goal is to create a large dataset that is particularly challenging for Lithodupe, but that also mimics how real duplication occurs through corruption, omission and even typos.
+The goal is to create a large dataset that is particularly challenging for Lithodupe, but that also mimics how real duplication occurs through corruption, omission and even typos. This section is not of particular importance to read, so please skip to [Experiment 1](#experiment-1-how-much-labelling-is-necessary) if you're not especially curious.
 
 ### 1. Randomly Sample "True" Values
-We must first generate a table of randomly sampled values and duplicate rows here. Longitude and Latitude were included, as well as 10 text columns (including Sample Name) and 100 numeric columns.
+We must first generate a table of randomly sampled values and duplicate rows here. Sample Name, Longitude and Latitude were included, as well as 10 text columns and 100 numeric columns.
 
 To generate a unique row we:
 
 1. **Generate Longitude and Latitude coordinates:** These were sampled independently from uniform distributions $U(-180, 180)$ and $U(-90, 90)$ respectively.
 
-2. **Generate the 10 text values:** The length of column $i$ ( $i\in\{1,...,9\}$ ) is sampled from Poisson distributions of mean $2+2i$. Sample name was generated with a mean of 7. Using this given length, characters were then uniformly sampled from "a-z", "A-Z", "0-9" and "-/ ".
+2. **Generate the text values:** The length of column $i$ ( $i\in\{1,...,10\}$ ) is sampled from Poisson distributions of mean $2+2i$. Sample name was generated with a mean of 7. Using this given length, characters were then uniformly sampled from "a-z", "A-Z", "0-9" and "-/ ".
 
-3. **Generate the 100 numeric values:** For columns $i$ ( $i \in \{1, ..., 100\}$ ), $X_i$ was sampled from an Exponential distribution with mean $99/[199-x]$, and $Y_i$ was sampled from the uniform distribution $U(0, 50)$. The final value for each column is then $Z_i = 10^(X_i-2) + Y_i$
+3. **Generate the 100 numeric values:** For columns $i$ ( $i \in \{1, ..., 100\}$ ), $X_i$ was sampled from an Exponential distribution with mean $99/[199-x]$, and $Y_i$ was sampled from the uniform distribution $U(0, 50)$. The final value for each column is then $Z_i = 10^{(X_i-2)} + Y_i$
+
+Note that each column has been generated with slightly different true underlying distributions to mimic how real data may form.
+
+Once a sample is generated, it is then randomly duplicated anywhere between 0-9 times.
 
 <p align="center"> 
 <img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table1.PNG" width="65%">
@@ -20,11 +24,15 @@ To generate a unique row we:
 
 ### 2. Delete Data
 
+Next, 2/3rds of the text and numeric values are deleted to imitate data either being lost or never recorded.
+
 <p align="center"> 
 <img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table2.PNG" width="65%">
 </p>
 
 ### 3. Resample Data
+
+Of the remaining data, 10% is resampled again using the aforementioned sampling methods. This mimics data corruption where data is mistakenly overwritten with incorrect values.
 
 <p align="center"> 
 <img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table3.PNG" width="65%">
@@ -32,11 +40,15 @@ To generate a unique row we:
 
 ### 4. Add Noise
 
+Noise is added to 75% of the untouched data as if rounding errors or typos have modified the data.
+
+For numeric data, $X$ is sampled from the uniform distribution $U(0, 1)$ and $(10^X - 1)/90$ is added to the value.
+
+For text data, each character has a 5% chance of being deleted, and then a number of characters $N$ is sampled from a binomial distribution `Bin(len(text), p=0.05)`. $N$ random characters are then added at random location in the text.
+
 <p align="center"> 
 <img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table4.PNG" width="65%">
 </p>
-
-
 
 An entirely artificial dataset of 10,000 rows was constructed for testing purposes.
 
