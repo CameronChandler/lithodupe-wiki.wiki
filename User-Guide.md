@@ -68,7 +68,7 @@ This will open a prompt box where you can select any csv as your training data. 
 Now the training data has been chosen, click "Start" to load the data and begin training
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/chosen file.PNG" width="60%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/chosen file.PNG" width="50%">
 </p>
 
 The training data must be loaded into Python which can be an inherently slow process depending on the data size. For a dataset of 1,000,000 rows this may take between 30s to a minute. Do not fret, this is a limitation of Python that Lithodupe has merely inherited.
@@ -76,12 +76,23 @@ The training data must be loaded into Python which can be an inherently slow pro
 After the data is loaded you will see it "Building Predicates". This is simply Lithodupe constructing some large data structures that will improve the quality of training, and this should not take as long as loading the data in the first place. See [Predicates] for more information.
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/loading data.PNG" width="60%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/loading data.PNG" width="50%">
 </p>
 
 ### 4. Training
-Now the data is loaded
-Ready to train - How to know which button to press
+Now the data is loaded, Lithodupe is ready to work with you! There are only three areas to control during training:
+
+- There are three labelling buttons down the bottom
+- The slider can be dragged left or right to adjust the font size of the terminal
+- There is an "Undo" button to remove the last label that was provided
+
+So during training, **how do you know which label to give?** Lithodupe relies on the human expert giving perfectly accurate labels, so please take your time when labelling.
+
+If you believe that the two records presented represent the exact same analysis conducted on the exact same sample, then please select "Duplicate". If you believe that the two records represent two different samples, or two different analyses conducted on the same sample, then please selected "Not Duplicate". If you are unsure to the point that you are not confident in either option, please select "Unsure". 
+
+Note that these edge cases where the expert struggles to determine duplication are likely the most valuable records to label for the system - so please do your best to spend time analysing the records to determine if they are duplicate. However, it is always better to click "Unsure" than incorrectly clicking the other two. Lithodupe will discard pairs that are labelled "Unsure" and not learn anything from it.
+
+Features that can help identify duplication include checking if sample names and long/lat coordinates are identical or nearly identical, and checking if the majority of numeric columns identical (to a certain level of precision). Lithodupe will highlight exact duplicate values in red (see rock_name = "basalt" in the screenshot below).
 
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/data loaded.PNG" width="70%">
