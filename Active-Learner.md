@@ -107,7 +107,7 @@ Suppose there have been 5 duplicate labels and 15 distinct labels - the ratio is
 | 5    | Distinct      | 0.6                    | 3^2 * 0.6 = 5.4    |
 | 6    | Distinct      | 0.9                    | 3^2 * 0.9 = 8.1    |
 
-Pairs 1 and 4 do not represent disagreement so are not included in the disagreement set. The Active Learner will choose the pair number 6 to present to the human as it has the highest disagreement score
+Pairs 1 and 4 do not represent disagreement so are not included in the disagreement set. The Active Learner will preference pair number 6 to present to the expert as it has the highest disagreement score.
 
 ### How to Pick a Pair for Labelling?
 The Active Learner is responsible for deciding which pair that the human should label next. Luckily the disagreement set is sorted, so the Active Learner can simply present the first pair exhibiting the highest level of disagreement.
@@ -168,13 +168,11 @@ active_learner.load(file_paths)
 
 # Future Work
 
-What improvements are left to make?
+### Improve Pair Choice
+There are likely better ways to pick pairs to present to the human. One option may be choosing cases where the classifier gives near 50% predictions. These cases also represent uncertainty in the system. The disagreement score could also be improved by considering the number of times that a particular pair is blocked together rather than the binary outcome of whether or not the pair is ever blocked together.
 
-Refactoring `supplement_unlabelled_pairs`
-
-Better ways to pick pairs to present. What about cases where the classifier gives near 50% predictions?
-
-Blocker disagreement measured by number of times pair is blocked together rather than binary
+### Refactoring
+Code related to the `supplement_unlabelled_pairs` method was a recent addition to the codebase that may require refactoring before further work is done on the Active Learner.
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
