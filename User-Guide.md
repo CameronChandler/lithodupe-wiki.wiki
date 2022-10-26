@@ -1,4 +1,156 @@
+This page does not explain how Lithodupe works, but instead details exactly how to use it.
 
+# Getting Started with Lithodupe
+
+### 1. Install Python
+
+Lithodupe requires Python Version 3.9 or later. Download and install the correct version of Python for your operating system [[here|https://www.python.org/downloads/]].
+
+### 2. Download Lithodupe from GitHub
+
+Lithodupe's code is stored on Lithodat's private GitHub repository that can be accessed [[here|https://github.com/lithodat-pty-ltd/lithodupe]] (if you have permission).
+
+Download the code as a zip file, unzip it locally and place library in whichever file directory you like.
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/github.PNG" width="40%">
+</p>
+
+### 3. Install Lithodupe's Dependencies
+
+**If using Windows:** Double click on the lithodupe folder to open it. The folder may be instead called "lithodupe-main"
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/open folder.PNG" width="40%">
+</p>
+
+Now inside of the lithodupe folder, click on the navigation bar and type `cmd`. Hit enter to open up a terminal
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/cmd.PNG" width="40%">
+</p>
+
+**If using Mac:** Right click on the lithodupe folder and open a "New terminal at Folder"
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/open terminal mac.PNG" width="40%">
+</p>
+
+**Then for either OS:** Type `pip3 install -r requirements.txt` to install all of Lithodupe's dependencies.
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/requirements.PNG" width="40%">
+</p>
+
+You're now ready to train and deduplicate with Lithodupe!
+
+# Training Lithodupe
+
+### 1. Open GUI
+Opening the terminal from inside the lithodupe folder once more, type `python3 lithodupe/lithodupe_learn.py` or `python lithodupe/lithodupe_learn.py` if that doesn't work.
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/learn1.PNG" width="40%">
+</p>
+
+GUI sections
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/learn gui.PNG" width="40%">
+</p>
+
+Choose file
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/choose file.PNG" width="40%">
+</p>
+
+Says ready to start
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/chosen file.PNG" width="40%">
+</p>
+
+Click start, loading data, building predicates
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/loading data.PNG" width="40%">
+</p>
+
+### Training
+Ready to train - How to know which button to press
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/data loaded.PNG" width="40%">
+</p>
+
+Recalculating Disagreement Set
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Recalculating.PNG" width="40%">
+</p>
+
+### When to stop?
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/stop.PNG" width="40%">
+</p>
+
+Close window
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/closing.PNG" width="40%">
+</p>
+
+### Training Results
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save folder.PNG" width="40%">
+</p>
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save1.PNG" width="40%">
+</p>
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save2.PNG" width="40%">
+</p>
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save3.PNG" width="40%">
+</p>
+
+### An aside: Working with other Data Schemas
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/schema2.PNG" width="40%">
+</p>
+
+# Deduplicating Data
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/config.PNG" width="40%">
+</p>
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/clustering.PNG" width="40%">
+</p>
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/completed.PNG" width="40%">
+</p>
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save4.PNG" width="40%">
+</p>
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/data out.PNG" width="40%">
+</p>
+
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/log.PNG" width="40%">
+</p>
 
 the GUI initiallyasks the human to choose a file and Start learningthe human can then click on the choose a file buttonlocate the data that they wishto work withand then load that upthey are then prompted to click start eachactivates the active learning processthe human expert is then presented a pair of recordsat a timeand prompted to label this pairas duplicate unsure or not duplicatewhen we say duplicate here we mean that these two records refer to the exact same analysisso this could mean that we have the same sampleanalysed two different timesand this would correspond to not duplicatewe are interested in detecting caseswhere the exact same data is present just in two different forms in multiple different forms multiple different recordsthe human is able to see the number of pairs that they have labelled up the top rightas well as that split into how many times they labelledduplicate and how many distinct records distinct pairs that they have labelledthe humancan modify the font sizenotice side to CameronI just realised this is potentially better off in the user guide section but I will continueand of notethe human can see the data in two formsthey can observe the pair in the terminaland alsoin the table belowthe Tamil only prints rosewhere either recordhad some data present to comparethe table instead shows all columns in the dataeven if most of them have no data in themhave missing data I'm missing datawe recommend that the expert continues to train the modeluntil they have labelled at least 10 duplicates and at least 50 distinct records. Following this these requirementsbeing satisfiedthe human can then press save and quitwhich will save the model according to the location in the configfilethe human is also able to undo the previous label at any point by pressing the undo button
 
@@ -18,6 +170,7 @@ Training over 100 samples (begins to slow down on fitting time -> haven't pinned
 [data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [Data]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Data
 [deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
+[Deduper]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper
 [Dissimilarity Measures]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Dissimilarity-Measures
 [GUI]: https://github.com/CameronChandler/lithodupe-wiki/wiki/GUI
 [home]: https://github.com/CameronChandler/lithodupe-wiki/wiki
