@@ -7,9 +7,10 @@ The goal is to create a large dataset that is particularly challenging for Litho
 We must first generate a table of randomly sampled values and duplicate rows here. Sample name, Longitude and Latitude were included, as well as 10 text columns and 100 numeric columns.
 
 To generate a unique row we:
-    1. asf
 
-    2. asdf
+1. sadf
+
+2. sadf
 
 <p align="center"> 
 <img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table1.PNG" width="65%">
