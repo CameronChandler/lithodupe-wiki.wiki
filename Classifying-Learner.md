@@ -13,11 +13,10 @@ The Classifying Learner (or classifier) assigns a probability of duplication to 
 
 # Overview
 
-In isolation the classifier solves the classical machine learning problem of binary classification: "Does this instance belong to class 1 or class 2?". 
-In Lithodupe's classifier, each instance corresponds to a pair of records. 
-The dissimilarity across many features are calculated with [Dissimilarity Measures] which are then fed into a [machine learning model](#regularised-logistic-regression). 
-If passed in with labels, the model can be `fit`, otherwise the model can make probabilistic predictions for those pairs of records. 
-Both of these facets are required by the [Active Learner] during training, and only the predictive capabilities are required during deduplication.
+The classifier tackles the classical machine learning problem of binary classification: "Does this instance belong to class 1 or class 2?". 
+In Lithodupe each instance corresponds to a pair of records. 
+Feature dissimilarities are calculated with [Dissimilarity Measures] which are then fed into the [machine learning model](#regularised-logistic-regression). 
+If passed in with labels the model can be `fit`, otherwise the model can make probabilistic predictions for pairs of records. Both of these capabilities are utilised by the [Active Learner] during training, and only the predictive capabilities are required during deduplication.
 
 <p align="center"> 
 <img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_classifier.png" width="39%">
@@ -26,7 +25,11 @@ Both of these facets are required by the [Active Learner] during training, and o
 </p>
 
 In order to perform deduplication, the [Matcher] first gets blocks from the [Blocker], and then asks the Classifier to make predictions for all pairwise comparisons within each block. 
-When making predictions, the Classifier assigns a probability between 0 and 1 that represents how likely the given pair is to be duplicate.
+The Classifier assigns a probability between 0 and 1 that represents how likely a given pair of records is to be duplicate.
+
+<p align="center"> 
+<img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/prediction.png" width="60%">
+</p>
 
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/classifying_learner.py]]
