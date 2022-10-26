@@ -165,33 +165,37 @@ To tell Lithodupe which csv file (of the same format as the training data) that 
 
 Once more opening the command prompt in the lithodupe folder, the deduplication process begins by typing `python lithodupe/lithodupe_dedupe.py`.
 
+After loading the dataset into memory (which may take 30s-1min for larger datasets of 100k-1M rows), Lithodupe will immediately begin clustering similar records. See the [Matcher] for more information.
+
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/clustering.PNG" width="90%">
 </p>
+
+The Matcher requires a second round of clustering to yield sets of duplicate records, which are then deduplicated and saved.
 
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/completed.PNG" width="90%">
 </p>
 
+After deduplication, `save/data` now has two new timestamped csv files. `data_output` will contain the clean, deduplicated data in its original format. Meanwhile, the data that was dropped is found in the `dropped_output` file. All of the original records will be found in one and only one of these two files.
+
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save4.PNG" width="40%">
 </p>
 
-<p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/data out.PNG" width="70%">
-</p>
+On the left here we have a `data_output` file opened in Excel. On the right is a corresponding `dropped_output` file. The `dropped_output` has two additional columns: `SURVIVOR_ID` and `SURVIVOR_SAMPLE_NAME`. For each dropped record these columns indicate the "surviving record" in the `data_output` file. Here we see that the second dropped record has sample_name "rm-52"; It was dropped in favour of record 24 with sample name "rm-56".
 
 <p align="center"> 
-<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/log.PNG" width="70%">
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/data out.PNG" width="80%">
 </p>
 
-the GUI initiallyasks the human to choose a file and Start learningthe human can then click on the choose a file buttonlocate the data that they wishto work withand then load that upthey are then prompted to click start eachactivates the active learning processthe human expert is then presented a pair of recordsat a timeand prompted to label this pairas duplicate unsure or not duplicatewhen we say duplicate here we mean that these two records refer to the exact same analysisso this could mean that we have the same sampleanalysed two different timesand this would correspond to not duplicatewe are interested in detecting caseswhere the exact same data is present just in two different forms in multiple different forms multiple different recordsthe human is able to see the number of pairs that they have labelled up the top rightas well as that split into how many times they labelledduplicate and how many distinct records distinct pairs that they have labelledthe humancan modify the font sizenotice side to CameronI just realised this is potentially better off in the user guide section but I will continueand of notethe human can see the data in two formsthey can observe the pair in the terminaland alsoin the table belowthe Tamil only prints rosewhere either recordhad some data present to comparethe table instead shows all columns in the dataeven if most of them have no data in themhave missing data I'm missing datawe recommend that the expert continues to train the modeluntil they have labelled at least 10 duplicates and at least 50 distinct records. Following this these requirementsbeing satisfiedthe human can then press save and quitwhich will save the model according to the location in the configfilethe human is also able to undo the previous label at any point by pressing the undo button
+# Logging
 
-When to stop training
+Lithodupe will also log key actions during training and deduplication. Here we can see several warnings indicating that not enough duplicates have been labelled to train a quality model.
 
-How to use for new schema?
-
-### Logging
+<p align="center"> 
+<img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/log.PNG" width="80%">
+</p>
 
 # Limitations
 must contain latitude, longitude, sample_name
