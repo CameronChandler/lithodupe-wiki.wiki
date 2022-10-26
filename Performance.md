@@ -1,18 +1,33 @@
 Lithodupe's performance can be measured by a few key metrics: How many duplicates does it detect? How much data does it retain? How long does it take? Unfortunately these questions are difficult to answer without having ground truth. In real datasets, this knowledge is almost impossible to obtain. The solution is to generate a fake dataset such that we know exactly which records are duplicates. Then we can evaluate Lithodupe on this test set.
 
 # Generating Artificial Data
+The goal is to create a large dataset that is particularly challenging for Lithodupe, but that also mimics how real duplication occurs through corruption, omission and even typos.
+
+### 1. Randomly Sample "True" Values
+We must first generate a table of randomly sampled values and duplicate rows here. Sample name, Longitude and Latitude were included, as well as 10 text columns and 100 numeric columns.
+
+To generate a unique row we:
+    1. asf
+
+    2. asdf
 
 <p align="center"> 
 <img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table1.PNG" width="65%">
 </p>
 
+### 2. Delete Data
+
 <p align="center"> 
 <img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table2.PNG" width="65%">
 </p>
 
+### 3. Resample Data
+
 <p align="center"> 
 <img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table3.PNG" width="65%">
 </p>
+
+### 4. Add Noise
 
 <p align="center"> 
 <img alt="Fig1" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/table4.PNG" width="65%">
