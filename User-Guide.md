@@ -187,7 +187,7 @@ After deduplication, `save/data` now has two new timestamped csv files. `data_ou
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save4.PNG" width="40%">
 </p>
 
-On the left here we have a `data_output` file opened in Excel. On the right is a corresponding `dropped_output` file. The `dropped_output` has two additional columns: `SURVIVOR_ID` and `SURVIVOR_SAMPLE_NAME`. For each dropped record these columns indicate the "surviving record" in the `data_output` file. Here we see that the second dropped record has sample_name "rm-52"; It was dropped in favour of record 24 with sample name "rm-56".
+On the left here we have a `data_output` file opened in Excel. On the right is a corresponding `dropped_output` file. The `dropped_output` has two additional columns: `SURVIVOR_INDEX` and `SURVIVOR_SAMPLE_NAME`. For each dropped record these columns indicate the "surviving record" in the `data_output` file. Here we see that the second dropped record has sample_name "rm-52"; It was dropped in favour of record with original index 24 and sample name "rm-56".
 
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/data out.PNG" width="80%">
@@ -202,10 +202,15 @@ Lithodupe will also log key actions during training and deduplication. Here we c
 </p>
 
 # Limitations
-must contain latitude, longitude, sample_name
-Training over 100 samples (begins to slow down on fitting time -> haven't pinned down why this is)
-Runtime probably not scalable, but chunking idea?
 
+A key principle in Lithodupe's design was robustness: Lithodupe should ideally be able to handle any geospatial dataset whether it be geochemistry or geochronology. Unfortunately this is not the case, and key limitations are outlined below:
+
+- **Column dependencies:** Datasets must currently have columns named exactly `sample_name`, `longitude` and `latitude`. Sample Name is used in a default [predicate] of the [Blocker], and the `LongLatPredicate` can only work with the latter two columns defined. This dependency can easily be taken out of the system, but Lithodupe's current performance relies on such predicates.
+
+- **Scalability:** Lithodupe was designed to scale linearly (in terms of runtime) with the number of records in a dataset. However, this still means that it would likely take days of compute to process hundreds of millions of records. No evaluation has been completed to parallelise the system such that it can be run across multiple processors in the cloud for example - though there is nothing to suggest that this can't be done.
+
+- **Memory dependencies:** In a similar vein to scalability, the current implementation of Lithodupe will load the entire dataset into memory during training and deduplication. This cannot scale to datasets of even tens of millions of records. See LINK for a suggested approach of how to tackle these scalability issues.
+ 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
 [Classifier]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Classifying-Learner
