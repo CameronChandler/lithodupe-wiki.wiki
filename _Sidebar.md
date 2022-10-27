@@ -1,5 +1,5 @@
 # Lithodupe
-* [Introduction][home]
+* [Home][home]
 * [User Guide][user guide]
 * [Performance][performance]
 * [How it Works][how it works]
