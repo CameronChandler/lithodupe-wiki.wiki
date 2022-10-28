@@ -49,6 +49,12 @@ The GUI does not perform any computationally exhaustive tasks itself, instead de
 
 # Details
 
+### Anatomy of the GUI
+
+<p align="center"> 
+<img alt="GUI" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/gui%20demo.PNG" width="100%">
+</p>
+
 ### Design Principles
 One of the most important roles of Lithodupe is ensuring that expert knowledge is encoded in a time efficient manner. This is because human time is the most valuable resource, and therefore the bottleneck! For this reason it is very important that interactions with Lithodupe are as accessible as possible. To enable such interactions the GUI has been designed to give experts full control of the interface whilst reducing cognitive load. 
 
@@ -70,7 +76,8 @@ GUI(file_paths)
 
 # Future Work
 
-What improvements are left to make?
+### More Text Colouring
+Currently exact duplicate values are highlighted red in the terminal. It may be useful to highlight other values depending on the degree of similarity, e.g. near identical values could be highlighted orange. This change would further reduce cognitive load on the expert and improve the training experience.
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
