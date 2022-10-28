@@ -57,6 +57,16 @@ This is a screenshot taken during training. Coloured boxes have been overlaid to
 <img alt="GUI" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/gui%20demo.PNG" width="100%">
 </p>
 
+**Header:** The header displays the control buttons. Upon opening the GUI, the user can "Choose a File" and then "Start" training. During training the user can "Save/Quit" to save the model and exit the GUI, or "Undo" the previous label at any time. The header also displays the number of "Pairs" presented, the number of "Duplicate" labels given, and the number of "Distinct" labels given (not duplicate).
+
+**Terminal:** The terminal displays both instructions to the user and also the given pair to be labelled. Red text indicates values that are exactly identical.
+
+**Form:** The form includes a slider that the user can drag left or right to modify the terminal font size.
+
+**Table:** The table allows the user to investigate all values of the two records in more detail. For example, all columns that having all missing values are presented, and users can view all of the text values that may otherwise be truncated in the terminal.
+
+**Footer:** The footer includes the three buttons for the user to label the presented pair of records.
+
 ### Design Principles
 One of the most important roles of Lithodupe is ensuring that expert knowledge is encoded in a time efficient manner. This is because human time is the most valuable resource, and therefore the bottleneck! For this reason it is very important that interactions with Lithodupe are as accessible as possible. To enable such interactions the GUI has been designed to give experts full control of the interface whilst reducing cognitive load. 
 
