@@ -1,7 +1,7 @@
 This page includes items to be aware of and areas to focus on for developers who wish to improve Lithodupe or take ideas from it.
 
 # How to use this Wiki
-At 14k words, this Wiki is certainly not designed to be read all at once. Instead, it serves as a reference for future developers who intend to improve upon the codebase or take ideas from it. The User Guide includes a section on key limitations LINK which may be a good place to first look for improvements to make, otherwise each of the components concludes with a Future Work section. Also note that each component includes examples of how each component can be used.
+At 14k words, this Wiki is certainly not designed to be read all at once. Instead, it serves as a reference for future developers who intend to improve upon the codebase or take ideas from it. The User Guide includes a section on [[key limitations|https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide#limitations]] which may be a good place to first look for improvements to make, otherwise each of the components concludes with a Future Work section. Also note that each component includes examples of how each component can be used.
 
 # About the Code
 
@@ -19,12 +19,28 @@ In `lithodupe/_typing.py` there are two key data types that are defined for use 
 
 # Future Work
 
-### Load labelled data to continue training
+Each component's Wiki page includes a Future Work section outlining where key improvements can be made. The following three suggestions here are quite high level and would involve much more work to implement. This is of course at the benefit of large system performance and utility gains.
 
-### One model per schema etc.
+### Automatic Schema Handling
+At the moment Lithodupe can be used to deduplicate different schemas, but this process can be quite error-prone. If a user does not carefully manage the config file (as outlined [[here|https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide#an-aside-working-with-other-data-schemas]]) then they can easily overwrite pre-trained models or apply the incorrect model to a given schema to crash the system.
 
-### Use for huge datasets
+To reduce human error in system use it is important to take this work out of the human's hands. Instead, the model and data type files could be managed automatically. Since these objects are unique for a given data schema (and therefore unique for a given set of columns), each file name could be made unique by hashing the column structure.
 
+### Continue Training
+Another key limitation is that there is no way to load labels and continue training. This means that retraining must always be done from scratch and cannot be iterative. Labelled data is currently saved during training in preparation to implement this step. Implementing this functionality would allow models of higher quality to be trained as a large collection of labels could be built up over time. This would also allow users to manually find Lithodupe's mistakes and add labels to address these specific cases.
+
+### Use for *really* Big Data
+Lithodupe has been tested successfully on datasets with hundreds of columns and a million rows. However since runtime scales roughly linearly with the number of records, it may take a very long time to process hundreds of millions of rows. However, here is a concept outlining how such datasets can still be approached:
+
+- Sort the data by longitude
+
+- Now split into sequential chunks of 1,000,000 rows
+
+- Allow Lithodupe to deduplicate each chunk
+
+- Optionally repeat the process but this time sort by latitude
+
+This method assumes that duplicates will have near identical longitude or latitude (which will miss almost all cases where this is not true). Each chunk can be processed independently so this is easily parallelised.
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
