@@ -2,7 +2,7 @@
 <img alt="GUI" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/gui.png" width="10%">
 </p>
 
-The Graphical User Interface (GUI) enables the human expert to interact with the [Active Learner] during the training process. This means that an expert geologist with no machine learning or programming knowledge is able impart their knowledge into Lithodupe.
+The Graphical User Interface (GUI) enables the human expert to interact with the [Active Learner] during the training process. This means that an expert geologist with no machine learning or programming knowledge is able impart their knowledge into Lithodupe. **To see how to use the GUI, please visit the [User Guide].**
 
 # Contents
 - [Overview](#overview)
@@ -50,6 +50,8 @@ The GUI does not perform any computationally exhaustive tasks itself, instead de
 # Details
 
 ### Anatomy of the GUI
+
+This is a screenshot taken during training. Coloured boxes have been overlaid to highlight each of the GUI components which are described below.
 
 <p align="center"> 
 <img alt="GUI" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/gui%20demo.PNG" width="100%">
