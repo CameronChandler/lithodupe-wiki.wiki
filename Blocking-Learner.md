@@ -22,9 +22,9 @@ During training the Blocking Learner aims to find a minimal set of rules by whic
 It is computationally intractable for the [Classifier] to make predictions for all possible pairs of data in a given dataset. However, it can make predictions for all possible pairs in smaller blocks of data. This is the primary motivation for blocking. (For more details see [Why Block the Data?](#why-block-the-data))
 
 <p align="center"> 
-<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker.png" width="45%">
-<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="8%">
-<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker2.png" width="45%">
+<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker.png" width="46%">
+<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="6%">
+<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker2.png" width="46%">
 </p>
 
 During deduplication the [Matcher] gets all of the unique blocks from the Blocker and forms clusters of duplicates from these blocks. Therefore each block ideally contains potential duplicates.
