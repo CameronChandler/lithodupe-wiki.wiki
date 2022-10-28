@@ -19,9 +19,9 @@ Feature dissimilarities are calculated with [Dissimilarity Measures] which are t
 If passed in with labels the model can be `fit`, otherwise the model can make probabilistic predictions for pairs of records. Both of these capabilities are utilised by the [Active Learner] during training, and only the predictive capabilities are required during deduplication.
 
 <p align="center"> 
-<img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_classifier.png" width="39%">
-<img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="5%">
-<img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_classifier2.png" width="39%">
+<img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_classifier.png" width="46%">
+<img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="6%">
+<img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_classifier2.png" width="46%">
 </p>
 
 In order to perform deduplication, the [Matcher] first gets blocks from the [Blocker], and then asks the Classifier to make predictions for all pairwise comparisons within each block. 
