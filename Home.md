@@ -13,12 +13,12 @@ Lithodupe is a software tool that aims to efficiently leverage human expertise t
 The problem is that there are duplicates in some of Lithodat's data packages. They can be particular difficult to locate as two duplicates may not share identical values. This form of duplication can happen in many ways: Some of the data may be missing in one copy but not the other; Values can be corrupted or rounded; Humans can produce typos and other transcription errors. The resulting duplicates may not resemble each other very closely in terms of raw values, but can be spotted by a human expert carefully comparing records.
 
 The key challenges with this deduplication problem are multi-faceted:
-- There are many ways that duplication can arise - this leads to duplication taking many forms such that simple rules cannot adequately catch everything
-- Duplicates are rare: Only a tiny fraction ( $\ll 0.01$% ) of randomly sampled pairs are duplicate. This creates a large class imbalance problem.
-- It is intractable to attempt to make all pairwise comparisons.
+- There are many ways that duplication can arise - this leads to duplication taking many forms that simple rules cannot adequately catch
+- Duplicates are rare: Only a tiny fraction ( $\ll 0.01$% ) of randomly sampled pairs are duplicate except in extraordinary cases. This creates a large class imbalance problem.
+- It is computationally intractable to make all pairwise comparisons.
 
 # Why Machine Learning?
-It is difficult to determine a set of rules that dictates whether or not a given set of records are duplicates. Supposing that we could come up with such rules, they would likely not translate to different datasets. So it appears necessary to have human expert knowledge to complete such a task - but this of course does not scale and could take weeks for a human to deduplicate a single dataset accurately. The solution then must somehow encode human knowledge into a system that can apply it to the full dataset. This is clearly a job for machine learning.
+It is difficult to determine a set of rules that dictates whether or not a given set of records are duplicates. Supposing that we could come up with such rules, they would likely not apply to different datasets. So it appears necessary to have human expert knowledge to complete such a task - but this of course does not scale and could take weeks for a human to deduplicate a single dataset accurately. The solution then must somehow encode human knowledge into a system that can apply it to the full dataset. This is clearly a job for machine learning.
 
 ### [[Now Check Out: How Does Lithodupe Work?|https://github.com/CameronChandler/lithodupe-wiki/wiki/how-it-works]]
 
