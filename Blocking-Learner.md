@@ -22,9 +22,9 @@ During training the Blocking Learner aims to find a minimal set of rules by whic
 It is computationally intractable for the [Classifier] to make predictions for all possible pairs of data in a given dataset. However, it can make predictions for all possible pairs in smaller blocks of data. This is the primary motivation for blocking. (For more details see [Why Block the Data?](#why-block-the-data))
 
 <p align="center"> 
-<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker.png" width="39%">
+<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker.png" width="45%">
 <img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="5%">
-<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker2.png" width="39%">
+<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker2.png" width="45%">
 </p>
 
 During deduplication the [Matcher] gets all of the unique blocks from the Blocker and forms clusters of duplicates from these blocks. Therefore each block ideally contains potential duplicates.
@@ -100,7 +100,7 @@ During the `fit` method, the Blocker runs a greedy (fast but not necessarily opt
 This process aims to cover all the duplicates with as few predicates as possible. The idea is that fewer predicates are faster, and predicates covering more duplicates are likely to be more robust and performant with new unseen data.
 
 ### Saving and Loading with Factories
-As predicates are defined in relation to a specific `Data` object, the Blocker does not save the predicates directly during the `save` method. Instead, it saves the relevant information required to recreate each predicate on a new dataset. These predicates can then be initialised with different data using this information inside of a `PredicateFactory`, (see [[PredicateFactory|LINK]])
+As predicates are defined in relation to a specific `Data` object, the Blocker does not save the predicates directly during the `save` method. Instead, it saves the relevant information required to recreate each predicate on a new dataset. These predicates can then be initialised with different data using this information inside of a `PredicateFactory`, (see [[PredicateFactory|https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates#code-documentation]])
 
 # Example Usage
 
