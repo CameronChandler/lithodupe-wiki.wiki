@@ -67,6 +67,8 @@ This is a screenshot taken during training. Coloured boxes have been overlaid to
 
 **Footer:** The footer includes the three buttons for the user to label the presented pair of records.
 
+**Please visit the [User Guide] for more information about using the GUI.**
+
 ### Design Principles
 One of the most important roles of Lithodupe is ensuring that expert knowledge is encoded in a time efficient manner. This is because human time is the most valuable resource, and therefore the bottleneck! For this reason it is very important that interactions with Lithodupe are as accessible as possible. To enable such interactions the GUI has been designed to give experts full control of the interface whilst reducing cognitive load. 
 
