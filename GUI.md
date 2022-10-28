@@ -76,7 +76,7 @@ When presenting each pair, the terminal displays only the attributes where at le
 
 # Example Usage
 
-Initialise GUI with file paths
+Initialise GUI with file paths. Note that these objects do not have to exist yet, the GUI will save these objects to these file paths.
 ```py
 from lithodupe.gui import GUI
 file_paths = {
