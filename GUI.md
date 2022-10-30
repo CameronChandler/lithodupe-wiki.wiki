@@ -41,7 +41,7 @@ When instantiated, the GUI creates a `Window` object that in turn creates severa
 | `header`   | `Header`   | Displays control buttons and labelling metrics |
 | `terminal` | `Terminal` | Displays text, instructions and pairs for expert to evaluate |
 | `form`     | `Form`     | A small text prompt |
-| `table`    | `Table`    | Displays all of the data for pairs in the form of an Excel-like table |
+| `table`    | `Table`    | Displays all the data for pairs in the form of an Excel-like table |
 | `footer`   | `Footer`   | Displays labelling buttons for expert to interact with |
 
 # Details
@@ -88,7 +88,7 @@ GUI(file_paths)
 # Future Work
 
 ### More Text Colouring
-Currently exact duplicate values are highlighted red in the terminal. It may be useful to highlight other values depending on the degree of similarity, e.g. near identical values could be highlighted orange. This change would further reduce cognitive load on the expert and improve the training experience.
+Currently exact duplicate values are highlighted red in the terminal. It may be useful to highlight other values depending on the degree of similarity, e.g., near identical values could be highlighted orange. This change would further reduce cognitive load on the expert and improve the training experience.
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
