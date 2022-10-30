@@ -2,7 +2,7 @@
 <img alt="Data" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/data.png" width="10%">
 </p>
 
-The Data class is responsible for loading csvs and allowing the rest of Lithodupe access to the data.
+The Data class is responsible for loading csvs and managing Lithodupe's data access.
 
 # Contents
 - [Overview](#overview)
@@ -13,7 +13,7 @@ The Data class is responsible for loading csvs and allowing the rest of Lithodup
 
 # Overview
 
-For the most part Data is just a glorified pandas DataFrame; it has some extra bells and whistles regarding data types to enable consistent treatment of data (see [Why not just use a pandas DataFrame?](#why-not-just-use-a-pandas-dataframe)). Data will read a csv from a provided file path and will infer data types if not given. Almost all of Lithodupe's classes act on Data objects in both training and deduplication.
+The Data object is largely a glorified pandas DataFrame; it has some extra functionality regarding data types to enable consistent treatment of data (see [Why not use a pandas DataFrame?](#why-not-use-a-pandas-dataframe)). Data will read a csv from a provided file path and infer data types if not given. Almost all of Lithodupe's classes act on Data objects in both training and deduplication.
 
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/data.py]]
@@ -32,30 +32,30 @@ For the most part Data is just a glorified pandas DataFrame; it has some extra b
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
 | **get_rows**(idx) | **idx**: `Union[RecordID, list[RecordID]]` | Accessor to allow other objects to access data by `RecordID` |
-| **sample_rows**(n_samples, random_state) | **n_samples**: `int`, _`default=1`_<br/>**random_state**: `Optional[int]`, _`default=None`_ | Returns a sample of rows from the `data_frame` (without replacement) |
-| **to_csv**(file_path) | **file_path**: `str` | Saves the `data_frame` to file |
+| **sample_rows**(n_samples, random_state) | **n_samples**: `int`, _`default=1`_<br/>**random_state**: `Optional[int]`, _`default=None`_ | Return a sample of rows from the `data_frame` (without replacement) |
+| **to_csv**(file_path) | **file_path**: `str` | Save the `data_frame` to file |
 
 ### Performance Tips
-**Wherever possible, use data types when loading data.** If not given data types in advance, it must inefficiently load all of the data and then infer the data type. When given the data types, it knows in advance exactly what to expect so can load data much more quickly (on the order of 10x faster).
+**Wherever possible, use data types when loading data.** Without data types given in advance, Data must inefficiently load all of the data and then infer the data type. If given data types it knows what to expect so can quickly load the data (on the order of $10\times$ faster).
 
 # Details
 
-### Loading Data
-When loading in data we can pass in a dictionary of data types. This allows efficient reading of the data and enables the correct predicates and dissimilarity measures to be applied to each column. If no data types are provided then the Data class will perform a simple analysis to guess the type of each column. The guessed data types are then saved and used for all future datasets of the same schema.
+### How to Load Data?
+When loading in data, passing a dictionary of data types permits efficient reading of the data. The data types enable correct predicates and dissimilarity measures to be applied to each column. If no data types are provided then the Data class will perform a simple analysis to guess the type of each column. The guessed data types are then saved and used for all future datasets of the same schema.
 
-If the column is completely empty then it is safer to assume that the column should contain string data types. If it is incorrectly assumed to be a float then this can cause critical errors when new data comes in with string values in these columns. If the column is not empty then Data will first attempt to convert it to a float, failing that it will then leave it as a string.
+If the column is completely empty then it is safer to assume that the column should contain text data. If it is incorrectly assumed to be numeric then critical errors are raised when new data has text values in these columns. If the column is not empty then Data will first attempt to convert it to a number, failing that it will leave it as text.
 
-There is still one way that this method can cause critical errors. If the initial dataset has a string column that happens to contain only numeric values then the assertion process will mistakenly assert that the column contains floats. A new dataset with non-numeric string values in this column will then fail to be loaded. For this reason it is important to train on a large dataset such that Lithodupe is exposed to a diversity of possible values in each column and can make an accurate assertion about the associated data types.
+There is still one way that this method can cause critical errors. If the initial dataset has a text column that happens to contain only numeric values then the assertion process will mistakenly assert that the column contains numbers. A new dataset with non-numeric text values in this column will fail to load. For this reason it is important to train on a large dataset such that Lithodupe sees a diversity of column values to make accurate assertions about data types.
 
-### Why not just use a pandas DataFrame?
+### Why not use a pandas DataFrame?
 
-A pandas data frame can indeed infer data types to some extent, however, not quite as specifically as Lithodupe requires. If pandas is given a column containing both a number and a name it will assign the column as a generic `object` dtype. Lithodupe needs to know instead if it should treat the column as a number or text.
+A pandas data frame can indeed infer data types to some extent, however, not quite as specifically as Lithodupe requires. If pandas is given a column containing both numbers and text it will assign the column as a generic `object` dtype. Lithodupe needs to know instead if it should treat the column as a number or text.
 
-The `data_types` are wrapped up in the Data object right with the associated `data_frame`. It is possible that pandas data frames can be used in the same way with more caution and testing. With a future refactoring the Data class could become redundant and replaced with a simple pandas data frame.
+The `data_types` are wrapped up in the Data object with the associated `data_frame`. It is possible that pandas data frames can be used in the same way with more research and testing. With a future refactoring the Data class could be replaced with a simple pandas data frame.
 
 # Example Usage
 
-Initialise a data object with file paths
+Initialise Data with file paths
 ```py
 from lithodupe.classifying_learner import ClassifyingLearner
 from lithodupe.data import Data
@@ -89,7 +89,7 @@ data.data_types = data_types
 
 ### Refactor
 
-It is suspected that the Data class could be completely refactored out of the system architecture. Perhaps a simpler design would instead assert data types at reading time, and then pass a `data_frame` with set `data_types` around the system. This method may require more care to ensure that the `data_types` stay consistent, and would possibly be messier than the current design if `data_types` had to be passed as a separate object to the `data_frame`.
+It is suspected that the Data class could be completely refactored out of the system architecture. Perhaps a simpler design would instead assert data types at reading time, and then pass a `data_frame` with set `data_types` around the system. This method may require more care to ensure that the `data_types` stay consistent, and would possibly be messier than the current design if `data_types` had to be passed as a separate object to the `data_frame`. Alternatively pandas data frames may be able to contain both the data and the data types at once.
 
 ### Improve Data Assertion
 
