@@ -37,9 +37,9 @@ The [Blocker] works by choosing a set of predicates to segment the data accordin
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
 |           **max_block_size**() |  | Size of the largest block |
-|           **is_blocked**(pair) | **pair**: `Pair` | Returns `True` if pair appears in the same block |
+|           **is_blocked**(pair) | **pair**: `Pair` | Return `True` if pair appears in the same block |
 |   **get_predicate_value**(row) | **row**: `pdSeries` | Calculate the predicate value for a given `row` |
-|      **round_down**(value, dp) | **value**: `Union[float, pdSeries]`<br/>**dp**: `int`, _`default=0`_ | Rounds a float down to a specified number of decimal places (`dp`) |
+|      **round_down**(value, dp) | **value**: `Union[float, pdSeries]`<br/>**dp**: `int`, _`default=0`_ | Round a float down to a specified number of decimal places (`dp`) |
 
 `EqualPredicate(data_frame, column)`
 
@@ -81,8 +81,9 @@ The [Blocker] works by choosing a set of predicates to segment the data accordin
 
 `PredicateFactory(data_frame, predicate_class, kwargs)`
 
-| Parameter            | Type              | Purpose |
-| ---                  | ---               | ---     |
+| Parameter            | Type              | Purpose             |
+| ---                  | ---               | ---                 |
+|         `data_frame` | `pd.DataFrame`    | Data frame to block |
 |    `predicate_class` | `Type[Predicate]` | The class of predicate to instantiate |
 |             `kwargs` | `dict[str, Union[str, int, bool]]` | Key word arguments used to instantiate the predicate |
 
@@ -96,7 +97,7 @@ The pandas groupby to form blocks is already very efficient. Better performance 
 # Details
 
 ### How do we Block?
-Each predicate has a simple job: Apply a rule to certain columns to create a "predicate column". As an example, the `PrefixPredicate` may grab the first 5 characters from the sample name column to create a predicate column. A simple pandas groupby is then applied to this new column of predicate values. The indexes of groups formed by this operation are now called "blocks", and represent records with something in common. Please observe some of the following examples to make this concept concrete.
+Each predicate has a simple job: Apply a rule to certain columns to create a "predicate column". As an example, the `PrefixPredicate` may take the first 5 characters from the sample name column to create a predicate column. A simple pandas groupby is then applied to this new column of predicate values. The indexes of groups formed by this operation are now called "blocks", and represent records with something in common. Please observe some of the following examples to make this concept concrete.
 
 ### EqualPredicate
 The `EqualPredicate` is the easiest to explain: Simply block values that are exactly equal.
@@ -188,36 +189,35 @@ Here is `LongLatPredicate(dp=0, offset=True)`
 
 Initialise predicates with a pandas `DataFrame`
 
-`LongLatPredicate`
 ```py
 from lithodupe.predicates import LongLatPredicate
 from lithodupe.data import Data
-data_frame = pd.DataFrame() # Should have data in it
-predicate1 = LongLatPredicate(data_frame)
+data_frame = pd.DataFrame() # Put your data in here
+predicate = LongLatPredicate(data_frame)
 ```
 
 Get number of records in largest block
 ```py
->>> predicate1.max_block_size()
+>>> predicate.max_block_size()
 43
 ```
 
 Determine if a pair is ever blocked together
 ```py
->>> predicate1.is_blocked((4, 2))
+>>> predicate.is_blocked((4, 2))
 False
 ```
 
 Get blocked records from predicate. Note that this will exclude records with nan values in relevant columns
 ```py
->>> predicate1.blocks
+>>> predicate.blocks
 [[3, 1], [0, 4, 5], [2]]
 ```
 
 # Future Work
 
 ### Disjunctive Predicates
-Called "Disjunctive Predicates", these predicates are the union of two or more existing predicates to create smaller, more specific blocks. This additional functionality is already implemented, but currently unused. They are particularly useful when blocks are too big for any individual predicate. See the following example for how they would work.
+Disjunctive Predicates are the union of two or more existing predicates to create smaller, more specific blocking rules. They are already implemented, but currently unused. They are particularly useful when blocks are too big for any individual predicate. See the following example for how they would work.
 
 Here is `DisjunctivePredicate([PrefixPredicate(column="sample_name", prefix_len=5), RoundPredicate(column="mgo", offset=False, dp=1)])`
 | Index | Sample Name | Predicate Value1 | MgO  | Predicate Value2 | Final Predicate Value | BlockID
