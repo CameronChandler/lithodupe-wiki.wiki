@@ -13,13 +13,13 @@ The Matcher applies trained machine learning models to cluster records into grou
 
 # Overview
 
-The [[Deduper|https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper]] relies on the Matcher to find all groups of duplicates such that it can perform deduplication. The Matcher in turn relies on a good quality [Blocker] and [Classifier] to make sense of the data. The [Blocker] of course grouping together potential duplicates that the [Classifier] then inspects more closely.
+The [[Deduper|https://github.com/CameronChandler/lithodupe-wiki/wiki/Deduper]] relies on the Matcher to find all groups of duplicates such that it can perform deduplication. The Matcher in turn relies on a good quality [Blocker] and [Classifier] to make sense of the data. The [Blocker] groups potential duplicates that the [Classifier] inspects more closely.
 
 <p align="center"> 
 <img alt="Matcher" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_matcher.png" width="40%">
 </p>
 
-The Matcher takes each block, and retrieves all pairwise probabilities of duplication from the [Classifier]. It will then convert these probabilities to "distances" that quantify how dissimilar each pair is. Lastly, these distances are run through a clustering algorithm to form groups of duplicates (See [What is Agglomerative Clustering?](#what-is-agglomerative-clustering)). There are more steps outlined in [Details](#details), but essentially the output of the clustering process is taken as the final grouping of duplicates.
+The Matcher takes each block, and retrieves all pairwise probabilities of duplication from the [Classifier]. It will then convert these probabilities to "distances" that quantify how dissimilar each pair is. Lastly, these distances are run through a clustering algorithm to form groups of duplicates (See [What is Agglomerative Clustering?](#what-is-agglomerative-clustering)). The output of the clustering process is taken as the final grouping of duplicates, but there are more steps outlined in [Details](#details). 
 
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/matcher.py]]
@@ -42,39 +42,39 @@ The Matcher takes each block, and retrieves all pairwise probabilities of duplic
 
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
-| **cluster**() |  | Retrieves blocks from `blocker` and uses these to cluster duplicates into disjoint groups |
-| **break_blocks**(blocks, max_block_size) | **blocks**: `list[list[RecordID]]`<br/>**max_block_size**: `int`, _`default=300`_ | Breaks up large blocks into smaller blocks for faster cluster computation |
-| **cluster_each_block**(block) | **block**: `list[RecordID]` | Detects clusters of duplicates within a single block |
+| **cluster**() |  | Retrieve blocks from `blocker` and use these to cluster duplicates into disjoint groups |
+| **break_blocks**(blocks, max_block_size) | **blocks**: `list[list[RecordID]]`<br/>**max_block_size**: `int`, _`default=300`_ | Break up large blocks into smaller blocks for faster cluster computation |
+| **cluster_each_block**(block) | **block**: `list[RecordID]` | Detect clusters of duplicates within a single block |
 
 ### Performance Tips
-A current major weakness of the Matcher is how vulnerable it is to large blocks. The training process aims to avoid creating large blocks, but it cannot see ahead to what will happen in new datasets. If the Matcher encounters a huge block it will still attempt to process it. Given that this involves a request to the [Classifier] for all pairwise comparisons, this step can become intractable.
+A major weakness of the Matcher is how vulnerable it is to large blocks. The training process aims to avoid creating large blocks, but it cannot see ahead to what will happen in new datasets. If the Matcher encounters a huge block it will still attempt to process it. Given that this involves a request to the [Classifier] for all pairwise comparisons, this step can become very slow.
 
-One option to protect against big blocks is to try training on the same dataset that is to be deduplicated. This ensures that the [Blocker] has exposure to how big blocks can get and learns to avoid them. However, in the unlikely circumstance that there are legitimately 1000s of near-identical records in the dataset, Lithodupe may always be slow here.
+One option to protect against big blocks is to try training on the same dataset that is to be deduplicated. This ensures that the [Blocker] has exposure to the size of blocks and can learn to avoid them. However, in the unlikely circumstance that there are 1000s of almost-identical records in the dataset, Lithodupe may always be slow.
 
 # Details
 
 ### How does the Matcher Find Duplicates?
-The Matcher initially requests all blocks of potential duplicates from the [Blocker]. For each block it will perform the following:
+The Matcher requests all blocks of potential duplicates from the [Blocker]. For each block it will perform the following:
 
-- Each block will likely contain many distinct records, so the Matcher asks the [Classifier] to check all pairs of records in each block. This results in a duplication probability for each pair.
+- The Matcher asks the [Classifier] to compare all pairs of records in the block. This results in a duplication probability for each pair.
 - Each probability is then converted into a distance such that it can be fed into the clustering algorithm (see [How to Convert a Probability into a Distance?](#how-to-convert-a-probability-into-a-distance)). The clustering algorithm can then detect duplicates (see [What is Agglomerative Clustering?](#what-is-agglomerative-clustering))
 
-At this stage we have sets of duplicate records such as the following example five sets:
+At this stage there are sets of suspected duplicate records such as the following example five sets:
 
 $$(A, B, C), (D, E, F), (G, H), (C, G, I), (J)$$
 
-Records A, B and C were found to be duplicates of each other since they were blocked together and assigned high probabilities of duplication. However, note that C and G appear in more than one set. This is an artefact of multiple blocks covering the same records. Perhaps A, B and C were blocked together with identical sample names, while C, G and I were blocked together with similar long-lat coordinates. Whatever the reason may be, these sets are merged together efficiently by finding connected components to give the following result, (see [What are Connected Components?](#what-are-connected-components)).
+Records A, B and C were found to be duplicates of each other since they were blocked together and assigned high probabilities of duplication. However, note that C and G appear in more than one set. This is an artefact of multiple blocks covering the same records. Perhaps A, B and C were blocked together with identical sample names, while C, G and I were blocked together with similar long-lat coordinates. Whatever the reason, these sets are merged together efficiently by finding connected components to give the following result, (see [What are Connected Components?](#what-are-connected-components)).
 
 $$(A, B, C, G, H, I), (D, E, F), (J)$$
 
-After merging we have disjoint sets, meaning that there is no overlap between them. This means that we can safely cluster each set without having the previous overlap problem. Probabilities and distances are recalculated and a final clustering is achieved:
+After merging, these are now disjoint sets, meaning that there is no overlap between them. This implies that each set can be clustered independently without the previous overlapping problem. Probabilities and distances are recalculated and a final clustering is achieved:
 
-$$[A, B], [C, G, H, I], [D, E, F], [J]$$
+$$(A, B), (C, G, H, I), (D, E, F), (J)$$
 
-Ideally, this final partitioning will perfectly group all duplicates together. We conclude that A and B are duplicates of each other, and distinct from all other records etc.
+This final partitioning will ideally group all duplicates together perfectly. We conclude that A and B are duplicates of each other, and distinct from all other records etc.
 
 ### How to Convert a Probability into a Distance?
-The concept of converting a probability to a distance is a little abstract, however necessary since the Classifier predicts probabilities and the clustering algorithm requires distances between records. A distance then represents some kind of dissimilarity. A sharp-eyed reader may suggest that we simply use the total dissimilarity as calculated by the Classifier (which can be recovered with the negative logit function). Unfortunately this will not work as the total dissimilarity can be negative (on account of the Classifier's intercept, weighting and rescaling). Additionally, this method would offer less control by the Matcher about precisely when records should be considered duplicate. Instead it applies a functional transformation to perform the conversion. A successful transform will have the following properties:
+The concept of converting a probability to a distance is a little abstract but necessary: the Classifier predicts probabilities but the clustering algorithm requires distances. A distance must then represent dissimilarity. A sharp-eyed reader may suggest that we simply use the total dissimilarity as calculated by the Classifier (which can be recovered with the negative logit function). Unfortunately this will not work as the total dissimilarity can be negative (on account of the Classifier's intercept, weighting and rescaling). Additionally, this method would offer less control by the Matcher about precisely when records should be considered duplicate. Instead it applies a functional transformation to perform the conversion. A successful transform $d(p)$ will have the following properties:
 
 - **Similar** records (with duplication probabilities near **1**) should have **small** distances such that they **are** clustered together: $d(p\approx 1) \approx 0$
 - **Dissimilar** records (with duplication probabilities near **0**) should have **large** distances such that they **are not** clustered together: $d(p\approx 0) \gg 0$
@@ -95,7 +95,7 @@ $$d(p) = \frac{1}{p+\varepsilon} - 1 + \varepsilon, \qquad \varepsilon = 0.01$$
 ### What is Agglomerative Clustering?
 
 Clustering is an unsupervised machine learning method that aims to group together similar instances. Clustering algorithms will consider some form of distance/dissimilarity between records to decide how to group them. 
-Agglomerative clustering is a particular family of clustering algorithms that build clusters by successively merging or splitting clusters. In particular, Lithodupe uses agglomerative clustering with "Average linkage" to merge clusters together that meet a particular criteria. When deciding whether or not to merge two clusters, Lithodupe's clustering algorithm will calculate the average distance between points in each cluster. It will then compare this to the distance associated with a 50% probability of duplication ( $d(0.5)$ - see [How to Convert a Probability into a Distance?](#how-to-convert-a-probability-into-a-distance)). If the clusters are on average closer than this, then they are merged as duplicates.
+Agglomerative clustering is a particular family of clustering algorithms that builds clusters by successively merging or splitting clusters. In particular, Lithodupe uses agglomerative clustering with "average linkage" to merge clusters together that meet a particular criteria. When deciding whether or not to merge two clusters, Lithodupe's clustering algorithm will calculate the average distance between points in each cluster. It will then compare this to the distance associated with a 50% probability of duplication ( $d(0.5)$ - see [How to Convert a Probability into a Distance?](#how-to-convert-a-probability-into-a-distance)). If the clusters are on average closer than this, then they are merged as duplicates. This is contrary to standard clustering procedures that rely on the number of clusters to be given in advanced. Lithodupe's clustering is more organic in that the data dictates the number of clusters.
 
 <p align="center"> 
 <img alt="Agglomerative Clustering" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/agglomerative.PNG" width="40%">
@@ -108,7 +108,7 @@ In the earlier example (from [How does the Matcher Find Duplicates?](#how-does-t
 
 $$(A, B, C), (D, E, F), (G, H), (C, G, I), (J)$$
 
-These are merged together efficiently by considering a representative graph (below). A mathematical graph consists of edges and nodes; here each edge represents two records being in at least one set together. Connected components are sets of nodes such that there exists a path from one node to any other. In the following image there are three connected components (J is a connected component of size 1).
+These are merged together efficiently by considering a representative graph (below). A mathematical graph consists of edges and nodes; here each edge represents two records being in at least one set together. In the above example the nodes are A, B, C, D, E, F, G, H, I and J. Connected components are sets of nodes such that there exists a path from one node to any other. In the following image there are three connected components: $(A, B, C, G, H, I), (D, E, F)$ and $(J)$.
 
 <p align="center"> 
 <img alt="Connected Components" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/connected.PNG" width="60%">
@@ -151,7 +151,7 @@ Detect clusters of duplicates within a single block
 # Future Work
 
 ### A Better Probability to Distance Conversion
-The aforementioned probability-to-distance formula had two important drawbacks: It was not very interpretable or adjustable. For this reason the following formula has been derived:
+The aforementioned probability-to-distance formula was not very interpretable or adjustable. For this reason the following formula has been derived:
 
 $$\text{dist(prob)} = \frac{\alpha(\alpha+1)(D-d)}{\text{prob}+\alpha} + d - \alpha(D-d)$$
 
@@ -162,7 +162,7 @@ $$\text{dist(prob)} = \frac{\alpha(\alpha+1)(D-d)}{\text{prob}+\alpha} + d - \al
 In this new formula the user can specify a maximum distance $D$ and a minimum distance $d$. The parameter $\alpha$ then controls how close the slope is to linear. $\alpha = \infty$ would specify a straight line, while $\alpha=0$ would imply that all records are distance 0 and is undefined at $p=0$. Importantly, $\alpha$ could be tuned to find an optimal curvature for this function. It should be noted that the current formula is a special case of this formula. 
 
 ### Experimentation with Other Linkage Methods
-Scikit-Learn specifies [[other linkage methods|https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering]] (merging strategies) for the Agglomerative Clustering algorithm. Anecdotally, different linkage strategies have yielded significant differences in results. No differences in performances were found empirically, but more experimentation must be done to conclude that the average linkage strategy is best for Lithodupe.
+Scikit-Learn specifies [[other linkage methods|https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering]] (merging strategies) for the Agglomerative Clustering algorithm. Anecdotally, different linkage strategies have yielded significant differences for other tasks. No differences in performances were found empirically, but more experimentation must be done to conclude that the average linkage strategy is best for Lithodupe.
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
