@@ -19,7 +19,7 @@ The deduplication script instantiates the Deduper with file paths to the trained
 <img alt="Deduper" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduper.png" width="40%">
 </p>
 
-Finally, two new pandas data frames are returned as output: One clean deduplicated dataset, and one containing all of the rows that were dropped. Every row in the original dataset will appear in one of these tables, meaning that no data is literally dropped during the process.
+Finally, two new pandas data frames are returned as output: One clean deduplicated dataset, and one containing all rows that were dropped. Every row in the original dataset will appear in one of these tables, meaning that no data is literally dropped during the process.
 
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/deduper.py]]
@@ -46,7 +46,7 @@ Finally, two new pandas data frames are returned as output: One clean deduplicat
 The Deduper's main functionality is to take clusters from the [Matcher] and pick a surviving record that acts as a representative for the entire cluster of duplicate data. A simple method is currently implemented for this task: the row with the most data is picked as the survivor (being the record with the least amount of missing data). This is to retain as much information as possible.
 
 ### Why not Merge Records Instead of Picking a Survivor?
-Merging records is an independent problem that Lithodupe was intended aimed to solve. This isn't to say that it couldn't be integrated into the system, however it is a dangerous task. Consider the case where the Matcher mistakenly clusters records that are not actually duplicate. Merging these records could produce entirely nonsensical results representing samples that could never exist in reality.
+Merging records is an independent problem that Lithodupe was intended aimed to solve. This isn't to say that it couldn't be integrated into the system, however it is a dangerous task. Consider the case where the Matcher mistakenly clusters records that are not actually duplicate. Merging these records could produce entirely nonsensical results representing samples that could never exist.
 
 # Example Usage
 
