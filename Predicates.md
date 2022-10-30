@@ -97,7 +97,7 @@ The pandas groupby to form blocks is already very efficient. Better performance 
 # Details
 
 ### How do we Block?
-Each predicate has a simple job: Apply a rule to certain columns to create a "predicate column". As an example, the `PrefixPredicate` may take the first 5 characters from the sample name column to create a predicate column. A simple pandas groupby is then applied to this new column of predicate values. The indexes of groups formed by this operation are now called "blocks", and represent records with something in common. Please observe some of the following examples to make this concept concrete.
+Each predicate has a simple job: Apply a rule to certain columns to create a "predicate column". As an example, the `PrefixPredicate` may take the first 5 characters from the sample name column to create a predicate column. A simple pandas groupby is then applied to this new column of predicate values. The indexes of groups formed by this operation are now called "blocks" and represent records with something in common. Please observe some of the following examples to make this concept concrete.
 
 ### EqualPredicate
 The `EqualPredicate` is the easiest to explain: Simply block values that are exactly equal.
