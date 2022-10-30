@@ -50,11 +50,11 @@ A large part of the Active Learner's role is picking the next pair to present to
 
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
-|         **fit**(pairs, labels) | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]` | Fits the `blocker` and `classifier` to the expert-provided `pairs` and `labels`. Recalculates `unlabelled_pairs` and `disagreement_set` |
+|         **fit**(pairs, labels) | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]` | Fit the `blocker` and `classifier` to the expert-provided `pairs` and `labels`. Recalculate `unlabelled_pairs` and `disagreement_set` |
 |             **pop**(dupe_freq) | **dupe_freq**: `int`, _`default=5`_ | Return the next pair to be presented to the human expert. Normally this is the pair with the most disagreement, but every `dupe_freq` method calls it will instead return the pair with the highest probability of duplication (according to the `classifier`) |
-| **supplement_unlabelled_pairs**(file_paths, num_pairs) | **file_paths**: `dict[str, str]`<br/>**num_pairs**: `int`, _`default=500`_ | Saves current model and instantiates a `Matcher` to find potential duplicates. These pairs are then added to `unlabelled_pairs` |
-|           **save**(file_paths) | **file_paths**: `dict[str, str]` | Saves current model |
-|           **load**(file_paths) | **file_paths**: `dict[str, str]` | Loads model |
+| **supplement_unlabelled_pairs**(file_paths, num_pairs) | **file_paths**: `dict[str, str]`<br/>**num_pairs**: `int`, _`default=500`_ | Save current model and instantiate a `Matcher` to find potential duplicates. Add these pairs to `unlabelled_pairs` |
+|           **save**(file_paths) | **file_paths**: `dict[str, str]` | Save current model |
+|           **load**(file_paths) | **file_paths**: `dict[str, str]` | Load model |
 
 ### Performance Tips
 If the Active Learner is too slow during training it may be worth reducing the `unlabelled_size` to decrease the number of pairs considered when generating the disagreement set. Another parameter that could be reduced is the `num_pairs` in the `supplement_unlabelled_pairs` method. A simpler option may be to reduce the training set size. Lithodupe was routinely tested on training sets of up to 1,000,000 rows with no issues.
