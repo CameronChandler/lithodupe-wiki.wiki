@@ -6,13 +6,13 @@ At 14k words, this Wiki is certainly not designed to be read all at once, instea
 # About the Code
 
 ### General Principles
-Every effort was made to adhere to good Object Oriented Principles (OOP) when designing the system architecture and developing code. Each class ideally performs one key task (good cohesion) while knowing very little about other classes (loose coupling).
+Every effort was made to adhere to good Object-Oriented Principles (OOP) when designing the system architecture and developing code. Each class ideally performs one key task (good cohesion) while knowing very little about other classes (loose coupling).
 
 ### Unit Tests
-Lithodupe was designed with the intention of being more than just a prototype, but also a robust and reliable system whose results can be trusted. Unit testing has been vital in procuring such confidence and the philosophy of Test Driven Development (TDD) has pushed it to this state. If further work is to be completed on Lithodupe, it is recommended that the unit tests are maintained as additional features or components are introduced.
+Lithodupe was designed with the intention of being more than just a prototype, but also a robust and reliable system whose results can be trusted. Unit testing has been vital in procuring such confidence and the philosophy of Test-Driven Development (TDD) has pushed it to this state. If further work is to be completed on Lithodupe, it is recommended that the unit tests are maintained as additional features or components are introduced.
 
 ### `# type: ignore`
-Type hinting was used to employ best practices when writing Python. However Python libraries `pandas` and `numpy` do not follow this convention. For this reason there are many `# type: ignore` comments trailing from lines of code related to these libraries. This is to silence type hinting warnings from VS Code's Pylance extension.
+Type hinting was used to employ best practices when writing Python. However, Python libraries `pandas` and `numpy` do not follow this convention. For this reason, there are many `# type: ignore` comments trailing from lines of code related to these libraries. This is to silence type hinting warnings from VS Code's Pylance extension.
 
 ### Meet the Data Types
 In `lithodupe/_typing.py` there are two key data types that are defined for use in Lithodupe: `RecordID = int`, and `Pair = tuple[RecordID, RecordID]`. It was found that defining these types made type hinting much clearer during development and refactoring. Extra type hints could be defined such as `Block = list[list[RecordID]]` and `Cluster = list[list[RecordID]]`, but these did not add enough clarity to type hints to outweigh any confusion that they may cause.
@@ -24,13 +24,13 @@ Each component's Wiki page includes a Future Work section outlining where key im
 ### Automatic Schema Handling
 Currently Lithodupe *can* be used to deduplicate different schemas, but this process is especially prone to human error. If a user does not carefully manage the config file (as outlined [[here|https://github.com/CameronChandler/lithodupe-wiki/wiki/user-guide#an-aside-working-with-other-data-schemas]]) then they can easily overwrite pre-trained models or apply the incorrect model to a given schema and crash the system.
 
-To reduce human error it is important to automate these configuration steps. Since the relevant model and data type objects are unique for a given data schema (and therefore unique for a given set of columns), each file name could be made unique by hashing the column structure.
+To reduce human error, it is important to automate these configuration steps. Since the relevant model and data type objects are unique for a given data schema (and therefore unique for a given set of columns), each file name could be made unique by hashing the column structure.
 
 ### Training Continuation
 Another key limitation is that there is no way to load labels and continue training. This means that retraining must always be done from scratch and cannot be iterative. Labelled data is currently saved during training in preparation to implement this step. Implementing this functionality would allow models of higher quality to be trained as a large collection of labels could be built up over time. This would also allow users to manually find Lithodupe's mistakes and add labelled pairs to address these specific cases.
 
 ### Use for *really* Big Data
-Lithodupe has been tested successfully on datasets with hundreds of columns and a million rows. However since runtime scales roughly linearly with the number of records, it may take a very long time to process hundreds of millions of rows. However, here is a concept outlining how such datasets can still be approached:
+Lithodupe has been tested successfully on datasets with hundreds of columns and a million rows. However, since runtime scales roughly linearly with the number of records, it may take a very long time to process hundreds of millions of rows. So here is a concept outlining how such datasets can still be approached:
 
 - Sort the data by latitude
 
