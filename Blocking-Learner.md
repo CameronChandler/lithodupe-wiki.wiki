@@ -27,7 +27,7 @@ It is computationally intractable for the [Classifier] to make predictions for a
 <img alt="Blocker" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker2.png" width="46%">
 </p>
 
-Each block contains potential duplicates to be screened by the Classifier. During deduplication the [Matcher] gets all of the unique blocks from the Blocker and forms clusters of duplicates from these blocks.
+Each block contains potential duplicates to be screened by the Classifier. During deduplication the [Matcher] gets all the unique blocks from the Blocker and forms clusters of duplicates from these blocks.
 
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/blocking_learner.py]]
@@ -65,7 +65,7 @@ To deal with bigger data (beyond 1,000,000 records) it is possible that [Disjunc
 # Details
 
 ### Why Block the Data?
-The [Classifier] is able to predict the probability of duplication for any given pair, although this comes at the cost of time and computation. Without blocking, the Classifier must make predictions for every single possible pair. In a dataset of $n$ records there are $n(n-1)/2$ comparisons to make. This is feasible for $n$ as small as 500: $500\times 499 / 2 \approx 125,000$. But for large $n$ such as $1,000,000$ this becomes completely intractable: $1,000,000\times 999,999 / 2 \approx 500,000,000,000$. With a super computer able to make predictions for $10,000$ pairs a second, this would still take over a year to finish. A visual analogy of this explosive growth is found below:
+The [Classifier] can predict the probability of duplication for any given pair, although this comes at the cost of time and computation. Without blocking, the Classifier must make predictions for every single possible pair. In a dataset of $n$ records there are $n(n-1)/2$ comparisons to make. This is feasible for $n$ as small as 500: $500\times 499 / 2 \approx 125,000$. But for large $n$ such as $1,000,000$ this becomes completely intractable: $1,000,000\times 999,999 / 2 \approx 500,000,000,000$. With a supercomputer able to make predictions for $10,000$ pairs a second, this would still take over a year to finish. A visual analogy of this explosive growth is found below:
 
 <p align="center"> 
 <img alt="Complete Graph" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/complete_6.png" width="30%">
@@ -75,9 +75,9 @@ The [Classifier] is able to predict the probability of duplication for any given
 
 The above graphs have 6, 10 and 50 nodes respectively. Each node represents a record, each edge represents a pairwise comparison. For 6 records there are only 15 comparisons to make, for 10 records there are 45. For as few as 50 records there are already 1225 comparisons to make.
 
-So what's the alternative? In the aforementioned 500 billion comparisons there are probably many that never needed to be made. For example, consider a pair of records from opposite sides of the planet: these are almost never duplicate. Reversing this example, consider a pair of records that were supposedly taken metres away from each other: these should definitely be investigated more closely. Essentially, if we can block records that share some similar features, then the Classifier need only perform pairwise comparisons within each block.
+So what's the alternative? In the aforementioned 500 billion comparisons there are probably many that never needed to be made. For example, consider a pair of records from opposite sides of the planet: these are almost never duplicate. Reversing this example, consider a pair of records that were supposedly taken metres away from each other: these should be investigated more closely. Essentially, if we can block records that share some similar features, then the Classifier need only perform pairwise comparisons within each block.
 
-Now consider the hypothetical performance of this method. Consider a dataset made up of $10,000$ clusters, each containing $100$ duplicate records. This dataset has $1,000,000$ ( $10,000 \times 100$ ) records just like before, but now is blocked before the Classifier makes predictions. Supposing that blocking was perfectly discriminatory, there are $10,000$ blocks for the Classifier to analyse. Therefore the Classifier makes $10,000 \times 100 \times 99 / 2 \approx 50,000,000$ comparisons all up: 0.01% of the 500 billion from before. In practice blocks tend to be much smaller which further improves performance beyond this $10,000\times$ speedup.
+Now consider the hypothetical performance of this method. Consider a dataset made up of $10,000$ clusters, each containing $100$ duplicate records. This dataset has $1,000,000$ ( $10,000 \times 100$ ) records just like before, but now is blocked before the Classifier makes predictions. Supposing that blocking was perfectly discriminatory, there are $10,000$ blocks for the Classifier to analyse. Therefore, the Classifier makes $10,000 \times 100 \times 99 / 2 \approx 50,000,000$ comparisons all up: 0.01% of the 500 billion from before. In practice blocks tend to be much smaller which further improves performance beyond this $10,000\times$ speedup.
 
 In summary, blocking permits Lithodupe to scale roughly linearly with the size of the data rather than quickly exploding into the realm of computational intractability. See [[Experimental Runtime Results|https://github.com/CameronChandler/lithodupe-wiki/wiki/performance#experiment-3-how-long-will-this-take]].
 
@@ -100,7 +100,7 @@ During the `fit` method, the Blocker runs a greedy (fast but not necessarily opt
 This process aims to cover all the duplicates with as few predicates as possible. The idea is that fewer predicates are faster, and predicates covering more duplicates are likely to be more robust and performant with new unseen data.
 
 ### How to Save and Load Predicates?
-As predicates are defined in relation to a specific `Data` object, the Blocker does not save the predicates directly during the `save` method. Instead it saves the relevant information required to recreate each predicate on a new dataset. These predicates can then be initialised with different data using this information inside of a `PredicateFactory`, (see [[PredicateFactory|https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates#code-documentation]])
+As predicates are defined in relation to a specific `Data` object, the Blocker does not save the predicates directly during the `save` method. Instead, it saves the relevant information required to recreate each predicate on a new dataset. These predicates can then be initialised with different data using this information inside of a `PredicateFactory`, (see [[PredicateFactory|https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates#code-documentation]])
 
 # Example Usage
 
