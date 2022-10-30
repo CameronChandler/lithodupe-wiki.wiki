@@ -11,9 +11,9 @@ This page contains a high level overview of how the training and deduplication p
 
 Lithodupe is utilised in two main workflows:
 
-1. **Learning:** Lithodupe is trained one time on a specific data schema. This process involves a human expert working with Lithodupe to provide labels to pairs of records. The results of the learning process is a trained system that is ready to deduplicate.
+1. **Learning:** Lithodupe is trained once per unique data schema. This process involves a human expert working with Lithodupe to label pairs of records. The results is a trained system that is ready to deduplicate.
 
-2. **Deduplication:** This process cannot be undertaken without having first completed the learning process. Deduplication involves pointing Lithodupe to a dataset with the same schema as that seen during learning. The dataset is deduplicated and saved.
+2. **Deduplication:** This process cannot be undertaken without having first completed the learning process. Deduplication involves pointing Lithodupe at a dataset with the same schema as that seen during learning. This dataset is deduplicated completely automatically and saved.
 
 ### What's the Main Idea?
 Lithodupe rests on two foundational components: the [Blocker] and the [Classifier]. The Blocker is efficient but heavy-handed: it groups all records into "blocks" that share common characteristics. This means that each block may contain some duplicates. The Classifier then goes through each block with a fine-toothed comb and analyses each pair of records carefully; it will assign a probability of duplication to each pair. These probabilities are passed to higher-level components (the [Matcher] and [Deduper]) to make the final call on which records are duplicate.
@@ -55,7 +55,7 @@ The human expert imparts their knowledge on the system through interaction with 
 </p>
 
 ### Active Learner
-At learning time the [GUI] initialises an [Active Learner] that in turn initialises the [Blocker] and [Classifier] learners. In order to present the GUI with the next pair for labelling, the Active Learner must consult these learners. Additionally, labels from the GUI are passed on through the Active Learner to these base learners which are independently fit.
+The [GUI] initialises an [Active Learner] that in turn initialises the [Blocker] and [Classifier] learners. In order to present the GUI with the next pair for labelling, the Active Learner must consult these learners. Additionally, labels from the GUI are passed on through the Active Learner to these base learners which are independently trained.
 
 <p align="center"> 
 <img alt="Learning Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_active_learner.png" width="40%">
@@ -84,14 +84,14 @@ The diagram below represents a high-level overview of the deduplication workflow
 </p>
 
 ### Deduper
-At deduplication time the [Deduper] takes clusters of duplicates from the [Matcher] to deduplicate. It picks a single "survivor" record from each cluster that represents the entire cluster; all other records are considered duplicates and can be dropped.
+The [Deduper] takes clusters of duplicates from the [Matcher] to deduplicate. It picks a single "survivor" record from each cluster that represents the entire cluster; all other records are considered duplicates and can be dropped.
 
 <p align="center"> 
 <img alt="Deduplicating Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduper.png" width="30%">
 </p>
 
 ### Matcher
-The [Matcher] loads the trained [Blocker] and [Classifier] that are the result from the Learning Workflow. It will request blocks of potential duplicates from the Blocker, and then feed the Classifier all pairs from said blocks. The Classifier outputs a duplication probability for each pair, and the Matcher utilises this information to group records into clusters of duplicates.
+The [Matcher] loads the trained [Blocker] and [Classifier] that result from the learning workflow. It requests blocks of potential duplicates from the Blocker, and then feeds the Classifier all pairs from each block. The Classifier outputs a duplication probability for each pair, and the Matcher utilises this information to group records into clusters of duplicates.
 
 <p align="center"> 
 <img alt="Deduplicating Workflow" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_matcher.png" width="50%">
