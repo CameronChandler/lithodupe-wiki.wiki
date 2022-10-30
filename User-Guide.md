@@ -16,19 +16,19 @@ Download the code as a zip file, unzip it locally and place library in whichever
 
 ### 3. Install Lithodupe's Dependencies
 
-**3a) If using Windows:** Double click on the lithodupe folder to open it. The folder may be instead called "lithodupe-main"
+**3a) If using Windows:** Double click on the `lithodupe` folder to open it. The folder may be instead called "lithodupe-main"
 
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/open folder.PNG" width="25%">
 </p>
 
-Now inside of the lithodupe folder, click on the navigation bar and type `cmd`. Hit enter to open up a terminal
+Now inside of the `lithodupe` folder, click on the navigation bar and type `cmd`. Hit enter to open a terminal
 
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/cmd.PNG" width="40%">
 </p>
 
-**3a) If using Mac:** Right click on the lithodupe folder and open a "New terminal at Folder"
+**3a) If using Mac:** Right click on the `lithodupe` folder and open a "New terminal at Folder"
 
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/open terminal mac.PNG" width="60%">
@@ -45,7 +45,7 @@ You're now ready to train and deduplicate with Lithodupe!
 # Training Lithodupe
 
 ### 1. Open GUI
-Opening the terminal from inside the lithodupe folder once more, type `python3 lithodupe/lithodupe_learn.py` or `python lithodupe/lithodupe_learn.py` if that doesn't work.
+Opening the terminal from inside the `lithodupe` folder once more, type `python3 lithodupe/lithodupe_learn.py` or `python lithodupe/lithodupe_learn.py` if that doesn't work.
 
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/learn1.PNG" width="60%">
@@ -58,7 +58,7 @@ This will open the Graphical User Interface ([GUI]) for training. Click "Choose 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/learn gui.PNG" width="70%">
 </p>
 
-This will open a prompt box where you can select any csv as your training data. Larger training data will improve quality of training, but may be slightly slower. Lithodupe has been regularly tested with training sets with 1,000,000 rows with no issues.
+This will open a prompt box where you can select any csv as your training data. Larger training data will improve quality of training but may be slightly slower. Lithodupe has been regularly tested with training sets with 1,000,000 rows with no issues.
 
 The training data should have a header row of column names, and each row should correspond to the record of one sample analysis. The training data must also have the exact same column names as the data to be deduplicated. It's not a problem if the training data and data to be deduplicated are the same file - in fact this is likely to give better results. Click "open" to confirm your choice of training data. 
 
@@ -98,7 +98,7 @@ If you believe that the two records represent **the exact same analysis** conduc
 
 Note that these edge cases where the expert struggles to determine duplication are likely **the most valuable records to label** - so please do your best to spend time analysing the records to determine if they are duplicate. However, it is always better to click "Unsure" than incorrectly clicking the other two. Lithodupe will discard pairs that are labelled "Unsure" and not learn anything from it.
 
-Features that can help identify duplication include checking if sample names and long/lat coordinates are identical or nearly identical, and checking if the majority of numeric columns identical (to a certain level of precision). Lithodupe will highlight exact duplicate values in red (see rock_name = "basalt" in the screenshot above).
+Features that can help identify duplication include checking if sample names and long/lat coordinates are identical or nearly identical and checking if the majority of numeric columns identical (to a certain level of precision). Lithodupe will highlight exact duplicate values in red (see rock_name = "basalt" in the screenshot above).
 
 Every ten pairs presented, Lithodupe will take some time to come up with even better pairs to present to the human. It will say "Recalculating Disagreement Set to find better pairs to label". This process can take between 5-30s depending on the size of the training dataset. See [[Active Learner - Supplementing Unlabelled Pairs|https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner#why-supplement-unlabelled_pairs]] for more information.
 
@@ -107,7 +107,7 @@ Every ten pairs presented, Lithodupe will take some time to come up with even be
 </p>
 
 ### 5. Finishing Training
-When should the expert stop training? A single number cannot be given here as it is dependent on how complex the training set and deduplication scenarios are. However, anecdotally it appears that a minimum of 10 duplicate labels and 50 not-duplicate labels should be given to train a quality model. More is always better, but remember that Lithodupe is designed to save expert time. See [[Experiment - How much labelling is necessary?|https://github.com/CameronChandler/lithodupe-wiki/wiki/performance#experiment-1-how-much-labelling-is-necessary]] for more information.
+When should the expert stop training? A single number cannot be given here as it is dependent on how complex the training set and deduplication scenarios are. However, anecdotally it appears that a minimum of 10 duplicate labels and 50 not-duplicate labels should be given to train a quality model. More is always better but remember that Lithodupe is designed to save expert time. See [[Experiment - How much labelling is necessary?|https://github.com/CameronChandler/lithodupe-wiki/wiki/performance#experiment-1-how-much-labelling-is-necessary]] for more information.
 
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/stop.PNG" width="50%">
@@ -167,7 +167,7 @@ To tell Lithodupe which csv file (of the same format as the training data) that 
 
 ### 2. Performing Deduplication
 
-Once more opening the command prompt in the lithodupe folder, the deduplication process after entering `python lithodupe/lithodupe_dedupe.py`.
+Once more opening the command prompt in the `lithodupe` folder, the deduplication process after entering `python lithodupe/lithodupe_dedupe.py`.
 
 After loading the dataset into memory (which may take 30s-1min for larger datasets of 100k-1M rows), Lithodupe will begin to cluster similar records. See the [Matcher] for more information.
 
@@ -183,7 +183,7 @@ The Matcher requires a second round of clustering to yield disjoint sets of dupl
 
 ### 3. Deduplication Output
 
-After deduplication, `save/data` now has two new timestamped csv files. `data_output` will contain the clean, deduplicated data in its original format. Meanwhile, the data that was dropped is found in the `dropped_output` file. All of the original records will be found in one and only one of these two files.
+After deduplication, `save/data` now has two new timestamped csv files. `data_output` will contain the clean, deduplicated data in its original format. Meanwhile, the data that was dropped is found in the `dropped_output` file. All original records will be found in one and only one of these two files.
 
 <p align="center"> 
 <img alt="Download code" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/save4.PNG" width="40%">
@@ -205,7 +205,7 @@ Lithodupe will also log key actions during training and deduplication. Here we c
 
 # Limitations
 
-A key principle in Lithodupe's design was robustness: Lithodupe should ideally be able to handle any geospatial dataset whether it be geochemistry or geochronology. Unfortunately this is not the case, and key limitations are outlined below:
+A key principle in Lithodupe's design was robustness: Lithodupe should ideally be able to handle any geospatial dataset whether it be geochemistry or geochronology. Unfortunately, this is not the case, and key limitations are outlined below:
 
 - **Column dependencies:** Datasets must have columns named exactly `sample_name`, `longitude` and `latitude`. Sample Name is used in a default [predicate] of the [Blocker], and the `LongLatPredicate` can only work with the latter two columns defined. This dependency can easily be taken out of the system, but Lithodupe's current performance relies on such predicates.
 
