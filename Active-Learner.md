@@ -19,13 +19,13 @@ At the start of training the [GUI] instantiates an Active Learner. The Active Le
 <img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_active_learner.png" width="50%">
 </p>
 
-During the training process, the Active Learner iteratively fits better models as more labels come in, and uses those better models to find better labels to present to the human. This is what makes the learning "active". At each step of the learning process the GUI will pass labels to the Active Learner which then passes the next pair back to the GUI.
+During the training process, the Active Learner iteratively fits better models as more labels come in and uses those better models to find better labels to present to the human. This is what makes the learning "active". At each step of the learning process the GUI will pass labels to the Active Learner which then passes the next pair back to the GUI.
 
 <p align="center"> 
 <img alt="Active Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Active%20Learning.PNG" width="60%">
 </p>
 
-A large part of the Active Learner's role is picking the next pair to present to the human. It will calculate a disagreement set to source pairs from. This set includes all of the pairs that the Blocker and Classifier disagree about. These pairs are highlighted as disagreement represents uncertainty about how to treat a given pair. The assumption is that when each component agrees then they are probably right.
+A large part of the Active Learner's role is picking the next pair to present to the human. It will calculate a disagreement set to source pairs from. This set includes all pairs that the Blocker and Classifier disagree about. These pairs are highlighted as disagreement represents uncertainty about how to treat a given pair. The assumption is that when each component agrees then they are probably right.
 
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/active_learner.py]]
@@ -57,11 +57,11 @@ A large part of the Active Learner's role is picking the next pair to present to
 |           **load**(file_paths) | **file_paths**: `dict[str, str]` | Load model |
 
 ### Performance Tips
-If the Active Learner is too slow during training it may be worth reducing the `unlabelled_size` to decrease the number of pairs considered when generating the disagreement set. Another parameter that could be reduced is the `num_pairs` in the `supplement_unlabelled_pairs` method. A simpler option may be to reduce the training set size. Lithodupe was routinely tested on training sets of up to 1,000,000 rows with no issues.
+If the Active Learner is too slow during training, it may be worth reducing the `unlabelled_size` to decrease the number of pairs considered when generating the disagreement set. Another parameter that could be reduced is the `num_pairs` in the `supplement_unlabelled_pairs` method. A simpler option may be to reduce the training set size. Lithodupe was routinely tested on training sets of up to 1,000,000 rows with no issues.
 
 Conversely, if the Active Learner is consistently running out of pairs in the disagreement set then the aforementioned parameters can be increased. 
 
-If not enough duplicates are being presented in training then the `dupe_freq` can be reduced in the `pop` method, or more weight can be placed on the `ratio` in `disagreement_score`.
+If not enough duplicates are being presented in training, then the `dupe_freq` can be reduced in the `pop` method, or more weight can be placed on the `ratio` in `disagreement_score`.
 
 Remaining issues with a slow Active Learner can likely be attributed to the [Blocker] and [Classifier].
 
@@ -71,11 +71,11 @@ Remaining issues with a slow Active Learner can likely be attributed to the [Blo
 When initialised the Active Learner will immediately sample a pool of `unlabelled_pairs` from which it constructs the disagreement set. The Active Learner randomly selects chunks of consecutive records from the full dataset. The `unlabelled_pairs` are then sampled from these chunks. Anecdotally, many duplicates appear consecutively in the dataset; the chunked sampling aims to take advantage of this to increase the probability of including duplicates in the training set to address class imbalance.
 
 ### Why Supplement `unlabelled_pairs`?
-One key problem during training was that the human was only being presented with distinct records to label. This meant the the model struggled to learn what duplication looked like since it was not exposed to these cases.
+One key problem during training was that the human was only being presented with distinct records to label. This meant that the model struggled to learn what duplication looked like since it was not exposed to these cases.
 
 The primary source of this problem is that duplicates are rare. In a hypothetical dataset of 100 equally sized duplicate clusters, about 1% of all possible pairs are duplicate. In real datasets this number is orders of magnitude lower, (see [[What is the Problem?|https://github.com/CameronChandler/lithodupe-wiki/wiki/Home#what-is-the-problem]]).
 
-The solution? Every 10 pairs presented to the human, the system takes some time to find likely duplicates from the full dataset to present. It uses clustering infrastructure from the deduplication process to achieve this, namely the [Matcher] with the current state of the [Blocker] and [Classifier]. This makes the training process iterative: Initial pairs and labels are used to fit a basic model; the basic model is used to produce higher quality pairs and labels etc.
+The solution? Every 10 pairs presented to the human the system takes some time to find likely duplicates from the full dataset to present. It uses clustering infrastructure from the deduplication process to achieve this, namely the [Matcher] with the current state of the [Blocker] and [Classifier]. This makes the training process iterative: Initial pairs and labels are used to fit a basic model; the basic model is used to produce higher quality pairs and labels etc.
 
 ### How to Create a Disagreement Set?
 The disagreement set is a sorted list of pairs that the [Blocker] and [Classifier] disagree on. To construct it the Active Learner takes all `unlabelled_pairs`; it asks if the Blocker blocks them together and what the Classifier's probability of duplication is. 
@@ -86,14 +86,14 @@ Disagreement about a pair can occur in two ways:
 
 2. The Blocker never blocks the pair, but the Classifier assigns a duplicate probability >50%
 
-Of course the Blocker is not designed to determine duplication on its own, however this method acts as a good proxy for measuring disagreement. 
+Though the Blocker is not designed to determine duplication on its own, this method acts as a good proxy for measuring disagreement. 
 
 ### How to Sort Disagreement?
 The disagreement set is sorted such that pairs with the most disagreement are placed first. This is achieved by scoring the disagreement of each pair.
 
 - If the Blocker does block a pair, the disagreement is `1 - classifier_prob`.
-- Otherwise we have pairs that are never blocked, i.e., the Blocker doesn't think that there's any chance of duplication:
-    - Calculate the `ratio`: the number of distinct labels to number of duplicate labels. A high ratio indicates more duplicate labels are needed, a low ratio indicates more distinct labels.
+- Otherwise, we have pairs that are never blocked, i.e., the Blocker doesn't think that there's any chance of duplication:
+    - Calculate the `ratio`: the number of distinct labels to number of duplicate labels. A high ratio indicates more duplicate labels are needed; a low ratio indicates more distinct labels.
     - Calculate the disagreement as `ratio**2 * classifier_prob`.
 
 Suppose there have been 5 duplicate labels and 15 distinct labels - the ratio is 15/5 = 3
@@ -169,7 +169,7 @@ active_learner.load(file_paths)
 # Future Work
 
 ### Improve Pair Choice
-There are likely better ways to pick pairs to present to the human. One option is to choose pairs where the classifier predicts near 50% duplication probabilities. These cases also represent uncertainty in the system. The disagreement score could also be improved by considering the number of times that a particular pair is blocked together rather than the binary outcome of whether or not the pair is ever blocked together.
+There are likely better ways to pick pairs to present to the human. One option is to choose pairs where the classifier predicts near 50% duplication probabilities. These cases also represent uncertainty in the system. The disagreement score could also be improved by considering the number of times that a particular pair is blocked together rather than the binary outcome of whether the pair is ever blocked together.
 
 ### Refactoring
 Code related to the `supplement_unlabelled_pairs` method was a recent addition to the codebase that may require refactoring before further work is done on the Active Learner.
