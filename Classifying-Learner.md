@@ -15,7 +15,7 @@ The Classifying Learner (or classifier) assigns a probability of duplication to 
 
 The Classifier tackles the classical machine learning problem of binary classification: "Does this instance belong to class 1 or class 2?". 
 In Lithodupe each instance is a pair of records. [Dissimilarity Measures] calculate features that are then fed into the [machine learning model](#what-is-regularised-logistic-regression). 
-If passed in with labels the model can be `fit`, otherwise the model can make probabilistic predictions for pairs of records. Both of these capabilities are utilised by the [Active Learner] during training, and only the predictive capabilities are required during deduplication.
+If passed in with labels the model can be `fit`, otherwise the model can make probabilistic predictions for pairs of records. Both capabilities are utilised by the [Active Learner] during training, and only the predictive capabilities are required during deduplication.
 
 <p align="center"> 
 <img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_classifier.png" width="46%">
@@ -60,7 +60,7 @@ The Classifier assigns a probability between 0 and 1 that represents how likely 
 
 There is a lot of room for performance improvements here:
 - If `_gen_X` is generating MemoryErrors then the `size` in `predict_prob` may need to be reduced. It chunks predictions into batches of the given `size` so reducing it can avoid using too much memory.
-- Fake duplicates are generated under the assumption that any column can be modified and two records can still be duplicates. If this assumption is false then `_randomly_change` will need to be adjusted to reflect that.
+- Fake duplicates are generated under the assumption that any column can be modified, and two records can still be duplicates. If this assumption is false, then `_randomly_change` will need to be adjusted to reflect that.
 - Many considerations can be made with improving the classifier model itself (which is currently a scikit-learn `LogisticRegression`):
     - The regularisation parameter `C` should be chosen through thorough hyperparameter tuning
     - A different model altogether could likely yield much better results (see [Investigate Other Machine Learning Models](#investigate-other-machine-learning-models))
@@ -70,7 +70,7 @@ There is a lot of room for performance improvements here:
 ### What is Regularised Logistic Regression?
 Logistic Regression is a Machine Learning model that can predict the probability of an outcome given relevant information. The Classifier's Logistic Regression model takes information about the dissimilarity between two records and outputs a probability (between 0 and 1) of the pair representing the same record (being duplicate).
 
-Lithodupe's Logistic Regression takes $m$ [Dissimilarity Measures] between a given pair, and puts these in a list called a "feature vector" (below denoted as $x$). It will then calculate a weighted sum of these features to create a "Total Dissimilarity":
+Lithodupe's Logistic Regression takes $m$ [Dissimilarity Measures] between a given pair and puts these in a list called a "feature vector" (below denoted as $x$). It will then calculate a weighted sum of these features to create a "Total Dissimilarity":
 
 $$\text{Total Dissimilarity }=x_0\beta_0 + x_1\beta_1 + \cdots + x_n\beta_n = \sum_{i=1}^m x_i\beta_i = x'\beta$$
 
@@ -80,14 +80,14 @@ Note that the model learns the weights ( $\beta$ ) during training. This Total D
 <img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/dissim2prob.PNG" width="60%">
 </p>
 
-The word "regularised" indicates that a **penalty** is applied to the model to help avoid **overfitting**. **Overfitting** is when a model fits too strongly to the training data and accordingly makes bad predictions. A classic example of overfitting is given below on the left where a model fits well to given data points, but will not perform well on future predictions. 
+The word "regularised" indicates that a **penalty** is applied to the model to help avoid **overfitting**. **Overfitting** is when a model fits too strongly to the training data and accordingly makes bad predictions. A classic example of overfitting is given below on the left where a model fits well to given data points but will not perform well on future predictions. 
 
 <p align="center"> 
 <img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/overfit2.png" width="40%">
 <img alt="Classifying Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/overfit1.png" width="40%">
 </p>
 
-A complexity **penalty** can be applied to encourage simpler models and avoid overfitting.  With regularisation, the simpler model on the right above can be attained.Because Lithodupe generates many variables, the Logistic Regression is prone to pick up spurious relationships in the training data and overfit. The added regularisation penalty helps avoid this and ensures that predictions are robust.
+A complexity **penalty** can be applied to encourage simpler models and avoid overfitting.  With regularisation, the simpler model on the right above can be attained. Because Lithodupe generates many variables, the Logistic Regression is prone to pick up spurious relationships in the training data and overfit. The added regularisation penalty helps avoid this and ensures that predictions are robust.
 
 ### Why Use Regularised Logistic Regression?
 - Logistic Regression is a simple and **interpretable** model. Looking directly at the coefficients will indicate how it works. For example, the weight associated with the long-lat distance feature should be negative to indicate that greater distances decrease the probability of duplication. If it was positive then this indicates a problem with the labelling or training procedure.
@@ -95,10 +95,10 @@ A complexity **penalty** can be applied to encourage simpler models and avoid ov
 - The regularised form of the model was selected to reduce the impact of **overfitting** on **irrelevant features**. This is especially important as there are so many features to consider.
 
 ### What is the Standard Scaler?
-The nature of Regularised Logistic Regression's penalty is that coefficients are pulled towards 0. Consider two hypothetical features that have equal importance: Feature 1 contains values up to 1.0; Feature 2 contains values up to 1,000,000. Logistic Regression would likely give Feature 1 a large weight and Feature 2 a small weight such that they give equal contribution to the Total Dissimilarity, (recall that the contribution looks like $x_i \times \beta_i$). The regularisation would then have a large effect on the large coefficient and a small effect on the small coefficient - this is not desirable. For this reason it is important the the data is normalised before entering the model. A `StandardScaler` is fit during training and saved with the Logistic Regression for deduplication on test data.
+The nature of Regularised Logistic Regression's penalty is that coefficients are pulled towards 0. Consider two hypothetical features that have equal importance: Feature 1 contains values up to 1.0; Feature 2 contains values up to 1,000,000. Logistic Regression would likely give Feature 1 a large weight and Feature 2 a small weight such that they give equal contribution to the Total Dissimilarity, (recall that the contribution looks like $x_i \times \beta_i$). The regularisation would then have a large effect on the large coefficient and a small effect on the small coefficient - this is not desirable. For this reason, it is important that the data is normalised before entering the model. A `StandardScaler` is fit during training and saved with the Logistic Regression for deduplication on test data.
 
 ### Why Create Fake Duplicates?
-One key weakness in Lithodupe is that if it doesn't see any duplicates during training, it won't know what duplication looks like. For this reason it is important that the model always sees some duplicates during training. This motivates the creation of artificial duplicates.
+One key weakness in Lithodupe is that if it doesn't see any duplicates during training, it won't know what duplication looks like. For this reason, it is important that the model always sees some duplicates during training. This motivates the creation of artificial duplicates.
 
 If less than 10 duplicates exist in the training set, the Classifier will create some fake duplicates to supplement training. Seed records are sampled from the data that undergo random changes to create duplicates. This involves randomly adding and removing characters from text and adding noise to numbers. Chance dictates how many columns are modified, which columns are modified, and the extent of the modification. This encourages a diverse gallery of what duplication can look like such that the Classifier has more information to learn from.
 
@@ -152,7 +152,7 @@ classifier.load(file_paths)
 # Future Work
 
 ### Investigate Other Machine Learning Models
-Regularised Logistic Regression was selected as the classifying model for many reasons (see [Why Use Regularised Logistic Regression](#why-use-regularised-logistic-regression)), however it is not necessarily the most performant model. Anecdotally, many of the key factors in determining duplication have non-linear effects. For example, the jump in a dissimilarity measure from 0 to 0.1 is huge as it signifies the difference between being exactly identical and not. This small jump is probably more significant that a jump in dissimilarity from 0.1 to 10. For this reason a non-linear machine learning classifier such as [[Random Forest|https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html]] may greatly improve the Classifier's performance.
+Regularised Logistic Regression was selected as the classifying model for many reasons (see [Why Use Regularised Logistic Regression](#why-use-regularised-logistic-regression)), however it is not necessarily the most performant model. Anecdotally, many of the key factors in determining duplication have non-linear effects. For example, the jump in a dissimilarity measure from 0 to 0.1 is huge as it signifies the difference between being exactly identical and not. This small jump is probably more significant that a jump in dissimilarity from 0.1 to 10. For this reason, a non-linear machine learning classifier such as [[Random Forest|https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html]] may greatly improve the Classifier's performance.
 
 ### Dimensionality Reduction
 With so many features the classifier is prone to overfitting despite strong regularisation. Dimensionality reduction could be considered to remove irrelevant features from ever being considered. This was not implemented as it requires major refactoring of the Classifying class to allow arbitrary pipeline changes. Note that any such transformations must be able to be saved and loaded consistently.
@@ -161,7 +161,7 @@ With so many features the classifier is prone to overfitting despite strong regu
 As a small side note: The `ClassifyingLearner` currently has a `classifier` (being the `LogisticRegression`). This is potentially confusing for developers coming onto the project and should likely be changed to `ClassifyingLearner` having a `model`. This has not been done already to avoid introducing bugs.
 
 ### Model Calibration
-As another minor point, the output of a logistic regression is not an accurate measure of duplication probability as the model is not calibrated. This means that a prediction of 0.5 may really correspond to a 90% probability of duplication, or even 10%. This should not effect model performance, but for consistency and interpretability it may be worth calibrating the classifier. (See [[this link|https://scikit-learn.org/stable/modules/calibration.html]] for more information).
+As another minor point, the output of a logistic regression is not an accurate measure of duplication probability as the model is not calibrated. This means that a prediction of 0.5 may really correspond to a 90% probability of duplication, or even 10%. This should not affect model performance, but for consistency and interpretability it may be worth calibrating the classifier. (See [[this link|https://scikit-learn.org/stable/modules/calibration.html]] for more information).
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
