@@ -19,7 +19,7 @@ The raw values of a given record should hold no sway over a decision to whether 
 <img alt="Dissimilarity Measures" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_dissimilarity_measures.png" width="40%">
 </p>
 
-The [Classifier] generates feature vectors for each pair of records to quantify their dissimilarity across many different facets. It uses Dissimilarity Measures to perform all of these calculations by passing in values from each record.
+The [Classifier] generates feature vectors for each pair of records that quantify their dissimilarity across many different facets. It uses Dissimilarity Measures to perform all of these calculations by passing in values from each record.
 
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/dissimilarity_measures.py]]
@@ -32,7 +32,7 @@ The [Classifier] generates feature vectors for each pair of records to quantify 
 
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
-| **dissimilarity**(value1, value2) | **value1**: `pdSeries`<br/>**value2**: `pdSeries` | This method returns a numeric measure of the dissimilarity between two values |
+| **dissimilarity**(value1, value2) | **value1**: `pdSeries`<br/>**value2**: `pdSeries` | Return a numeric measure of the dissimilarity between two values |
 
 | Dissimilarity Measure    | Value Type |  |
 | ---                      | ---        | ---     |
@@ -42,12 +42,12 @@ The [Classifier] generates feature vectors for each pair of records to quantify 
 | `LogLongLatDifference`   | `tuple[float, float]` | Log difference between the xyz coordinates of two points |
 
 ### Performance Tips
-One particular weakness of the Dissimilarity Measures is what to do about missing values. At the moment all missing values are invoking a default dissimilarity (of 1). This is a very crude method and can likely be improved upon substantially. It's quite possible that even something as equally crude as mean/mode imputation would out-perform this. For now, the `DEFAULT_DISSIMILARITY` can be adjusted in the global scope of `dissimilarity_measures.py`.
+One particular weakness of the Dissimilarity Measures handling missing values. At the moment all missing values invoke a default dissimilarity of 1. This crude method can likely be improved upon substantially. It's quite possible that simple as mean/mode imputation can out-perform this. For now, the `DEFAULT_DISSIMILARITY` can be adjusted in the global scope of `dissimilarity_measures.py`.
 
 # Details
 
 ### LongLatDifference
-The `AbsoluteDifference`, `LogAbsoluteDifference` and `StringLengthDifference` measures have self-explanatory names. However, the `LogLongLatDifference` Dissimilarity Measure is not as straight-forward. We could certainly calculate the Euclidean distance between longitude and latitude pairs on a rectangular, 2D map. This would even give good results for the most part despite the distortions towards the poles. The main issue with this method is the line that partitions the Pacific ocean where longitude 180 becomes -180. Calculating the distance between points over this line completely breaks down, so we instead turn to 3D geometry.
+The `AbsoluteDifference`, `LogAbsoluteDifference` and `StringLengthDifference` measures have self-explanatory names. However, the `LogLongLatDifference` Dissimilarity Measure is not as straight-forward. We could certainly calculate the Euclidean distance between longitude and latitude pairs on a rectangular, 2D map. This would usually given reasonable results for the most part despite the distortions towards the poles. The main issue with this method involves the line partitioning the Pacific ocean where longitude 180 becomes -180. Calculating distances over this line doesn't work, so we instead turn to 3D geometry.
 
 Using trigonometry, longitude and latitude coordinates are mapped onto a 3D sphere with radius 6371 to give xyz coordinates on an Earth-sized sphere. Euclidean distances between these points then correspond to straight-line distances in kilometres (that cut through Earth). Of course this mapping is not perfectly accurate on account of different ways of measuring longitude and latitude, and that Earth is not a perfect sphere. But these differences make no practical impact for Lithodupe's purposes.
 
@@ -116,10 +116,10 @@ dtype: float64
 # Future Work
 
 ### Levenshtein Distance
-The only string similarity currently in place is the `StringLengthDifference`: A relatively weak measure of dissimilarity as it makes no attempt to account for the characters contained within the text. Originally, the Levenshtein Distance was used to fill this gap and measure the "edit distance" between two words. An edit could be the addition, deletion or change of a character. "Basalt" $\rightarrow$ "basalt" is distance 1, as is "Basalt" $\rightarrow$ "asalt". This measure yields highly accurate and intuitive measures of dissimilarity between any two strings, however, was extremely slow to compute. It could be up to 1000x slower, and even worse for longer strings. Once possible way to bring this high quality measure back could be to calculate the Levenshtein distance for the first 10 characters of each string.
+The only string similarity currently used is the `StringLengthDifference`: A relatively weak measure of dissimilarity that makes no attempt to compare the characters across texts. Originally, the Levenshtein Distance was used to fill this gap and measure the "edit distance" between two words. An edit could be the addition, deletion or change of a character. "Basalt" $\rightarrow$ "basalt" is distance 1, as is "Basalt" $\rightarrow$ "asalt". This measure yields highly accurate and intuitive measures of dissimilarity between any two strings, however, was extremely slow to compute. It could be up to 1000x slower, and even worse for longer strings. One possible way to use this high quality measure could be to calculate the Levenshtein distance for the first 10 characters of each string.
 
 ### Other String Dissimilarity Measures
-There are many other string dissimilarity measures that are quite efficient that could be implemented. One such method could be using cosine similarity: Text values to be compared are converted into integer vectors of character counts, normalised, and then the cosine between these vectors represents a measure of dissimilarity. Other measures include the [[Dice Coefficient|https://en.wikipedia.org/wiki/S%C3%B8rensen%E2%80%93Dice_coefficient]] and [[Jaccard Index|https://en.wikipedia.org/wiki/Jaccard_index]] methods.
+There are many other string dissimilarity measures that are quite efficient that could be implemented. One such method could be using cosine similarity: Text values to be compared are converted into integer vectors of character counts, then the cosine between these vectors represents a measure of dissimilarity. Other measures include the [[Dice Coefficient|https://en.wikipedia.org/wiki/S%C3%B8rensen%E2%80%93Dice_coefficient]] and [[Jaccard Index|https://en.wikipedia.org/wiki/Jaccard_index]] methods.
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
