@@ -92,7 +92,7 @@ Let’s now zoom in on this graph and restrict y to 97%-100%.
 
 We now get a clearer picture of how the threshold interacts with the retained records at more reasonable threshold values. As the threshold increases, Lithodupe becomes more conservative, drops less, and therefore retains more of the true records (at the cost of retaining more duplicates also).
 
-# Experiment 3: But how long will this take?
+# Experiment 3: How long will this take?
 
 This experiment was fairly straightforward: Lithodupe was used to deduplicate datasets of the following sizes: 10, 20, 50, 100, 200, 500, … all the way up to 50k and 100k records. The time taken to do so was recorded and plotted below on log scales. 
 
