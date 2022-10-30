@@ -1,4 +1,4 @@
-Lithodupe's performance can be measured by a few key metrics: How many duplicates does it detect? How much data does it retain? How long does it take? Unfortunately these questions are difficult to answer without having ground truth. In real datasets, this knowledge is almost impossible to obtain. The solution is to generate a fake dataset where we know exactly which records are duplicates. Then we can evaluate Lithodupe on this test set.
+Lithodupe's performance can be measured by a few key metrics: How many duplicates does it detect? How much data does it retain? How long does it take? Unfortunately, these questions are difficult to answer without having ground truth. In real datasets, this knowledge is almost impossible to obtain. The solution is to generate a fake dataset where we know exactly which records are duplicates. Then we can evaluate Lithodupe on this test set.
 
 # Generating Artificial Data
 The goal is to create a large dataset that is particularly challenging for Lithodupe, but that also mimics how real duplication occurs through corruption, omission and typos. This section is not vital for understanding the results, so please skip to [Experiment 1](#experiment-1-how-much-labelling-is-necessary) if not especially curious.
@@ -6,7 +6,7 @@ The goal is to create a large dataset that is particularly challenging for Litho
 ### 1. Randomly Sample "True" Values
 We must first generate a table of randomly sampled values and duplicate rows. Sample Name, Longitude and Latitude were generated, as well as 10 text columns and 100 numeric columns.
 
-To generate a unique row we:
+To generate a unique row, we:
 
 1. **Generate Longitude and Latitude coordinates:** These were sampled independently from uniform distributions $U(-180, 180)$ and $U(-90, 90)$ respectively.
 
@@ -84,7 +84,7 @@ Now let’s look at the other side: How many records did we retain?
 <img alt="Fig4" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/marginal_prob_remaining_records.png" width="48%">
 </p>
 
-So when we set the parameter near 0, we did indeed detect almost all of the duplicates, but in the above graph we see that this came at the cost of dropping half of the true data – far from ideal.
+So, when we set the parameter near 0, we did indeed detect almost all duplicates, but in the above graph we see that this came at the cost of dropping half of the true data – far from ideal.
 
 Let’s now zoom in on this graph and restrict y to 97%-100%.  
 
