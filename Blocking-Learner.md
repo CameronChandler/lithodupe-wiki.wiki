@@ -2,7 +2,7 @@
 <img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/blocker.png" width="10%">
 </p>
 
-The Blocking Learner (or blocker) enables Lithodupe's runtime to scale linearly with the size of the dataset. It blocks records with shared features that the [Classifier] can then perform a more fine-grained analysis on.
+The Blocking Learner (or blocker) enables Lithodupe's runtime to scale linearly with the size of the dataset. It blocks records that share features so the [Classifier] can perform a more fine-grained analysis on.
 
 # Contents
 - [Overview](#overview)
@@ -13,21 +13,21 @@ The Blocking Learner (or blocker) enables Lithodupe's runtime to scale linearly 
 
 # Overview
 
-During training the Blocking Learner aims to find a minimal set of rules by which it groups (blocks) the training data. Each rule is enacted by a [Predicate] and corresponds to one disjoint partitioning of the data (into blocks). Below we see a dataset of shapes that are blocked by two predicates: colour and type. Note that each predicate creates a disjoint partitioning of the data, but the blocks from different predicates can overlap. A geologically-related example could be blocking records that share long-lat coordinates, and also blocking data that share sample names.
+During training the Blocker aims to find a minimal set of rules to group (block) the training data. Each rule is enacted by a [Predicate] and corresponds to a disjoint partitioning of the data into blocks. Below we see a dataset of shapes that are blocked by two predicates: colour and type. Note that each predicate creates a disjoint partitioning of the data, but the blocks from different predicates can overlap. A geologically-related example could be blocking records that share long-lat coordinates, and also blocking data that share sample names.
 
 <p align="center"> 
-<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/blocks.PNG" width="35%">
+<img alt="Blocker" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/blocks.PNG" width="35%">
 </p>
 
 It is computationally intractable for the [Classifier] to make predictions for all possible pairs of data in a given dataset. However, it can make predictions for all possible pairs in smaller blocks of data. This is the primary motivation for blocking. (For more details see [Why Block the Data?](#why-block-the-data))
 
 <p align="center"> 
-<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker.png" width="46%">
-<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="6%">
-<img alt="Blocking Learner" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker2.png" width="46%">
+<img alt="Blocker" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker.png" width="46%">
+<img alt="Blocker" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/Line.png" width="6%">
+<img alt="Blocker" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_blocker2.png" width="46%">
 </p>
 
-During deduplication the [Matcher] gets all of the unique blocks from the Blocker and forms clusters of duplicates from these blocks. Therefore each block ideally contains potential duplicates.
+Each block contains potential duplicates to be screened by the Classifier. During deduplication the [Matcher] gets all of the unique blocks from the Blocker and forms clusters of duplicates from these blocks.
 
 # Code Documentation
 [[See code|https://github.com/CameronChandler/lithodupe/blob/main/lithodupe/blocking_learner.py]]
@@ -40,7 +40,7 @@ During deduplication the [Matcher] gets all of the unique blocks from the Blocke
 
 | Attribute           | Type | Purpose |
 | ---                 | ---  | ---     |
-| `default_factories` | `list[PredicateFactory]` | Factories that are always included in `active_factories` |
+| `default_factories` | `list[PredicateFactory]` | Predicate factories that are *always* included in `active_factories` |
 | `all_factories`     | `list[PredicateFactory]` | All possible predicate factories |
 | `all_predicates`    | `list[Predicate]`        | Instantiated predicates from `all_factories` |
 | `active_factories`  | `list[PredicateFactory]` | Factories for predicates used for deduplication |
@@ -48,19 +48,19 @@ During deduplication the [Matcher] gets all of the unique blocks from the Blocke
 
 | Method                         | Parameters | Purpose |
 | ---                            | ---        | ---     |
-|            **learning_init**() |  | Initialise all aforementioned predicate and factory attributes to enable learning |
-|               **get_blocks**() |  | Get all blocks from all predicates |
-|                **label**(pair) | **pair**: `Pair` | Labels `pair` as duplicate or not |
-|         **fit**(pairs, labels) | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]` | Fits the `blocker` to the expert-provided `pairs` and `labels` |
-|           **save**(file_paths) | **file_paths**: `dict[str, str]` | Saves current model |
-|           **load**(file_paths) | **file_paths**: `dict[str, str]` | Loads a model |
+|            **learning_init**() |  | Initialise all predicates to enable learning |
+|               **get_blocks**() |  | Collect all blocks from all predicates |
+|                **label**(pair) | **pair**: `Pair` | Label `pair` as duplicate or not |
+|         **fit**(pairs, labels) | **pairs**: `list[Pair]`<br/>**labels**: `list[Label]` | Fit the Blocker to the expert-provided `pairs` and `labels` |
+|           **save**(file_paths) | **file_paths**: `dict[str, str]` | Save current model |
+|           **load**(file_paths) | **file_paths**: `dict[str, str]` | Load model |
 
 ### Performance Tips
-When initialised, the Blocker will generate all possible predicates in the `_init_predicates` method. This is the reason for the large initial wait time after the data is loaded in the GUI. A less diverse set of predicates can be generated in the `_gen_all_factories` method if this is unbearably slow.
+When initialised, the Blocker will generate all possible predicates in the `_init_predicates` method. This is the reason for the large initial wait time after the data is loaded in the GUI. A less diverse set of predicates can be generated in the `_gen_all_factories` method to hasten this process.
 
-If the Blocker is very slow during block time it is usually because blocks are too big. The `threshold` in `_trim` can be adjusted to reduce the max size of blocks that can be selected during training.
+If the Blocker is too slow during deduplication it is usually because blocks are too big. The `threshold` in `_trim` can be adjusted to reduce the maximum size of blocks that can be selected during training.
 
-To deal with bigger data (beyond 1,000,000 records) it is possible that [Disjunctive Predicates](#future-work) are required to maintain the roughly linear runtime scaling. That is because they can ensure block sizes remain smaller.
+To deal with bigger data (beyond 1,000,000 records) it is possible that [Disjunctive Predicates](#future-work) are required to maintain the linearly scaling runtime. These predicates can ensure that block sizes remain smaller.
 
 # Details
 
@@ -73,23 +73,23 @@ The [Classifier] is able to predict the probability of duplication for any given
 <img alt="Complete Graph" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/complete_50.png" width="30%">
 </p>
 
-The above graphs have 6, 10 and 50 nodes respectively. Each node represents a record, each edge represents a pairwise comparison. For 6 records there are only 15 comparisons to make, for 10 records there are 45. Once we get to as few as 50 records there are already 1225 comparisons to make.
+The above graphs have 6, 10 and 50 nodes respectively. Each node represents a record, each edge represents a pairwise comparison. For 6 records there are only 15 comparisons to make, for 10 records there are 45. For as few as 50 records there are already 1225 comparisons to make.
 
-So what's the alternative? In the aforementioned 500 billion comparisons there are probably many that never needed to be made. For example, consider a pair of records from opposite sides of the planet: these are almost always not going to be duplicates. Reversing this example, consider a pair of records that were supposedly taken metres away from each other: these should definitely be investigated more closely. Essentially, if we can block records that share similar values along some specific features, then the Classifier need only perform pairwise comparisons within each block.
+So what's the alternative? In the aforementioned 500 billion comparisons there are probably many that never needed to be made. For example, consider a pair of records from opposite sides of the planet: these are almost never duplicate. Reversing this example, consider a pair of records that were supposedly taken metres away from each other: these should definitely be investigated more closely. Essentially, if we can block records that share some similar features, then the Classifier need only perform pairwise comparisons within each block.
 
-Now let's consider the hypothetical performance of this method. Consider a dataset made up of $10,000$ clusters of duplicates (each cluster being $100$ records). This dataset has $1,000,000$ ( $10,000 \times 100$ ) records as before, but we can now try blocking it before the Classifier makes predictions. Supposing that blocking was perfectly discriminatory, we now have $10,000$ blocks for the Classifier to check out. Therefore the Classifier makes $10,000 \times 100 \times 99 / 2 \approx 50,000,000$ comparisons all up: 0.01% of the 500 billion from before. In practice blocks tend to be much smaller which further improves performance.
+Now consider the hypothetical performance of this method. Consider a dataset made up of $10,000$ clusters, each containing $100$ duplicate records. This dataset has $1,000,000$ ( $10,000 \times 100$ ) records just like before, but now is blocked before the Classifier makes predictions. Supposing that blocking was perfectly discriminatory, there are $10,000$ blocks for the Classifier to analyse. Therefore the Classifier makes $10,000 \times 100 \times 99 / 2 \approx 50,000,000$ comparisons all up: 0.01% of the 500 billion from before. In practice blocks tend to be much smaller which further improves performance beyond this $10,000\times$ speedup.
 
 In summary, blocking permits Lithodupe to scale roughly linearly with the size of the data rather than quickly exploding into the realm of computational intractability. See [[Experimental Runtime Results|https://github.com/CameronChandler/lithodupe-wiki/wiki/performance#experiment-3-how-long-will-this-take]].
 
 ### What Makes a Good Block?
-Perfect blocks would exactly group together all duplicates and never block non-duplicates. The Blocker instead uses fast and simple [predicate] rough rules to block records. In practice the most important measure of a block's quality is duplicate coverage. Ideally, all duplicates of the same record will at some point be blocked together such that the [Classifier] can detect the duplication. Having many non-duplicate records also blocked is not a problem as the Classifier should separate them out.
+Perfect blocks would exactly group all duplicates and never block non-duplicates. But to for speed the Blocker instead uses simple rules to block records. In practice the most important measure of a block's quality is duplicate coverage. Ideally, all duplicates of the same record will at some point be blocked together for the [Classifier] to detect. Having many non-duplicate records also blocked is not a problem as the Classifier can separate them out.
 
-At the same time, we want small blocks to reduce the number of pairs the the Classifier must compare. This introduces two conflicting goals: Large blocks are necessary to capture more duplicates, but enormous blocks will make Lithodupe unbearably slow. Likewise small blocks make a fast system, but tiny blocks will miss many duplicates.
+At the same time, smaller blocks will reduce the number of pairwise comparisons and thus the runtime. This introduces two conflicting goals: Large blocks capture more duplicates, but enormous blocks will make Lithodupe unbearably slow. Small blocks are faster, but tiny blocks will miss many duplicates.
 
 ### How to Choose the Best Blocking Rules?
-The Blocking Learner will generate every possible blocking so that it can accurately evaluate which [predicates] to choose. During this process the Blocker immediately disqualifies predicates that create too large blocks as these will make Lithodupe too slow.
+The Blocker will generate every possible blocking so that it can accurately evaluate which [predicates] to choose. During this process the Blocker immediately disqualifies predicates that create too large blocks as these will make Lithodupe too slow.
 
-During the `fit` method, the Blocker runs a greedy (fast but not necessarily optimal) algorithm to determine which predicates to retain:
+During the `fit` method, the Blocker runs a greedy (fast but not necessarily optimal) algorithm to determine which predicates to retain. It will:
 
 1. Store all labelled duplicates in the list `uncovered_dupes`. This list will contain duplicates not yet blocked together, hence not "covered" by any predicates
 2. Store all predicates in the list `unused_predicates`
@@ -99,12 +99,12 @@ During the `fit` method, the Blocker runs a greedy (fast but not necessarily opt
 
 This process aims to cover all the duplicates with as few predicates as possible. The idea is that fewer predicates are faster, and predicates covering more duplicates are likely to be more robust and performant with new unseen data.
 
-### Saving and Loading with Factories
-As predicates are defined in relation to a specific `Data` object, the Blocker does not save the predicates directly during the `save` method. Instead, it saves the relevant information required to recreate each predicate on a new dataset. These predicates can then be initialised with different data using this information inside of a `PredicateFactory`, (see [[PredicateFactory|https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates#code-documentation]])
+### How to Save and Load Predicates?
+As predicates are defined in relation to a specific `Data` object, the Blocker does not save the predicates directly during the `save` method. Instead it saves the relevant information required to recreate each predicate on a new dataset. These predicates can then be initialised with different data using this information inside of a `PredicateFactory`, (see [[PredicateFactory|https://github.com/CameronChandler/lithodupe-wiki/wiki/Predicates#code-documentation]])
 
 # Example Usage
 
-Initialise Blocking Learner with a [Data] object
+Initialise Blocker with a [Data] object
 ```py
 from lithodupe.blocking_learner import BlockingLearner
 from lithodupe.data import Data
