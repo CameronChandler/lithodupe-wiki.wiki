@@ -1,4 +1,4 @@
-This page contains a high level overview of how the training and deduplication processes work. Please see the [User Guide] for information on how to use Lithodupe.
+This page contains a high-level overview of how the training and deduplication processes work. Please see the [User Guide] for information on how to use Lithodupe.
 
 # Contents
 - [Overview](#overview)
@@ -11,7 +11,7 @@ This page contains a high level overview of how the training and deduplication p
 
 Lithodupe is utilised in two main workflows:
 
-1. **Learning:** Lithodupe is trained once per unique data schema. This process involves a human expert working with Lithodupe to label pairs of records. The results is a trained system that is ready to deduplicate.
+1. **Learning:** Lithodupe is trained once per unique data schema. This process involves a human expert working with Lithodupe to label pairs of records. The result is a trained system that is ready to deduplicate.
 
 2. **Deduplication:** This process cannot be undertaken without having first completed the learning process. Deduplication involves pointing Lithodupe at a dataset with the same schema as that seen during learning. This dataset is deduplicated completely automatically and saved.
 
