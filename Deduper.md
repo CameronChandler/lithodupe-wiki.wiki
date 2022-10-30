@@ -13,7 +13,7 @@ The Deduper deduplicates the data, partitioning it into deduplicated records and
 
 # Overview
 
-The deduplication script instantiates the Deduper with file paths to the trained [Blocker] and [Classifier]. The Deduper will immediately instantiate a [Matcher] to cluster the data into disjoint groups of duplicates. The role of the Deduper is then to decide which record should "survive" in each cluster; all other records in each cluster are denoted as duplicates to drop. 
+The deduplication script instantiates the Deduper with file paths to the trained [Blocker] and [Classifier]. The Deduper will immediately instantiate a [Matcher] to cluster the data into disjoint groups of duplicates. The role of the Deduper is then to decide which record should "survive" in each cluster; all other records in each cluster are flagged as duplicates to drop. 
 
 <p align="center"> 
 <img alt="Deduper" src="https://github.com/CameronChandler/lithodupe-wiki/blob/main/images/diagram_deduper.png" width="40%">
@@ -38,18 +38,15 @@ Finally, two new pandas data frames are returned as output: One clean deduplicat
 
 | Method            | Parameters | Purpose |
 | ---               | ---        | ---     |
-| **deduplicate**() |            | Returns the deduplicated data frame and dropped data frame |
-
-### Performance Tips
-The Deduper does not perform any computationally exhaustive tasks itself, instead deferring these to the [Matcher]. 
+| **deduplicate**() |            | Return the deduplicated data frame and dropped data frame |
 
 # Details
 
 ### How to Choose the Surviving Record?
-The Deduper's main functionality is to take cluster from the [Matcher] and pick a surviving record that acts as a representative for the entire cluster of duplicate data. A very simple method is currently implemented for this task: the row with the most data is picked as the survivor (being the record with the least amount of missing data). This is because we wish to retain as much information as possible.
+The Deduper's main functionality is to take clusters from the [Matcher] and pick a surviving record that acts as a representative for the entire cluster of duplicate data. A simple method is currently implemented for this task: the row with the most data is picked as the survivor (being the record with the least amount of missing data). This is to retain as much information as possible.
 
 ### Why not Merge Records Instead of Picking a Survivor?
-Merging records is an independent problem that Lithodupe was never aimed to solve. This isn't to say that it could be integrated into the system, however it is a dangerous task. Consider the case where the Matcher mistakenly clusters records that are not actually duplicate. Merging these records could produce entirely nonsensical results representing samples that could never exist in reality.
+Merging records is an independent problem that Lithodupe was intended aimed to solve. This isn't to say that it couldn't be integrated into the system, however it is a dangerous task. Consider the case where the Matcher mistakenly clusters records that are not actually duplicate. Merging these records could produce entirely nonsensical results representing samples that could never exist in reality.
 
 # Example Usage
 
@@ -78,7 +75,7 @@ The current method may be overly simplistic as some columns such as longitude an
 
 $$\text{Survivor Score }= 10\times\text{Longitude not nan} + 10\times \text{Latitude not nan} + 1\times \text{li ppm not nan} + 2\times \text{au ppm not nan} + \cdots$$
 
-Although this hardcoded formula is likely to yield slightly better results, nothing like it has been implemented thus far to ensure that Lithodupe is robust to any data schema.
+The record with the highest survivor score is then taken as the surviving record. Although this hardcoded formula is likely to yield slightly better results, nothing like it has been implemented thus far to ensure that Lithodupe is robust to any data schema.
 
 [Active Learner]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Active-Learner
 [Blocker]: https://github.com/CameronChandler/lithodupe-wiki/wiki/Blocking-Learner
