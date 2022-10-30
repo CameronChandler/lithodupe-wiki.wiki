@@ -36,16 +36,16 @@ The Data object is largely a glorified pandas DataFrame; it has some extra funct
 | **to_csv**(file_path) | **file_path**: `str` | Save the `data_frame` to file |
 
 ### Performance Tips
-**Wherever possible, use data types when loading data.** Without data types given in advance, Data must inefficiently load all of the data and then infer the data type. If given data types it knows what to expect so can quickly load the data (on the order of $10\times$ faster).
+**Wherever possible, use data types when loading data.** Without data types given in advance, Data must inefficiently load all the data and then infer the data type. If given data types it knows what to expect so can quickly load the data (on the order of $10\times$ faster).
 
 # Details
 
 ### How to Load Data?
-When loading in data, passing a dictionary of data types permits efficient reading of the data. The data types enable correct predicates and dissimilarity measures to be applied to each column. If no data types are provided then the Data class will perform a simple analysis to guess the type of each column. The guessed data types are then saved and used for all future datasets of the same schema.
+When loading in data, passing a dictionary of data types permits efficient reading of the data. The data types enable correct predicates and dissimilarity measures to be applied to each column. If no data types are provided, then the Data class will perform a simple analysis to guess the type of each column. The guessed data types are then saved and used for all future datasets of the same schema.
 
-If the column is completely empty then it is safer to assume that the column should contain text data. If it is incorrectly assumed to be numeric then critical errors are raised when new data has text values in these columns. If the column is not empty then Data will first attempt to convert it to a number, failing that it will leave it as text.
+If the column is completely empty, then it is safer to assume that the column should contain text data. If it is incorrectly assumed to be numeric then critical errors are raised when new data has text values in these columns. If the column is not empty then Data will first attempt to convert it to a number, failing that it will leave it as text.
 
-There is still one way that this method can cause critical errors. If the initial dataset has a text column that happens to contain only numeric values then the assertion process will mistakenly assert that the column contains numbers. A new dataset with non-numeric text values in this column will fail to load. For this reason it is important to train on a large dataset such that Lithodupe sees a diversity of column values to make accurate assertions about data types.
+There is still one way that this method can cause critical errors. If the initial dataset has a text column that happens to contain only numeric values, then the assertion process will mistakenly assert that the column contains numbers. A new dataset with non-numeric text values in this column will fail to load. For this reason, it is important to train on a large dataset such that Lithodupe sees a diversity of column values to make accurate assertions about data types.
 
 ### Why not use a pandas DataFrame?
 
@@ -89,7 +89,7 @@ data.data_types = data_types
 
 ### Refactor
 
-It is suspected that the Data class could be completely refactored out of the system architecture. Perhaps a simpler design would instead assert data types at reading time, and then pass a `data_frame` with set `data_types` around the system. This method may require more care to ensure that the `data_types` stay consistent, and would possibly be messier than the current design if `data_types` had to be passed as a separate object to the `data_frame`. Alternatively pandas data frames may be able to contain both the data and the data types at once.
+It is suspected that the Data class could be completely refactored out of the system architecture. Perhaps a simpler design would instead assert data types at reading time, and then pass a `data_frame` with set `data_types` around the system. This method may require more care to ensure that the `data_types` stay consistent and would possibly be messier than the current design if `data_types` had to be passed as a separate object to the `data_frame`. Alternatively, pandas data frames may be able to contain both the data and the data types at once.
 
 ### Improve Data Assertion
 
